@@ -21,7 +21,7 @@
         "daisyui": "latest",
         "framer-motion": "latest",
         "lucide-react": "latest",
-        "next": "latest",
+        "next": "^16.5.3",
         "react": "latest",
         "react-dom": "latest",
         "tailwind-merge": "latest",
@@ -29,11 +29,11 @@
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.0",
-        "@next/bundle-analyzer": "^16.4.2",
+        "@next/bundle-analyzer": "^16.5.3",
         "@playwright/test": "^1.64.1",
         "autoprefixer": "^10.4.23",
         "eslint": "latest",
-        "eslint-config-next": "latest",
+        "eslint-config-next": "^16.5.3",
         "postcss": "^8.5.6",
         "tailwindcss": "^3.4.17"
     },

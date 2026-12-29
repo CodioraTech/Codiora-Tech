@@ -121,6 +121,7 @@ const nextConfig = {
         ];
     },
     experimental: {
+        agentUpgrade: 'security',
         optimizePackageImports: ['framer-motion', 'lucide-react']
     }
 };
