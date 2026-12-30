@@ -5,7 +5,7 @@ const PILLARS = [
     {
         icon: Code2,
         title: 'Engineering-First Execution',
-        desc: 'Architectural decisions are driven by system reliability, clean data modeling, and readability—not short-lived trends.',
+        desc: 'Architectural decisions are driven by system reliability, clean data modeling, and readability rather than short-lived trends.',
     },
     {
         icon: Layers,
@@ -25,7 +25,7 @@ const PILLARS = [
     {
         icon: MessageSquare,
         title: 'Transparent Collaboration',
-        desc: 'Work directly with the engineers writing your code—supported by written technical notes and staging previews.',
+        desc: 'Work directly with the engineers writing your code, supported by written technical notes and staging previews.',
     },
     {
         icon: TrendingUp,

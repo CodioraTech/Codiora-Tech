@@ -86,7 +86,7 @@ export default function Expertise() {
             <PageHeader
                 eyebrow="Technology Expertise"
                 title="Modern technologies applied with sound engineering judgment."
-                description="We standardize around proven, maintainable frameworks and cloud tools—choosing what fits your product requirements without implying vendor endorsements."
+                description="We standardize around proven, maintainable frameworks and cloud tools, choosing what fits your product requirements without implying vendor endorsements."
                 breadcrumbs={[{ label: 'Technology Expertise', href: '/expertise' }]}
             />
 

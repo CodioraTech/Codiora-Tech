@@ -326,7 +326,7 @@ export default function LiveChat() {
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                aria-label={isOpen ? 'Close Codi AI assistant' : 'Ask Codi AI — open assistant'}
+                aria-label={isOpen ? 'Close Codi AI assistant' : 'Ask Codi AI, open assistant'}
                 aria-expanded={isOpen}
                 className="pointer-events-auto h-14 px-5 rounded-full bg-forest hover:bg-forest-muted text-white border border-forest-soft shadow-elevated flex items-center gap-2.5 transition-all"
             >

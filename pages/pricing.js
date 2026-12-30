@@ -18,7 +18,7 @@ export default function Pricing() {
             <PageHeader
                 eyebrow="Engagement Models"
                 title="Clear ways to collaborate around your scope."
-                description="Every software and AI engagement is scoped transparently after technical discovery—so estimates reflect real complexity rather than arbitrary packages."
+                description="Every software and AI engagement is scoped transparently after technical discovery so estimates reflect real complexity rather than arbitrary packages."
                 breadcrumbs={[{ label: 'Engagement Models', href: '/pricing' }]}
             />
 

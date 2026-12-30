@@ -5,13 +5,14 @@ import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
 import TechBadge from '@/components/ui/TechBadge';
 import CtaSection from '@/components/ui/CtaSection';
+import { StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export const INTERNSHIP_TRACKS = [
     {
         slug: 'frontend-engineering',
         title: 'Frontend Engineering',
-        duration: '3–6 Months',
+        duration: '3-6 Months',
         location: 'Dhaka / Hybrid or Remote',
         summary: 'Build responsive, accessible web interfaces with React, Next.js, TypeScript, and Tailwind CSS.',
         learnings: [
@@ -28,7 +29,7 @@ export const INTERNSHIP_TRACKS = [
     {
         slug: 'backend-systems',
         title: 'Backend Systems',
-        duration: '3–6 Months',
+        duration: '3-6 Months',
         location: 'Dhaka / Hybrid or Remote',
         summary: 'Design REST APIs, relational data models, validation layers, and background services with Node.js or Python.',
         learnings: [
@@ -45,7 +46,7 @@ export const INTERNSHIP_TRACKS = [
     {
         slug: 'ai-data-science',
         title: 'AI Engineering & Applied ML',
-        duration: '3–6 Months',
+        duration: '3-6 Months',
         location: 'Dhaka / Hybrid or Remote',
         summary: 'Work on LLM integration, RAG pipelines, document processing workflows, and Python FastAPI AI services.',
         learnings: [
@@ -62,7 +63,7 @@ export const INTERNSHIP_TRACKS = [
     {
         slug: 'full-stack-developer',
         title: 'Full-Stack Engineering',
-        duration: '3–6 Months',
+        duration: '3-6 Months',
         location: 'Dhaka / Hybrid or Remote',
         summary: 'Connect modern React/Next.js frontends with Node.js or Python APIs and PostgreSQL databases end to end.',
         learnings: [
@@ -79,7 +80,7 @@ export const INTERNSHIP_TRACKS = [
     {
         slug: 'devops-engineer',
         title: 'Cloud & DevOps Engineering',
-        duration: '3–6 Months',
+        duration: '3-6 Months',
         location: 'Dhaka / Hybrid or Remote',
         summary: 'Learn Docker containerization, GitHub Actions CI/CD pipelines, Linux operations, and cloud deployment basics.',
         learnings: [
@@ -112,63 +113,65 @@ export default function Internship() {
                 breadcrumbs={[{ label: 'Internship', href: '/internship' }]}
             />
 
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Tracks"
                         title="Five focused engineering tracks."
                         description={`Select a track below to review what you'll learn and apply via ${SITE_CONFIG.contact.careersEmail}.`}
-                        className="mb-12"
+                        className="mb-12 sm:mb-14"
                     />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <StaggerContainer stagger={0.08} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {INTERNSHIP_TRACKS.map((track) => (
-                            <Link
-                                key={track.slug}
-                                href={`/internship/${track.slug}`}
-                                className="group bg-white border border-line rounded-3xl p-7 shadow-soft hover:border-forest/25 hover:shadow-card transition-all flex flex-col justify-between"
-                            >
-                                <div>
-                                    <div className="flex flex-wrap gap-2 mb-4">
-                                        <TechBadge variant="lime">{track.duration}</TechBadge>
-                                        <TechBadge variant="light">{track.location}</TechBadge>
+                            <StaggerItem key={track.slug} y={20}>
+                                <Link
+                                    href={`/internship/${track.slug}`}
+                                    className="group bg-[#F9FAF8] border border-line rounded-[24px] p-7 hover:bg-white hover:border-forest/25 hover:shadow-card transition-all flex flex-col justify-between h-full"
+                                >
+                                    <div>
+                                        <div className="flex flex-wrap gap-2 mb-4">
+                                            <TechBadge variant="lime">{track.duration}</TechBadge>
+                                            <TechBadge variant="white">{track.location}</TechBadge>
+                                        </div>
+                                        <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-2 group-hover:text-sage transition-colors">
+                                            {track.title}
+                                        </h3>
+                                        <p className="text-sm text-ink-muted leading-relaxed mb-5">
+                                            {track.summary}
+                                        </p>
+                                        <ul className="space-y-2 mb-6">
+                                            {track.learnings.slice(0, 2).map((item) => (
+                                                <li
+                                                    key={item}
+                                                    className="flex items-start gap-2 text-xs text-ink-secondary"
+                                                >
+                                                    <CheckCircle2
+                                                        className="w-3.5 h-3.5 text-sage shrink-0 mt-0.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
-                                    <h3 className="font-heading text-xl font-bold text-forest mb-2 group-hover:text-sage transition-colors">
-                                        {track.title}
-                                    </h3>
-                                    <p className="text-sm text-ink-muted leading-relaxed mb-5">
-                                        {track.summary}
-                                    </p>
-                                    <ul className="space-y-2 mb-6">
-                                        {track.learnings.slice(0, 2).map((item) => (
-                                            <li
-                                                key={item}
-                                                className="flex items-start gap-2 text-xs text-ink-secondary"
-                                            >
-                                                <CheckCircle2
-                                                    className="w-3.5 h-3.5 text-sage shrink-0 mt-0.5"
-                                                    aria-hidden="true"
-                                                />
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
 
-                                <div className="pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-forest">
-                                    <span>View Track Details</span>
-                                    <ArrowRight
-                                        className="w-4 h-4 text-ink-muted group-hover:text-forest group-hover:translate-x-1 transition-all"
-                                        aria-hidden="true"
-                                    />
-                                </div>
-                            </Link>
+                                    <div className="pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-forest">
+                                        <span>View Track Details</span>
+                                        <ArrowRight
+                                            className="w-4 h-4 text-ink-muted group-hover:text-forest group-hover:translate-x-1 transition-all"
+                                            aria-hidden="true"
+                                        />
+                                    </div>
+                                </Link>
+                            </StaggerItem>
                         ))}
-                    </div>
+                    </StaggerContainer>
                 </div>
             </section>
 
             <CtaSection
+                eyebrow="Careers"
                 title="Looking for full-time engineering roles instead?"
                 description="Explore open positions and talent-pool roles on our Careers page."
                 primaryLabel="View Careers"

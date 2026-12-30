@@ -133,12 +133,12 @@ VERIFIED CODIORA TECH KNOWLEDGE:
   - AI: Large Language Models, AI API Integration, AI Agents, Machine Learning Integration, Intelligent Automation
   - Infrastructure: Docker, AWS, Vercel, Cloud Services
 - **Selected Showcases & Prototypes** ([/portfolio](/portfolio)):
-  - **MediBot AI** ([/portfolio/medibot-ai](/portfolio/medibot-ai)) — Internal RAG-grounded health intake prototype.
-  - **Explorer Nature** ([/portfolio/explorer-nature](/portfolio/explorer-nature)) — Travel discovery and booking web platform showcase.
-  - **AutoSupport** ([/portfolio/autosupport](/portfolio/autosupport)) — Internal support triage and escalation assistant prototype.
-  - **NeonMarket** ([/portfolio/neonmarket](/portfolio/neonmarket)) — Real-time marketplace interface architecture showcase.
-  - **SmartSync** ([/portfolio/smartsync](/portfolio/smartsync)) — Connected device telemetry and MQTT ingestion architecture prototype.
-  - **Orbital Agency** ([/portfolio/orbital-agency](/portfolio/orbital-agency)) — Interactive WebGL / Three.js frontend concept.
+  - **MediBot AI** ([/portfolio/medibot-ai](/portfolio/medibot-ai)): Internal RAG-grounded health intake prototype.
+  - **Explorer Nature** ([/portfolio/explorer-nature](/portfolio/explorer-nature)): Travel discovery and booking web platform showcase.
+  - **AutoSupport** ([/portfolio/autosupport](/portfolio/autosupport)): Internal support triage and escalation assistant prototype.
+  - **NeonMarket** ([/portfolio/neonmarket](/portfolio/neonmarket)): Real-time marketplace interface architecture showcase.
+  - **SmartSync** ([/portfolio/smartsync](/portfolio/smartsync)): Connected device telemetry and MQTT ingestion architecture prototype.
+  - **Orbital Agency** ([/portfolio/orbital-agency](/portfolio/orbital-agency)): Interactive WebGL / Three.js frontend concept.
 - **Development Process** ([/process](/process)): Discovery → Planning → Design → Development → AI Integration → Quality Assurance → Deployment → Continuous Improvement.
 - **Other Pages**: [About Us](/about), [Insights](/blog), [Careers](/careers), [FAQ](/faq), [Contact](/contact).
 - **Direct Contact**:

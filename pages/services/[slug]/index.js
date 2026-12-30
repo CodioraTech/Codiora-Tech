@@ -127,7 +127,7 @@ function ServiceUniqueModule({ slug, service }) {
             {
                 icon: Sliders,
                 title: 'Deterministic Rules Where Precision Matters',
-                desc: 'Calculations, schema validations, permissions, and state transitions run in deterministic code—never left to probabilistic guesswork.',
+                desc: 'Calculations, schema validations, permissions, and state transitions run in deterministic code rather than probabilistic guesswork.',
             },
             {
                 icon: ShieldCheck,

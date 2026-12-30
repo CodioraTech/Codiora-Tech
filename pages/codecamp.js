@@ -51,7 +51,7 @@ export default function CodeCamp() {
             <PageHeader
                 eyebrow="Engineering Education"
                 title="CodeCamp: Practical full-stack & AI engineering training."
-                description="Built around real software workflows—clean repositories, pull requests, API architecture, and applied AI fundamentals rather than copy-paste tutorials."
+                description="Built around real software workflows including clean repositories, pull requests, API architecture, and applied AI fundamentals rather than copy-paste tutorials."
                 breadcrumbs={[{ label: 'CodeCamp', href: '/codecamp' }]}
                 actions={
                     <Button href="/counseling" variant="primary" size="md" arrow>

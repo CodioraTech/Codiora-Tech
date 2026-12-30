@@ -65,7 +65,7 @@ const BLUEPRINTS = [
         engagementFit: 'Discovery + Milestone Build',
         icon: Cpu,
         summary:
-            'Designed for teams adding trustworthy AI features grounded in internal documentation—combining hybrid retrieval, strict validation, and safe fallbacks.',
+            'Designed for teams adding trustworthy AI features grounded in internal documentation, combining hybrid retrieval, strict validation, and safe fallbacks.',
         layers: [
             {
                 step: 'Layer 01',
@@ -147,7 +147,7 @@ const BLUEPRINTS = [
         engagementFit: 'Technical Audit + Execution',
         icon: Cloud,
         summary:
-            'Ideal for teams untangling fragile deployments, slow queries, or legacy hosting—establishing reproducible Docker builds, CI gates, and clear monitoring.',
+            'Ideal for teams untangling fragile deployments, slow queries, or legacy hosting, establishing reproducible Docker builds, CI gates, and clear monitoring.',
         layers: [
             {
                 step: 'Layer 01',

@@ -88,7 +88,7 @@ const WHY_ITEMS = [
     {
         title: 'Scalable & Future-Ready',
         description:
-            'Built on proven open-source foundations—React, Next.js, Node.js, Python, PostgreSQL, and Docker—so your digital systems evolve cleanly without vendor lock-in.',
+            'Built on proven open-source foundations including React, Next.js, Node.js, Python, PostgreSQL, and Docker so your digital systems evolve cleanly without vendor lock-in.',
     },
     {
         title: 'Client-Centric Approach',
@@ -106,7 +106,7 @@ const ENGINEERING_STANDARDS = [
     {
         step: '01',
         statement:
-            'Every platform starts with clean data models, modular architecture, and readable TypeScript or JavaScript—so your systems remain fast, maintainable, and ready to scale long after launch.',
+            'Every platform starts with clean data models, modular architecture, and readable TypeScript or JavaScript, so your systems remain fast, maintainable, and ready to scale long after launch.',
         owner: 'Software Engineering',
         role: 'Full-Stack & SaaS Architecture',
         iconKey: 'code',
@@ -114,7 +114,7 @@ const ENGINEERING_STANDARDS = [
     {
         step: '02',
         statement:
-            'We integrate LLMs, RAG retrieval pipelines, and workflow agents where they genuinely remove bottlenecks—backed by strict schema validation, clear fallbacks, and transparent human oversight.',
+            'We integrate LLMs, RAG retrieval pipelines, and workflow agents where they genuinely remove bottlenecks, backed by strict schema validation, clear fallbacks, and transparent human oversight.',
         owner: 'Applied AI & Automation',
         role: 'Intelligent Systems & Workflows',
         iconKey: 'cpu',
@@ -826,7 +826,7 @@ export default function Home() {
                                                 <div className="relative aspect-[16/10.5] w-full overflow-hidden bg-surface-muted">
                                                     <Image
                                                         src={project.image}
-                                                        alt={`${project.title} — ${project.category}`}
+                                                        alt={`${project.title}: ${project.category}`}
                                                         fill
                                                         priority={idx === 0}
                                                         sizes="(max-width: 768px) 100vw, 33vw"
@@ -1057,7 +1057,7 @@ export default function Home() {
                 <CtaSection
                     eyebrow="Start a Project"
                     title="Ready to Take Your Business to the Next Level with Smart AI?"
-                    description="Let's turn your next big idea into a reliable digital product—engineered cleanly across custom software, AI, automation, and cloud scale."
+                    description="Let's turn your next big idea into a reliable digital product, engineered cleanly across custom software, AI, automation, and cloud scale."
                     primaryLabel="Get Free Consultation"
                     primaryHref="/contact"
                     secondaryLabel="Explore Our Work"

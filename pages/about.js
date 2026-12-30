@@ -1,12 +1,13 @@
-import { CheckCircle2, Compass, Cpu, Eye, ShieldCheck, Target, Users } from 'lucide-react';
+import Link from 'next/link';
+import { CheckCircle2, Compass, Eye, ShieldCheck, Target, Users } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
 import FounderMessage from '@/components/FounderMessage';
 import Button from '@/components/ui/Button';
 import CtaSection from '@/components/ui/CtaSection';
+import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 import { getCoreServices } from '@/lib/services';
-import Link from 'next/link';
 
 const PRINCIPLES = [
     {
@@ -19,11 +20,11 @@ const PRINCIPLES = [
     },
     {
         title: 'Practical, grounded AI',
-        desc: 'We apply LLMs, RAG, and automation where they create genuine operational leverage—paired with deterministic validation and human oversight.',
+        desc: 'We apply LLMs, RAG, and automation where they create genuine operational leverage, paired with deterministic validation and human oversight.',
     },
     {
         title: 'Security & accessibility as defaults',
-        desc: 'Input validation, environment secret hygiene, semantic HTML, and responsive usability are built into standard delivery, not deferred.',
+        desc: 'Input validation, environment secret hygiene, semantic HTML, and responsive usability are built into standard delivery from day one.',
     },
 ];
 
@@ -31,7 +32,7 @@ const TEAM_APPROACH = [
     {
         icon: Users,
         title: 'Direct Engineering Collaboration',
-        desc: 'Clients speak directly with the engineers making architectural and implementation decisions—preventing requirements from getting lost in translation.',
+        desc: 'Clients speak directly with the engineers making architectural and implementation decisions so requirements stay crystal clear.',
     },
     {
         icon: Compass,
@@ -75,173 +76,185 @@ export default function About() {
             />
 
             {/* Company Introduction & Engineering Philosophy */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
-                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                    <div className="lg:col-span-5">
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-                            Engineering Philosophy
-                        </span>
-                        <h2 className="font-heading text-3xl sm:text-4xl font-bold text-forest mt-3 leading-tight">
-                            Software built to endure real-world usage, not just launch day.
-                        </h2>
-                    </div>
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Philosophy"
+                        title="Software built to endure real-world usage, not just launch day."
+                        description="Modern businesses need clear technical judgment, reliable engineering execution, and software that solves operational problems cleanly."
+                        className="mb-10 sm:mb-12"
+                    />
 
-                    <div className="lg:col-span-7 space-y-5 text-base text-ink-secondary leading-relaxed">
-                        <p>
-                            Modern businesses do not need bloated slide decks or trend-driven technology stacks. They need clear technical judgment, reliable engineering execution, and software that solves operational problems cleanly.
-                        </p>
-                        <p className="text-ink-muted">
-                            At Codiora Tech, we combine full-stack web and backend software engineering with applied AI integration and cloud discipline. Whether architecting a custom SaaS platform, embedding a retrieval-grounded AI assistant, automating cross-system workflows, or hardening deployment pipelines, our focus stays on long-term reliability and clarity.
-                        </p>
-                    </div>
+                    <ScrollReveal y={18} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-7 sm:p-8">
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.7]">
+                                At Codiora Tech, we combine full-stack web and backend software engineering with applied AI integration and cloud discipline. We skip bloated slide decks and focus on architecture that holds up in production.
+                            </p>
+                        </div>
+                        <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-7 sm:p-8">
+                            <p className="text-sm sm:text-base text-ink-muted leading-[1.7]">
+                                Whether architecting a custom SaaS platform, embedding a retrieval-grounded AI assistant, automating cross-system workflows, or hardening deployment pipelines, our focus stays on long-term reliability and clarity.
+                            </p>
+                        </div>
+                    </ScrollReveal>
                 </div>
             </section>
 
             {/* Mission & Vision */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-y border-line">
-                <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="bg-canvas border border-line rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
-                        <div>
-                            <div className="w-12 h-12 rounded-2xl bg-lime-soft border border-lime-border text-forest flex items-center justify-center mb-6">
-                                <Target className="w-5 h-5" aria-hidden="true" />
-                            </div>
-                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-                                Mission
-                            </span>
-                            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2 mb-4">
-                                Deliver dependable software and practical AI engineering.
-                            </h2>
-                            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-                                Help startups, growing companies, and operational teams turn complex product ideas and manual workflows into clean, maintainable digital systems that deliver lasting business value.
-                            </p>
-                        </div>
-                    </div>
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Purpose"
+                        title="Mission & long-term engineering direction."
+                        description="Practical goals that guide every software architecture, AI workflow, and client partnership."
+                        className="mb-12 sm:mb-14"
+                    />
 
-                    <div className="bg-forest text-white border border-forest-soft rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
-                        <div>
-                            <div className="w-12 h-12 rounded-2xl bg-white/10 text-lime-brand flex items-center justify-center mb-6">
-                                <Eye className="w-5 h-5" aria-hidden="true" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <ScrollReveal y={20} className="bg-white border border-line rounded-[26px] p-8 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <div className="w-12 h-12 rounded-full bg-[#E5EFE0] text-forest flex items-center justify-center mb-6">
+                                    <Target className="w-5 h-5" aria-hidden="true" />
+                                </div>
+                                <span className="text-xs font-medium text-sage">Mission</span>
+                                <h3 className="font-heading text-2xl sm:text-[1.75rem] font-medium tracking-[-0.02em] text-[#0D1410] mt-2 mb-4 leading-snug">
+                                    Deliver dependable software and practical AI engineering.
+                                </h3>
+                                <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                                    Help startups, growing companies, and operational teams turn complex product ideas and manual workflows into clean, maintainable digital systems that deliver lasting business value.
+                                </p>
                             </div>
-                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-lime-brand">
-                                Vision &amp; Long-Term Direction
-                            </span>
-                            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-2 mb-4">
-                                A trusted long-term technology partner for intelligent products.
-                            </h2>
-                            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                                Grow as an engineering-driven company recognized for thoughtful software architecture, responsible AI adoption, transparent collaboration, and digital products that stand the test of real operational scale.
-                            </p>
-                        </div>
+                        </ScrollReveal>
+
+                        <ScrollReveal y={20} delay={0.08} className="bg-forest text-white border border-forest-soft rounded-[26px] p-8 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <div className="w-12 h-12 rounded-full bg-white/10 text-lime-brand flex items-center justify-center mb-6">
+                                    <Eye className="w-5 h-5" aria-hidden="true" />
+                                </div>
+                                <span className="text-xs font-medium text-lime-brand">
+                                    Vision &amp; Direction
+                                </span>
+                                <h3 className="font-heading text-2xl sm:text-[1.75rem] font-medium tracking-[-0.02em] text-white mt-2 mb-4 leading-snug">
+                                    A trusted long-term technology partner for intelligent products.
+                                </h3>
+                                <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+                                    Grow as an engineering-driven company recognized for thoughtful software architecture, responsible AI adoption, transparent collaboration, and digital products that stand the test of real operational scale.
+                                </p>
+                            </div>
+                        </ScrollReveal>
                     </div>
                 </div>
             </section>
 
             {/* Core Capabilities */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
-                        eyebrow="Core Capabilities"
+                        eyebrow="Capabilities"
                         title="Four tightly connected areas of engineering."
-                        className="mb-12"
+                        description="From core web platforms to applied AI pipelines and resilient cloud operations."
+                        className="mb-12 sm:mb-14"
                     />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <StaggerContainer stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {coreServices.map((service) => (
-                            <Link
-                                key={service.slug}
-                                href={`/services/${service.slug}`}
-                                className="group bg-white border border-line rounded-3xl p-6 hover:border-forest/25 hover:shadow-card transition-all flex flex-col justify-between"
-                            >
-                                <div>
-                                    <span className="font-heading text-xs font-bold text-sage tracking-wider">
-                                        {service.number}
+                            <StaggerItem key={service.slug} y={20}>
+                                <Link
+                                    href={`/services/${service.slug}`}
+                                    className="group bg-[#F9FAF8] border border-line rounded-[24px] p-6 sm:p-7 hover:bg-white hover:border-forest/25 hover:shadow-card transition-all flex flex-col justify-between h-full"
+                                >
+                                    <div>
+                                        <span className="font-heading text-xs font-bold text-sage tracking-wider">
+                                            {service.number}
+                                        </span>
+                                        <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mt-2 mb-2 group-hover:text-sage transition-colors">
+                                            {service.title}
+                                        </h3>
+                                        <p className="text-sm text-ink-muted leading-relaxed">
+                                            {service.summary}
+                                        </p>
+                                    </div>
+                                    <span className="mt-6 text-xs font-semibold text-forest">
+                                        Explore →
                                     </span>
-                                    <h3 className="font-heading text-lg font-bold text-forest mt-2 mb-2 group-hover:text-sage transition-colors">
-                                        {service.title}
-                                    </h3>
-                                    <p className="text-sm text-ink-muted leading-relaxed">
-                                        {service.summary}
-                                    </p>
-                                </div>
-                                <span className="mt-5 text-xs font-semibold text-forest">
-                                    Explore →
-                                </span>
-                            </Link>
+                                </Link>
+                            </StaggerItem>
                         ))}
-                    </div>
+                    </StaggerContainer>
                 </div>
             </section>
 
             {/* Development Principles & Team Approach */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-y border-line">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
                 <div className="max-w-7xl mx-auto space-y-20">
                     <div>
                         <SectionHeader
-                            eyebrow="Development Principles"
+                            eyebrow="Principles"
                             title="How we make engineering decisions."
-                            className="mb-10"
+                            description="Simple, durable rules we follow across every sprint, architecture review, and deployment."
+                            className="mb-12"
                         />
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <StaggerContainer stagger={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {PRINCIPLES.map((item) => (
-                                <div
-                                    key={item.title}
-                                    className="bg-canvas border border-line rounded-3xl p-7 flex items-start gap-4"
-                                >
-                                    <CheckCircle2
-                                        className="w-5 h-5 text-sage shrink-0 mt-0.5"
-                                        aria-hidden="true"
-                                    />
-                                    <div>
-                                        <h3 className="font-heading text-lg font-bold text-forest mb-1.5">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-sm text-ink-muted leading-relaxed">
-                                            {item.desc}
-                                        </p>
+                                <StaggerItem key={item.title} y={18}>
+                                    <div className="bg-white border border-line rounded-[24px] p-7 flex items-start gap-4 h-full">
+                                        <CheckCircle2
+                                            className="w-5 h-5 text-sage shrink-0 mt-0.5"
+                                            aria-hidden="true"
+                                        />
+                                        <div>
+                                            <h3 className="font-heading text-lg font-medium text-[#0D1410] mb-1.5">
+                                                {item.title}
+                                            </h3>
+                                            <p className="text-sm text-ink-muted leading-relaxed">
+                                                {item.desc}
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
+                                </StaggerItem>
                             ))}
-                        </div>
+                        </StaggerContainer>
                     </div>
 
                     <div>
                         <SectionHeader
                             eyebrow="Team Approach"
                             title="Lean, accountable, and built around clear communication."
-                            className="mb-10"
+                            description="Direct access to the builders owning your codebase, documentation, and cloud handover."
+                            className="mb-12"
                         />
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <StaggerContainer stagger={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {TEAM_APPROACH.map((item) => {
                                 const Icon = item.icon;
                                 return (
-                                    <div
-                                        key={item.title}
-                                        className="bg-canvas border border-line rounded-3xl p-7"
-                                    >
-                                        <div className="w-11 h-11 rounded-2xl bg-white border border-line text-forest flex items-center justify-center mb-5">
-                                            <Icon className="w-5 h-5" aria-hidden="true" />
+                                    <StaggerItem key={item.title} y={18}>
+                                        <div className="bg-white border border-line rounded-[24px] p-7 h-full">
+                                            <div className="w-11 h-11 rounded-full bg-[#9BB08E] text-white flex items-center justify-center mb-5">
+                                                <Icon className="w-5 h-5" aria-hidden="true" />
+                                            </div>
+                                            <h3 className="font-heading text-lg font-medium text-[#0D1410] mb-2">
+                                                {item.title}
+                                            </h3>
+                                            <p className="text-sm text-ink-muted leading-relaxed">
+                                                {item.desc}
+                                            </p>
                                         </div>
-                                        <h3 className="font-heading text-lg font-bold text-forest mb-2">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-sm text-ink-muted leading-relaxed">
-                                            {item.desc}
-                                        </p>
-                                    </div>
+                                    </StaggerItem>
                                 );
                             })}
-                        </div>
+                        </StaggerContainer>
                     </div>
                 </div>
             </section>
 
             {/* Verified Founder Message */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-5xl mx-auto">
                     <FounderMessage />
                 </div>
             </section>
 
             <CtaSection
+                eyebrow="Start a Project"
                 title="Looking for a dependable engineering partner?"
                 description="Let's discuss your product goals, technical challenges, and how we can help move them forward."
                 primaryLabel="Get in Touch"

@@ -15,7 +15,7 @@ export default function ProjectCard({ project, priority = false }) {
             <div className="relative aspect-[16/10] w-full bg-surface-muted overflow-hidden border-b border-line">
                 <Image
                     src={project.image}
-                    alt={`${project.title} — ${project.category}`}
+                    alt={`${project.title}: ${project.category}`}
                     fill
                     priority={priority}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

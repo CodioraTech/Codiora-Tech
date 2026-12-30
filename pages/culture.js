@@ -8,7 +8,7 @@ const CULTURE_VALUES = [
     {
         icon: Code2,
         title: 'Craft & Readability',
-        desc: 'We write code for the next engineer who will read it—favoring clear abstractions, consistent naming, and thorough reviews.',
+        desc: 'We write code for the next engineer who will read it, favoring clear abstractions, consistent naming, and thorough reviews.',
     },
     {
         icon: BookOpen,
@@ -33,7 +33,7 @@ const CULTURE_VALUES = [
     {
         icon: CheckCircle2,
         title: 'Continuous Learning',
-        desc: 'Technology shifts rapidly—especially in AI. We test new approaches critically and adopt what proves reliable in production.',
+        desc: 'Technology shifts rapidly, especially in AI. We test new approaches critically and adopt what proves reliable in production.',
     },
 ];
 

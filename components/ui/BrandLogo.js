@@ -48,7 +48,7 @@ export default function BrandLogo({
         <Link
             href={href}
             onClick={onClick}
-            aria-label="Codiora Tech — Home"
+            aria-label="Codiora Tech Home"
             className="inline-flex items-center rounded-lg focus-visible:outline-none"
         >
             {inner}

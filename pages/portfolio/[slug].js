@@ -40,7 +40,7 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
         <>
             <SEO
                 title={`${project.title} | Case Study | Codiora Tech`}
-                description={`${project.title} — ${project.tagline} (${project.projectType} by Codiora Tech).`}
+                description={`${project.title}: ${project.tagline} (${project.projectType} by Codiora Tech).`}
                 canonicalPath={`/portfolio/${slug}`}
                 ogImage={project.image}
                 breadcrumbs={breadcrumbs}
@@ -80,7 +80,7 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
                     <div className="relative aspect-[16/9] w-full rounded-[2rem] overflow-hidden border border-line bg-surface-muted shadow-card">
                         <Image
                             src={project.image}
-                            alt={`${project.title} — ${project.tagline}`}
+                            alt={`${project.title}: ${project.tagline}`}
                             fill
                             priority
                             sizes="(max-width: 1200px) 100vw, 1152px"

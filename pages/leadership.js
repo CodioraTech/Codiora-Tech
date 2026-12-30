@@ -8,7 +8,7 @@ import CtaSection from '@/components/ui/CtaSection';
 const LEADERSHIP_PRINCIPLES = [
     {
         title: 'Technical Clarity Over Hype',
-        desc: 'Architectural decisions are explained in plain language—trade-offs, maintenance impact, and cost implications included.',
+        desc: 'Architectural decisions are explained in plain language, including trade-offs, maintenance impact, and cost implications.',
     },
     {
         title: 'Hands-On Architecture Review',

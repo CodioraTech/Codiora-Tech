@@ -6,6 +6,7 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { EmptyState } from '@/components/ui/States';
 import CtaSection from '@/components/ui/CtaSection';
+import { StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 import { PORTFOLIO_CATEGORIES, portfolioProjects } from '@/lib/portfolio';
 
 const ENGINEERING_COMMITMENTS = [
@@ -22,7 +23,7 @@ const ENGINEERING_COMMITMENTS = [
     {
         number: '03',
         title: 'Honest Representation',
-        desc: 'Every showcase below clearly states whether it is an internal prototype, architecture concept, or client build—without inflated claims.',
+        desc: 'Every showcase below clearly states whether it is an internal prototype, architecture concept, or client build without inflated claims.',
     },
     {
         number: '04',
@@ -56,8 +57,15 @@ export default function Portfolio() {
             />
 
             {/* Filter & Project Discovery Grid */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Work Showcase"
+                        title="Explore builds by engineering discipline."
+                        description="Filter across full-stack software, AI engineering, business automation, and cloud architecture prototypes."
+                        className="mb-10 sm:mb-12"
+                    />
+
                     {/* Category Filter Bar */}
                     <div
                         role="tablist"
@@ -81,7 +89,7 @@ export default function Portfolio() {
                                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all ${
                                         active
                                             ? 'bg-forest text-white border-forest shadow-soft'
-                                            : 'bg-white text-ink-muted border-line hover:border-forest/30 hover:text-forest'
+                                            : 'bg-[#F9FAF8] text-ink-muted border-line hover:border-forest/30 hover:text-forest'
                                     }`}
                                 >
                                     <span>{category}</span>
@@ -89,7 +97,7 @@ export default function Portfolio() {
                                         className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                                             active
                                                 ? 'bg-lime-brand text-forest'
-                                                : 'bg-surface-muted text-ink-muted'
+                                                : 'bg-white text-ink-muted border border-line'
                                         }`}
                                     >
                                         {count}
@@ -122,37 +130,38 @@ export default function Portfolio() {
             </section>
 
             {/* Engineering Commitments */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Delivery Standards"
-                        title="What stays consistent across every project we build."
-                        className="mb-12"
+                        title="What stays consistent across every build."
+                        description="Clear engineering defaults that keep your codebase transparent, portable, and ready for real growth."
+                        className="mb-12 sm:mb-14"
                     />
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <StaggerContainer stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {ENGINEERING_COMMITMENTS.map((item) => (
-                            <div
-                                key={item.number}
-                                className="bg-canvas border border-line rounded-3xl p-7"
-                            >
-                                <div className="flex items-center justify-between mb-5">
-                                    <span className="font-heading text-xs font-bold text-sage tracking-wider">
-                                        {item.number}
-                                    </span>
-                                    <CheckCircle2 className="w-4 h-4 text-sage" aria-hidden="true" />
+                            <StaggerItem key={item.number} y={20}>
+                                <div className="bg-white border border-line rounded-[24px] p-7 h-full">
+                                    <div className="flex items-center justify-between mb-5">
+                                        <span className="font-heading text-xs font-bold text-sage tracking-wider">
+                                            {item.number}
+                                        </span>
+                                        <CheckCircle2 className="w-4 h-4 text-sage" aria-hidden="true" />
+                                    </div>
+                                    <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-2">
+                                        {item.title}
+                                    </h3>
+                                    <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
                                 </div>
-                                <h3 className="font-heading text-lg font-bold text-forest mb-2">
-                                    {item.title}
-                                </h3>
-                                <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
-                            </div>
+                            </StaggerItem>
                         ))}
-                    </div>
+                    </StaggerContainer>
                 </div>
             </section>
 
             <CtaSection
+                eyebrow="Start a Project"
                 title="Planning a custom software or AI project?"
                 description="Share your product concept or workflow challenge and let's map out the architecture together."
                 primaryLabel="Start a Project"

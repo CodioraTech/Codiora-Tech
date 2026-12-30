@@ -61,7 +61,7 @@ const FAQ_DATA = {
         },
         {
             q: 'Where are applications deployed and hosted?',
-            a: 'We deploy to your preferred cloud infrastructure—commonly Vercel for Next.js frontends and AWS or containerized Docker hosts for backend services and databases.',
+            a: 'We deploy to your preferred cloud infrastructure, commonly Vercel for Next.js frontends and AWS or containerized Docker hosts for backend services and databases.',
         },
         {
             q: 'How do you handle security and accessibility?',

@@ -6,7 +6,7 @@ const MODELS = [
         name: 'Milestone Project Delivery',
         badge: 'Best for Defined Products',
         description:
-            'A structured engagement scoped around clearly defined deliverables, architecture milestones, and acceptance criteria—ideal for new web platforms, MVPs, or bounded automation builds.',
+            'A structured engagement scoped around clearly defined deliverables, architecture milestones, and acceptance criteria, ideal for new web platforms, MVPs, or bounded automation builds.',
         points: [
             'Written discovery brief & architecture plan up front',
             'Milestone-linked progress reviews and staging builds',
@@ -19,7 +19,7 @@ const MODELS = [
         name: 'Dedicated Engineering Retainer',
         badge: 'Best for Evolving Products',
         description:
-            'Ongoing software, AI, and cloud engineering capacity embedded alongside your product roadmap—well suited for SaaS teams shipping iterative features and continuous improvements.',
+            'Ongoing software, AI, and cloud engineering capacity embedded alongside your product roadmap, well suited for SaaS teams shipping iterative features and continuous improvements.',
         points: [
             'Direct collaboration with dedicated engineers',
             'Iterative sprint cadence with weekly staging updates',
@@ -32,7 +32,7 @@ const MODELS = [
         name: 'Technical Audit & AI Advisory',
         badge: 'Best for Scoping & Modernization',
         description:
-            'A focused technical review of your existing codebase, infrastructure, or AI automation opportunity—delivering an actionable roadmap before committing to full implementation.',
+            'A focused technical review of your existing codebase, infrastructure, or AI automation opportunity that delivers an actionable roadmap before committing to full implementation.',
         points: [
             'Codebase, architecture & security hygiene review',
             'Honest evaluation of AI / RAG vs. standard software options',

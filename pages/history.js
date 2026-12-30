@@ -7,7 +7,7 @@ const EVOLUTION_PILLARS = [
     {
         step: '01',
         title: 'Foundations in Full-Stack Web Engineering',
-        desc: 'Codiora Tech began with a focus on clean web engineering—building modern React, Next.js, and backend API systems structured for maintainability.',
+        desc: 'Codiora Tech began with a focus on clean web engineering, building modern React, Next.js, and backend API systems structured for maintainability.',
     },
     {
         step: '02',

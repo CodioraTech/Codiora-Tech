@@ -32,7 +32,7 @@ const SECURITY_PRACTICES = [
     {
         icon: Lock,
         title: 'Environment & Secret Hygiene',
-        desc: 'Private API keys and credentials remain server-side in environment variables—never committed to Git or leaked into client bundles.',
+        desc: 'Private API keys and credentials remain server-side in environment variables, never committed to Git or leaked into client bundles.',
     },
     {
         icon: ShieldCheck,
