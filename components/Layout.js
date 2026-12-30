@@ -10,19 +10,19 @@ const Layout = ({ children }) => {
 
     useEffect(() => {
         if ('requestIdleCallback' in window) {
-            const idleId = window.requestIdleCallback(() => setShouldLoadChat(true), { timeout: 2500 });
+            const idleId = window.requestIdleCallback(() => setShouldLoadChat(true), { timeout: 2200 });
             return () => window.cancelIdleCallback(idleId);
         } else {
-            const timer = setTimeout(() => setShouldLoadChat(true), 1200);
+            const timer = setTimeout(() => setShouldLoadChat(true), 1000);
             return () => clearTimeout(timer);
         }
     }, []);
 
     return (
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen bg-canvas text-forest">
             <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-5 focus:py-3 focus:bg-teal-600 focus:text-white focus:font-bold focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-teal-300 transition-all"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:px-5 focus:py-3 focus:bg-forest focus:text-lime-brand focus:font-semibold focus:text-sm focus:rounded-full focus:shadow-elevated focus:outline-none focus:ring-2 focus:ring-lime-brand"
             >
                 Skip to main content
             </a>

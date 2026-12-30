@@ -1,88 +1,124 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-    font-family: var(--font-poppins), 'Poppins', sans-serif;
-    @apply bg-dark text-primary transition-colors duration-300;
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: #F8F9F6;
+        color: #17221B;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #F8F9F6;
+        color: #17221B;
+        overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-manrope), 'Manrope', system-ui, -apple-system, sans-serif;
+        color: #17221B;
+        letter-spacing: -0.025em;
+    }
+
+    ::selection {
+        background-color: #B8E986;
+        color: #17221B;
+    }
 }
 
 /* Accessible Keyboard Focus Indicators */
 :focus-visible {
-    outline: 2px solid #0d9488 !important;
+    outline: 2px solid #17221B !important;
     outline-offset: 2px !important;
 }
 
-/* Dark Mode Overrides - Forced to Light Theme logic */
-html.dark body {
-    @apply bg-dark text-primary;
+.bg-forest :focus-visible,
+.bg-forest-deep :focus-visible {
+    outline-color: #B8E986 !important;
 }
 
-/* Glassmorphism Utilities */
-.glass-panel {
-    @apply bg-white/80 dark:bg-glass backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xl;
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
-.text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-secondary;
+/* Subtle Architectural Surface Utilities */
+.editorial-card {
+    @apply bg-white border border-line rounded-3xl shadow-soft transition-all duration-300;
 }
 
-.glow-text {
-    text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+.editorial-card-hover {
+    @apply hover:border-forest/20 hover:shadow-card hover:-translate-y-0.5;
 }
 
-/* Scrollbar */
+.subtle-grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(23, 34, 27, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 34, 27, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.dark-grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(184, 233, 134, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 233, 134, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* Clean Scrollbars */
 ::-webkit-scrollbar {
     width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    @apply bg-dark;
+    background: #F8F9F6;
 }
 
 ::-webkit-scrollbar-thumb {
-    @apply bg-gray-800 rounded-full hover:bg-accent;
+    background: #CBD3CC;
+    border-radius: 9999px;
 }
 
-/* Custom Chat Scrollbar */
+::-webkit-scrollbar-thumb:hover {
+    background: #68736B;
+}
+
 .chat-scrollbar::-webkit-scrollbar {
     width: 4px;
 }
+
 .chat-scrollbar::-webkit-scrollbar-track {
     background: transparent;
 }
+
 .chat-scrollbar::-webkit-scrollbar-thumb {
-    background: #cbd5e1; /* slate-300 */
-    border-radius: 10px;
+    background: #D2DBD4;
+    border-radius: 9999px;
 }
+
 .chat-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8; /* slate-400 */
+    background: #68736B;
 }
 
-/* Canvas Container */
-.canvas-container {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    pointer-events: none;
+/* Hide scrollbars cleanly where horizontal pill scrolling is used */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
 }
 
-/* 120 FPS High-Refresh Rate Hardware Compositor Acceleration */
-html {
-    scroll-behavior: smooth;
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
-
-.mesh-blob,
-[class*="blur-"],
-.animate-pulse-slow {
-    transform: translate3d(0, 0, 0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    perspective: 1000px;
-    will-change: transform, opacity;
-    contain: layout paint style;
-}

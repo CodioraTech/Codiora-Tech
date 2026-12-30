@@ -1,6 +1,7 @@
 import React from 'react';
-import { captureException } from '@/lib/errorMonitoring';
 import Link from 'next/link';
+import { AlertTriangle } from 'lucide-react';
+import { captureException } from '@/lib/errorMonitoring';
 
 export default class ErrorBoundary extends React.Component {
     constructor(props) {
@@ -19,29 +20,30 @@ export default class ErrorBoundary extends React.Component {
     render() {
         if (this.state.hasError) {
             return (
-                <div className="min-h-screen bg-[#f8fafc] text-[#122a46] flex items-center justify-center p-6">
-                    <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-[#122a46]/10 shadow-2xl text-center">
-                        <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mx-auto mb-6">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                            </svg>
+                <div className="min-h-[70vh] bg-canvas text-forest flex items-center justify-center p-6">
+                    <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-line shadow-card text-center">
+                        <div className="w-14 h-14 rounded-2xl bg-lime-soft border border-lime-border text-forest flex items-center justify-center mx-auto mb-5">
+                            <AlertTriangle className="w-6 h-6" aria-hidden="true" />
                         </div>
-                        <h2 className="text-2xl font-black text-[#122a46] mb-3">Something went wrong</h2>
-                        <p className="text-slate-500 text-sm leading-relaxed mb-6">
-                            Our automated telemetry has logged this event. Please refresh or return to the homepage.
+                        <h2 className="font-heading text-2xl font-bold text-forest mb-2">
+                            Something went wrong
+                        </h2>
+                        <p className="text-ink-muted text-sm leading-relaxed mb-6">
+                            An unexpected error occurred while rendering this view. Please try reloading or return to the homepage.
                         </p>
-                        <div className="flex gap-4 justify-center">
+                        <div className="flex flex-wrap gap-3 justify-center">
                             <button
+                                type="button"
                                 onClick={() => this.setState({ hasError: false, error: null })}
-                                className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                                className="px-5 py-2.5 rounded-full bg-forest hover:bg-forest-muted text-white font-semibold text-xs transition-colors"
                             >
                                 Try Again
                             </button>
                             <Link
                                 href="/"
-                                className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#122a46] font-bold text-xs uppercase tracking-wider transition-colors inline-block"
+                                className="px-5 py-2.5 rounded-full bg-surface-muted hover:bg-line text-forest font-semibold text-xs border border-line transition-colors"
                             >
-                                Home
+                                Back to Home
                             </Link>
                         </div>
                     </div>

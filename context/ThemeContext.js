@@ -1,28 +1,18 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext } from 'react';
 
-const ThemeContext = createContext();
+const ThemeContext = createContext({
+    theme: 'light',
+    toggleTheme: () => {},
+});
 
 export function ThemeProvider({ children }) {
-    // Always default to 'dark'
-    const [theme, setTheme] = useState('dark');
-
-    useEffect(() => {
-        // Force 'dark' class on mount and never remove it
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-        setTheme('dark');
-    }, []);
-
-    // Toggle function that does nothing, just in case it's called somewhere
-    const toggleTheme = () => {
-        console.log("Theme is locked to dark mode.");
-    };
-
     return (
-        <ThemeContext.Provider value={{ theme, toggleTheme }}>
+        <ThemeContext.Provider value={{ theme: 'light', toggleTheme: () => {} }}>
             {children}
         </ThemeContext.Provider>
     );
 }
 
-export const useTheme = () => useContext(ThemeContext);
+export function useTheme() {
+    return useContext(ThemeContext);
+}

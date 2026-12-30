@@ -54,6 +54,26 @@ const nextConfig = {
                 destination: '/portfolio',
                 permanent: true,
             },
+            {
+                source: '/insights',
+                destination: '/blog',
+                permanent: true,
+            },
+            {
+                source: '/work',
+                destination: '/portfolio',
+                permanent: true,
+            },
+            {
+                source: '/terms',
+                destination: '/terms-conditions',
+                permanent: true,
+            },
+            {
+                source: '/privacy',
+                destination: '/privacy-policy',
+                permanent: true,
+            },
         ];
     },
     async headers() {
