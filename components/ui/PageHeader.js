@@ -1,4 +1,5 @@
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 
 /**
  * Cohesive Truvista-inspired inner-page header with framed soft-sage tint,
@@ -36,7 +37,7 @@ export default function PageHeader({
                             </div>
                         )}
 
-                        <div className="max-w-4xl">
+                        <ScrollReveal y={20} duration={0.55} className="max-w-4xl">
                             {eyebrow && (
                                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-line text-xs font-semibold uppercase tracking-[0.12em] text-sage mb-5 shadow-sm">
                                     <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
@@ -57,7 +58,7 @@ export default function PageHeader({
                             {meta && <div className="mt-6 flex flex-wrap items-center gap-2.5">{meta}</div>}
 
                             {actions && <div className="mt-7 flex flex-wrap items-center gap-3">{actions}</div>}
-                        </div>
+                        </ScrollReveal>
                     </div>
                 </div>
             </div>

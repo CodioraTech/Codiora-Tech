@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { ScrollProgressBar } from './ui/MotionPrimitives';
 
 const LiveChat = dynamic(() => import('./LiveChat'), { ssr: false });
 
@@ -26,6 +27,7 @@ const Layout = ({ children }) => {
             >
                 Skip to main content
             </a>
+            <ScrollProgressBar />
             <Navbar />
             <main id="main-content" className="flex-grow">
                 {children}

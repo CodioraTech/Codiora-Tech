@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 
 /**
  * Full-width soft sage-green editorial CTA banner matching the bottom band
@@ -27,7 +28,7 @@ export default function CtaSection({
             />
 
             <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24">
-                <div className="max-w-4xl">
+                <ScrollReveal y={26} duration={0.65} className="max-w-4xl">
                     <h2 className="font-heading text-3xl sm:text-4xl lg:text-[3rem] font-medium tracking-[-0.025em] leading-[1.12] text-white">
                         {eyebrow && (
                             <span className="inline-block text-xs sm:text-sm font-normal text-white/85 tracking-normal align-middle mr-4 sm:mr-6">
@@ -63,7 +64,7 @@ export default function CtaSection({
                             </Link>
                         )}
                     </div>
-                </div>
+                </ScrollReveal>
             </div>
         </section>
     );
