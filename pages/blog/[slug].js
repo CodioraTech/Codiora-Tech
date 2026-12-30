@@ -1,298 +1,247 @@
+import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ArrowLeft, ArrowRight, Calendar, Check, Clock, Share2 } from 'lucide-react';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import TechBadge from '@/components/ui/TechBadge';
+import CtaSection from '@/components/ui/CtaSection';
+import { SITE_CONFIG } from '@/lib/siteConfig';
+import { insightsBySlug, insightsList, getRelatedInsights } from '@/lib/insights';
 
-export const blogContent = {
-    "scaling-websockets": {
-        title: "Scaling Websockets to 1M+ Concurrent Connections",
-        category: "System Design",
-        date: "Oct 12, 2025",
-        readTime: "8 min read",
-        image: "https://images.unsplash.com/photo-1558494949-ef526b0042a0?q=80&w=1200&auto=format&fit=crop",
-        metaDesc: "How we tuned the Linux kernel and clustered Redis pub/sub to scale Node.js WebSockets to 1 million concurrent users.",
-        relatedService: {
-            name: "DevOps & Cloud Engineering",
-            url: "/services/devops-cloud",
-            anchorText: "DevOps and Cloud Architecture Services"
-        },
-        sections: [
-            {
-                heading: "The Challenge: Breaking the 50k Barrier",
-                body: "When building our real-time synchronization engine, we initially hit severe memory bottlenecks at 50,000 active connections. The default Node.js event loop became sluggish, file descriptor limits triggered socket dropouts, and CPU usage climbed to 100%. To scale to enterprise volume, we had to re-engineer every tier of the networking pipeline."
-            },
-            {
-                heading: "Linux Kernel Tuning & File Descriptors",
-                body: "A socket in Unix is fundamentally a file descriptor. We raised the system-wide limits via /etc/security/limits.conf, set fs.file-max to 2,097,152, and tuned the TCP keepalive parameters. Modifying net.ipv4.tcp_tw_reuse and adjusting the ephemeral port range ensured rapid socket recycling without connection leakage."
-            },
-            {
-                heading: "Distributed Redis Pub/Sub Cluster",
-                body: "Scaling horizontally required decoupling socket connections from application logic. By attaching Socket.io to a clustered Redis Pub/Sub stream, messages published on any regional ingress node propagated instantaneously to all target sockets. For teams designing distributed systems, our DevOps and Cloud Architecture Services help automate these multi-node setups."
-            },
-            {
-                heading: "Production Results",
-                body: "Under simulated load testing with distributed artillery instances, our cluster maintained 1,200,000 active WebSocket connections with a median delivery latency under 45ms and zero dropped frames."
-            }
-        ]
-    },
-    "redux-vs-zustand": {
-        title: "Why We Ditched Redux for Zustand",
-        category: "Frontend",
-        date: "Oct 08, 2025",
-        readTime: "5 min read",
-        image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1200&auto=format&fit=crop",
-        metaDesc: "How switching from Redux Toolkit to Zustand decreased bundle size by 40% and radically accelerated our frontend development velocity.",
-        relatedService: {
-            name: "Web Architecture",
-            url: "/services/web-architecture",
-            anchorText: "Modern Web Architecture & Engineering"
-        },
-        sections: [
-            {
-                heading: "The Boilerplate Tax",
-                body: "For years, Redux was the default state management choice. However, as our applications scaled to dozens of features, action creators, reducers, and slice definitions added unnecessary cognitive overhead. Small state changes required updates across multiple files, slowing down sprint velocity."
-            },
-            {
-                heading: "Zustand: Minimalist, Atomic State",
-                body: "Zustand provides a clean, hook-based API without context providers or boilerplate ceremonies. A store is created in a single call, and components only re-render when their explicitly selected slice changes. This selective subscription model eliminated re-render bottlenecks across our complex dashboard tables."
-            },
-            {
-                heading: "Bundle Size & Performance Gains",
-                body: "Replacing Redux Toolkit and related middlewares with Zustand trimmed 42KB of compressed JavaScript from our core bundle. Initial page load times improved markedly. If you are modernizing your frontend stack, explore our Web Architecture Services to build clean, maintainable web apps."
-            }
-        ]
-    },
-    "advanced-rag": {
-        title: "RAG Pipelines: Beyond the Basics",
-        category: "AI Engineering",
-        date: "Sep 29, 2025",
-        readTime: "12 min read",
-        image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop",
-        metaDesc: "Advanced techniques for enterprise RAG: hybrid search, Cohere re-ranking, and metadata filtering to eliminate LLM hallucinations.",
-        relatedService: {
-            name: "AI Automation & Intelligent Agents",
-            url: "/services/ai-automation",
-            anchorText: "Custom AI Automation & Agent Services"
-        },
-        sections: [
-            {
-                heading: "The Problem with Naive Vector Search",
-                body: "Standard cosine similarity search on chunked embeddings frequently returns documents that are semantically close but factually irrelevant. In healthcare and fintech applications, a hallucinated answer can cause critical regulatory failures."
-            },
-            {
-                heading: "Hybrid Search & Cross-Encoder Re-Ranking",
-                body: "We implement a dual-stage retrieval engine combining sparse lexical search (BM25) with dense vector embeddings (OpenAI text-embedding-3-large). Top candidate chunks are passed through a cross-encoder re-ranker, evaluating query context against every passage simultaneously before passing it into the model prompt."
-            },
-            {
-                heading: "Deterministic Guardrails in Production",
-                body: "By attaching deterministic verification pipelines and strict context grounding, our systems reduce hallucination rates to 0%. Learn more about how we build production-ready neural workflows with our Custom AI Automation Services."
-            }
-        ]
-    },
-    "k8s-edge": {
-        title: "Kubernetes at the Edge",
-        category: "DevOps",
-        date: "Sep 15, 2025",
-        readTime: "10 min read",
-        image: "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?q=80&w=1200&auto=format&fit=crop",
-        metaDesc: "Deploying lightweight K3s clusters to edge devices for ultra low-latency compute and decentralized infrastructure management.",
-        relatedService: {
-            name: "DevOps & Cloud Engineering",
-            url: "/services/devops-cloud",
-            anchorText: "DevOps & Cloud Infrastructure"
-        },
-        sections: [
-            {
-                heading: "Why Move to the Edge?",
-                body: "Centralized cloud regions introduce latency and bandwidth costs for telemetry-heavy applications. Running localized compute at the edge enables instant decision-making even during regional ISP disconnects."
-            },
-            {
-                heading: "Lightweight Orchestration with K3s",
-                body: "Standard Kubernetes distributions consume excessive memory for single-board computers. We leverage K3s, packaging essential control-plane components into a binary under 100MB, coupled with automated GitOps deployments using ArgoCD."
-            },
-            {
-                heading: "Reliable Remote Synchronizations",
-                body: "Edge nodes execute local transactions offline and reconcile with central database clusters using optimistic concurrency control upon reconnecting. Explore our DevOps & Cloud Services to implement resilient edge solutions."
-            }
-        ]
-    },
-    "async-culture": {
-        title: "The Death of the Daily Standup",
-        category: "Culture",
-        date: "Sep 02, 2025",
-        readTime: "6 min read",
-        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop",
-        metaDesc: "Why synchronous status meetings break developer focus and how async written memos doubled our engineering velocity.",
-        relatedService: {
-            name: "Our Engineering Process",
-            url: "/process",
-            anchorText: "Codiora Tech Engineering Methodology"
-        },
-        sections: [
-            {
-                heading: "The Interruption Economy",
-                body: "Gathering 8 engineers for a 30-minute morning standup fractures deep work blocks. By the time context is re-established, the morning is lost to task switching."
-            },
-            {
-                heading: "The Power of Written Communication",
-                body: "We replaced verbal status updates with concise written memos inside Linear and Slack. Developers document what was shipped, blockers, and next targets asynchronously before starting their day."
-            },
-            {
-                heading: "Protecting Deep Work Sprints",
-                body: "Async coordination fosters deliberate thinking, transparent archives, and respect for global time zones. Discover how we manage client deliverables in our Engineering Methodology & Delivery Process."
-            }
-        ]
-    }
-};
+export async function getStaticPaths() {
+    const paths = insightsList.map((article) => ({
+        params: { slug: article.slug },
+    }));
+    return { paths, fallback: false };
+}
 
-export default function BlogPost({ post, slug }) {
-    if (!post) {
-        return (
-            <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center text-[#122a46]">
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold mb-4">Post Not Found</h1>
-                    <Link href="/blog" className="text-teal-600 hover:underline">Back to Blog</Link>
-                </div>
-            </div>
-        );
-    }
+export async function getStaticProps({ params }) {
+    const post = insightsBySlug[params.slug] || null;
+    const related = post ? getRelatedInsights(post.relatedSlugs) : [];
+    return {
+        props: {
+            post,
+            related,
+            slug: params.slug,
+        },
+    };
+}
+
+export default function InsightArticle({ post, related = [], slug }) {
+    const [copied, setCopied] = useState(false);
+
+    if (!post) return null;
 
     const breadcrumbs = [
-        { name: 'Blog', url: '/blog' },
-        { name: post.title, url: `/blog/${slug}` }
+        { label: 'Insights', href: '/blog' },
+        { label: post.title, href: `/blog/${slug}` },
     ];
 
     const articleSchema = {
         '@context': 'https://schema.org',
         '@type': 'TechArticle',
-        'headline': post.title,
-        'image': post.image,
-        'datePublished': '2025-10-12',
-        'author': {
+        headline: post.title,
+        datePublished: post.datePublished,
+        author: {
             '@type': 'Organization',
-            'name': 'Codiora Tech',
-            'url': 'https://codioratech.com'
+            name: post.author,
+            url: SITE_CONFIG.domain,
         },
-        'publisher': {
+        publisher: {
             '@type': 'Organization',
-            'name': 'Codiora Tech',
-            'logo': {
+            name: SITE_CONFIG.name,
+            logo: {
                 '@type': 'ImageObject',
-                'url': 'https://codioratech.com/Codiora%20Tech%20logo.png'
-            }
+                url: SITE_CONFIG.logoUrl,
+            },
         },
-        'description': post.metaDesc
+        description: post.metaDesc,
+        mainEntityOfPage: `${SITE_CONFIG.domain}/blog/${slug}`,
+    };
+
+    const handleCopyLink = () => {
+        if (typeof window !== 'undefined' && navigator.clipboard) {
+            navigator.clipboard.writeText(`${SITE_CONFIG.domain}/blog/${slug}`);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2500);
+        }
     };
 
     return (
-        <div className="bg-[#f8fafc] min-h-screen text-[#122a46] pt-32 sm:pt-36 md:pt-40">
+        <>
             <SEO
-                title={`${post.title} | Codiora Tech`}
+                title={`${post.title} | Insights | Codiora Tech`}
                 description={post.metaDesc}
                 canonicalPath={`/blog/${slug}`}
                 ogType="article"
-                ogImage={post.image}
                 breadcrumbs={breadcrumbs}
                 articleSchema={articleSchema}
             />
 
-            <Breadcrumbs items={breadcrumbs} />
-
-            <article className="max-w-4xl mx-auto px-6 py-8">
-                <header className="mb-12">
-                    <div className="flex items-center gap-3 mb-4">
-                        <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-600 text-xs font-bold uppercase tracking-widest">
-                            {post.category}
-                        </span>
-                        <span className="text-xs text-slate-500 font-medium">
-                            {post.date} • {post.readTime}
-                        </span>
+            <article className="bg-canvas min-h-screen pt-28 sm:pt-32 pb-16">
+                <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8">
+                    <div className="mb-8">
+                        <Breadcrumbs items={breadcrumbs} flush />
                     </div>
 
-                    <h1 className="text-4xl md:text-5xl font-black text-[#122a46] tracking-tight leading-tight mb-6">
-                        {post.title}
-                    </h1>
+                    {/* Article Header */}
+                    <header className="pb-10 border-b border-line">
+                        <div className="flex flex-wrap items-center gap-3 mb-5">
+                            <TechBadge variant="lime">{post.category}</TechBadge>
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                                <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                                {post.dateLabel}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                                {post.readTime}
+                            </span>
+                        </div>
 
-                    <div className="relative aspect-video rounded-3xl overflow-hidden border border-[#122a46]/10 bg-slate-100 shadow-md">
-                        <Image
-                            src={post.image}
-                            alt={post.title}
-                            fill
-                            sizes="(max-width: 896px) 100vw, 896px"
-                            className="object-cover"
-                            priority
-                        />
+                        <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.12] text-forest">
+                            {post.title}
+                        </h1>
+
+                        <p className="mt-5 text-base sm:text-lg text-ink-muted leading-relaxed">
+                            {post.excerpt}
+                        </p>
+
+                        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-line">
+                            <div className="text-sm">
+                                <span className="font-semibold text-forest">{post.author}</span>
+                                <span className="text-ink-muted"> · {SITE_CONFIG.location.short}</span>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={handleCopyLink}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-line hover:border-forest/30 text-xs font-semibold text-forest transition-colors"
+                            >
+                                {copied ? (
+                                    <>
+                                        <Check className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
+                                        <span>Link Copied</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                                        <span>Share Article</span>
+                                    </>
+                                )}
+                            </button>
+                        </div>
+                    </header>
+
+                    {/* Article Body */}
+                    <div className="py-10 sm:py-12 space-y-10">
+                        {post.sections.map((section) => (
+                            <section key={section.heading} className="space-y-4">
+                                <h2 className="font-heading text-2xl sm:text-[1.65rem] font-bold text-forest tracking-[-0.02em]">
+                                    {section.heading}
+                                </h2>
+                                <p className="text-base sm:text-[17px] text-ink-secondary leading-[1.78]">
+                                    {section.body}
+                                </p>
+                                {section.bullets && section.bullets.length > 0 && (
+                                    <ul className="space-y-2.5 pt-2 pl-1">
+                                        {section.bullets.map((bullet) => (
+                                            <li
+                                                key={bullet}
+                                                className="flex items-start gap-3 text-sm sm:text-base text-ink-secondary leading-relaxed"
+                                            >
+                                                <span
+                                                    className="w-2 h-2 rounded-full bg-lime-brand border border-forest/30 mt-2 shrink-0"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{bullet}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </section>
+                        ))}
                     </div>
-                </header>
 
-                <div className="prose max-w-none space-y-10 text-slate-700 text-lg leading-relaxed">
-                    {post.sections.map((section, idx) => (
-                        <section key={idx} className="space-y-4">
-                            <h2 className="text-2xl font-bold text-[#122a46] tracking-tight">
-                                {section.heading}
-                            </h2>
-                            <p className="text-slate-600 leading-relaxed">
-                                {section.body}
-                            </p>
-                        </section>
-                    ))}
-
-                    {/* Internal link to related service (Requirement 7) */}
+                    {/* Related Capability Callout */}
                     {post.relatedService && (
-                        <div className="my-12 p-8 rounded-2xl bg-teal-500/5 border border-teal-500/20">
-                            <h3 className="text-sm font-bold uppercase tracking-widest text-teal-600 mb-2">
-                                Relevant Engineering Expertise
-                            </h3>
-                            <p className="text-slate-600 text-base mb-4">
-                                Need help implementing these architectures in your own infrastructure? Check out our specialized services.
-                            </p>
+                        <div className="p-7 sm:p-8 rounded-3xl bg-white border border-line shadow-soft flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                            <div>
+                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                    Related Capability
+                                </span>
+                                <h3 className="font-heading text-xl font-bold text-forest mt-1">
+                                    {post.relatedService.name}
+                                </h3>
+                                <p className="text-sm text-ink-muted mt-1">
+                                    Looking to apply these patterns in a production codebase?
+                                </p>
+                            </div>
                             <Link
                                 href={post.relatedService.url}
-                                className="inline-flex items-center gap-2 font-bold text-[#122a46] hover:text-teal-600 transition-colors"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-white text-xs font-semibold hover:bg-forest-muted transition-colors shrink-0"
                             >
                                 <span>{post.relatedService.anchorText}</span>
-                                <span>→</span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </Link>
                         </div>
                     )}
+
+                    {/* Related Articles */}
+                    {related.length > 0 && (
+                        <div className="mt-14 pt-10 border-t border-line">
+                            <h2 className="font-heading text-xl font-bold text-forest mb-6">
+                                Related reading
+                            </h2>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                {related.map((item) => (
+                                    <Link
+                                        key={item.slug}
+                                        href={`/blog/${item.slug}`}
+                                        className="group bg-white border border-line rounded-2xl p-6 hover:border-forest/25 hover:shadow-soft transition-all"
+                                    >
+                                        <span className="text-xs font-semibold text-sage">
+                                            {item.category} · {item.readTime}
+                                        </span>
+                                        <h3 className="font-heading text-lg font-bold text-forest mt-2 mb-2 group-hover:text-sage transition-colors">
+                                            {item.title}
+                                        </h3>
+                                        <p className="text-xs text-ink-muted leading-relaxed line-clamp-2">
+                                            {item.excerpt}
+                                        </p>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Footer Nav */}
+                    <div className="mt-12 pt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">
+                        <Link
+                            href="/blog"
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-sage transition-colors"
+                        >
+                            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                            <span>Back to all insights</span>
+                        </Link>
+                        <Link
+                            href="/contact"
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-forest transition-colors"
+                        >
+                            <span>Discuss a project</span>
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                    </div>
                 </div>
-
-                <footer className="mt-16 pt-8 border-t border-[#122a46]/10 flex justify-between items-center">
-                    <Link
-                        href="/blog"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors"
-                    >
-                        <span>←</span>
-                        <span>Back to all engineering articles</span>
-                    </Link>
-                    <Link
-                        href="/contact"
-                        className="px-6 py-2.5 rounded-full bg-[#122a46] text-white text-sm font-bold hover:bg-teal-600 transition-colors"
-                    >
-                        Contact Our Engineers
-                    </Link>
-                </footer>
             </article>
-        </div>
+
+            <CtaSection
+                title="Need help designing your next architecture?"
+                description="Reach out to our engineering team for custom software development, AI engineering, or cloud infrastructure."
+                primaryLabel="Let's Talk"
+                primaryHref="/contact"
+                secondaryLabel="All Insights"
+                secondaryHref="/blog"
+            />
+        </>
     );
-}
-
-export async function getStaticPaths() {
-    const paths = Object.keys(blogContent).map((slug) => ({
-        params: { slug }
-    }));
-    return {
-        paths,
-        fallback: false
-    };
-}
-
-export async function getStaticProps({ params }) {
-    const post = blogContent[params.slug] || null;
-    return {
-        props: {
-            post,
-            slug: params.slug
-        }
-    };
 }
