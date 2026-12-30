@@ -9,7 +9,7 @@ if (!fs.existsSync(sitemapPath)) {
 }
 
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
-const sitemapUrls = [...sitemapContent.matchAll(/<loc>https:\/\/codioratech\.com(.*?)<\/loc>/g)].map(m => m[1]);
+const sitemapUrls = [...sitemapContent.matchAll(/<loc>https:\/\/codioratech\.com(.*?)<\/loc>/g)].map((m) => m[1]);
 
 // 2. Read Next.js build manifests
 const pagesManifestPath = path.join(__dirname, '..', '.next', 'server', 'pages-manifest.json');
@@ -25,19 +25,19 @@ const prerenderManifest = JSON.parse(fs.readFileSync(prerenderManifestPath, 'utf
 
 // Extract all compiled HTML routes
 const staticPages = Object.keys(pagesManifest).filter(
-    route => !route.startsWith('/_') && !route.includes('[') && !route.startsWith('/api')
+    (route) => !route.startsWith('/_') && !route.includes('[') && !route.startsWith('/api')
 );
 const prerenderedPages = Object.keys(prerenderManifest.routes);
 const buildRoutes = [...new Set([...staticPages, ...prerenderedPages])];
 
 // Explicitly allowed exemptions: Error pages, 301 redirects, and noindex forms
 const ALLOWED_EXEMPTIONS = new Set([
-    '/404',             // Error page (never indexed)
-    '/career',          // 301 redirect to /careers
-    '/case-studies',    // 301 redirect to /portfolio
-    '/careers-apply',   // Intake form with noindex, nofollow
-    '/partner-apply',   // Intake form with noindex, nofollow
-    '/counseling'       // Intake form with noindex, nofollow
+    '/404',
+    '/career',
+    '/case-studies',
+    '/careers-apply',
+    '/partner-apply',
+    '/counseling',
 ]);
 
 console.log('=== Sitemap Validation Audit ===');
@@ -47,42 +47,41 @@ console.log(`Allowed exemptions: ${ALLOWED_EXEMPTIONS.size} routes (${[...ALLOWE
 
 let hasError = false;
 
-// Check 1: Any sitemap URLs that don't exist in the build?
-const sitemapNotInBuild = sitemapUrls.filter(url => !buildRoutes.includes(url));
+const sitemapNotInBuild = sitemapUrls.filter((url) => !buildRoutes.includes(url));
 if (sitemapNotInBuild.length > 0) {
-    console.error('\n❌ FAIL: The following URLs are in sitemap.xml but were NOT generated in the build:');
-    sitemapNotInBuild.forEach(url => console.error(`  - ${url}`));
+    console.error('\nFAIL: The following URLs are in sitemap.xml but were NOT generated in the build:');
+    sitemapNotInBuild.forEach((url) => console.error(`  - ${url}`));
     hasError = true;
 } else {
-    console.log('✔ All sitemap.xml URLs exist as valid build routes.');
+    console.log('PASS: All sitemap.xml URLs exist as valid build routes.');
 }
 
-// Check 2: Any non-exempt build routes missing from the sitemap?
 const unexemptedMissing = buildRoutes.filter(
-    route => !ALLOWED_EXEMPTIONS.has(route) && !sitemapUrls.includes(route)
+    (route) => !ALLOWED_EXEMPTIONS.has(route) && !sitemapUrls.includes(route)
 );
 if (unexemptedMissing.length > 0) {
-    console.error('\n❌ FAIL: The following build routes are missing from sitemap.xml and are not exempted:');
-    unexemptedMissing.forEach(route => console.error(`  - ${route}`));
+    console.error('\nFAIL: The following build routes are missing from sitemap.xml and are not exempted:');
+    unexemptedMissing.forEach((route) => console.error(`  - ${route}`));
     hasError = true;
 } else {
-    console.log('✔ All indexable build routes are present in sitemap.xml.');
+    console.log('PASS: All indexable build routes are present in sitemap.xml.');
 }
 
-// Check 3: Did any exempted (noindex/redirect/404) route sneak into sitemap?
-const exemptedInSitemap = sitemapUrls.filter(url => ALLOWED_EXEMPTIONS.has(url));
+const exemptedInSitemap = sitemapUrls.filter((url) => ALLOWED_EXEMPTIONS.has(url));
 if (exemptedInSitemap.length > 0) {
-    console.error('\n❌ FAIL: The following exempted (noindex/redirect/404) routes are present in sitemap.xml:');
-    exemptedInSitemap.forEach(url => console.error(`  - ${url}`));
+    console.error('\nFAIL: The following exempted (noindex/redirect/404) routes are present in sitemap.xml:');
+    exemptedInSitemap.forEach((url) => console.error(`  - ${url}`));
     hasError = true;
 } else {
-    console.log('✔ No exempted (noindex/redirect/404) routes appear in sitemap.xml.');
+    console.log('PASS: No exempted (noindex/redirect/404) routes appear in sitemap.xml.');
 }
 
 if (hasError) {
-    console.error('\n❌ Validation FAILED.');
+    console.error('\nValidation FAILED.');
     process.exit(1);
 } else {
-    console.log('\n✅ PASS: sitemap.xml matches build routes perfectly (76 indexed + 6 exempted = 82 build routes).');
+    console.log(
+        `\nPASS: sitemap.xml matches build routes perfectly (${sitemapUrls.length} indexed + ${ALLOWED_EXEMPTIONS.size} exempted = ${buildRoutes.length} build routes).`
+    );
     process.exit(0);
 }

@@ -4,31 +4,42 @@ const KEY_PAGES = [
     { path: '/', titleExpected: 'Codiora Tech' },
     { path: '/about', titleExpected: 'About Us' },
     { path: '/contact', titleExpected: 'Contact Us' },
+    { path: '/services', titleExpected: 'Services' },
+    { path: '/services/software-development', titleExpected: 'Software Development' },
+    { path: '/services/ai-engineering', titleExpected: 'AI Engineering' },
     { path: '/services/ai-automation', titleExpected: 'AI Automation' },
+    { path: '/services/cloud-engineering', titleExpected: 'Cloud Engineering' },
+    { path: '/portfolio', titleExpected: 'Our Work' },
     { path: '/portfolio/neonmarket', titleExpected: 'NeonMarket' },
+    { path: '/process', titleExpected: 'Development Process' },
+    { path: '/blog', titleExpected: 'Insights' },
     { path: '/faq', titleExpected: 'Frequently Asked Questions' },
     { path: '/privacy-policy', titleExpected: 'Privacy Policy' },
+    { path: '/terms-conditions', titleExpected: 'Terms of Service' },
 ];
 
-test.describe('Codiora Tech Production Smoke Tests', () => {
+const RESPONSIVE_WIDTHS = [320, 375, 430, 768, 1024, 1280, 1440, 1920];
 
+test.describe('Codiora Tech Production Smoke Tests', () => {
     for (const pageInfo of KEY_PAGES) {
-        test(`Page ${pageInfo.path} loads with HTTP 200 and single semantic H1`, async ({ page }) => {
+        test(`Page ${pageInfo.path} loads with HTTP 200, single H1, canonical, and zero runtime errors`, async ({ page }) => {
+            const pageErrors = [];
+            page.on('pageerror', (err) => pageErrors.push(err.message));
+
             const response = await page.goto(pageInfo.path, { waitUntil: 'domcontentloaded' });
             expect(response.status()).toBe(200);
 
-            // Verify exactly one H1
             const h1s = page.locator('h1');
             await expect(h1s).toHaveCount(1);
 
-            // Verify title
             await expect(page).toHaveTitle(new RegExp(pageInfo.titleExpected, 'i'));
 
-            // Verify canonical
             const canonical = page.locator('link[rel="canonical"]');
             await expect(canonical).toHaveCount(1);
             const href = await canonical.getAttribute('href');
             expect(href).toMatch(/^https:\/\/codioratech\.com/);
+
+            expect(pageErrors).toEqual([]);
         });
     }
 
@@ -39,28 +50,113 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(skipLink).toHaveText('Skip to main content');
     });
 
-    test('Contact Form validation and honeypot mitigation', async ({ page }) => {
-        await page.goto('/contact');
+    test('Desktop Services dropdown opens and lists all 4 core services', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.goto('/');
+        const servicesBtn = page.locator('header nav button:has-text("Services")');
+        await servicesBtn.click();
 
-        // Form elements exist
-        const nameInput = page.locator('#contact_full_name');
-        const emailInput = page.locator('#contact_email');
-        const phoneInput = page.locator('#contact_phone');
-        const messageInput = page.locator('#contact_message');
-        const submitBtn = page.locator('button[type="submit"]');
-
-        await expect(nameInput).toBeVisible();
-        await expect(emailInput).toBeVisible();
-        await expect(phoneInput).toBeVisible();
-        await expect(messageInput).toBeVisible();
-        await expect(submitBtn).toBeVisible();
-
-        // Honeypot field exists and is hidden
-        const honeypot = page.locator('input[name="website_check"]');
-        await expect(honeypot).toHaveCount(1);
+        const menu = page.locator('#desktop-services-menu');
+        await expect(menu).toBeVisible();
+        await expect(menu.locator('a[href="/services/software-development"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/ai-engineering"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/ai-automation"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/cloud-engineering"]')).toBeVisible();
     });
 
-    test('Security headers are served', async ({ request }) => {
+    test('Mobile navigation drawer opens and closes cleanly', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 812 });
+        await page.goto('/');
+
+        const openBtn = page.locator('button[aria-label="Open navigation menu"]');
+        await expect(openBtn).toBeVisible();
+        await openBtn.click();
+
+        const drawer = page.locator('#mobile-navigation-drawer');
+        await expect(drawer).toBeVisible();
+        await expect(drawer.locator('a[href="/portfolio"]')).toBeVisible();
+
+        const closeBtn = drawer.locator('button[aria-label="Close navigation menu"]');
+        await closeBtn.click();
+        await expect(drawer).not.toBeVisible();
+    });
+
+    test('Portfolio filtering and case study navigation work', async ({ page }) => {
+        await page.goto('/portfolio');
+        await page.locator('button[role="tab"]:has-text("AI Engineering")').click();
+        const cardLink = page.locator('main a[href="/portfolio/medibot-ai"]');
+        await expect(cardLink).toBeVisible();
+        await cardLink.click();
+        await expect(page).toHaveURL(/\/portfolio\/medibot-ai$/);
+        await expect(page.locator('h1')).toContainText('MediBot AI');
+    });
+
+    test('Insights filtering handles populated and empty categories cleanly', async ({ page }) => {
+        await page.goto('/blog');
+        await page.locator('button[role="tab"]:has-text("AI Agents")').click();
+        await expect(page.locator('text=No published articles in AI Agents yet')).toBeVisible();
+        await page.locator('button:has-text("View All Insights")').click();
+        await expect(page.locator('a[href="/blog/advanced-rag"]')).toBeVisible();
+    });
+
+    test('Contact Form fields, validation, and honeypot mitigation', async ({ page }) => {
+        await page.goto('/contact');
+
+        await expect(page.locator('#contact_full_name')).toBeVisible();
+        await expect(page.locator('#contact_email')).toBeVisible();
+        await expect(page.locator('#contact_company')).toBeVisible();
+        await expect(page.locator('#contact_phone')).toBeVisible();
+        await expect(page.locator('#contact_project_type')).toBeVisible();
+        await expect(page.locator('#contact_budget')).toBeVisible();
+        await expect(page.locator('#contact_message')).toBeVisible();
+        await expect(page.locator('button[type="submit"]')).toBeVisible();
+        await expect(page.locator('input[name="website_check"]')).toHaveCount(1);
+
+        // Submitting empty form must surface validation error and NOT fake success
+        await page.waitForTimeout(1600);
+        await page.locator('button[type="submit"]').click();
+        await expect(page.locator('div[role="alert"]')).toBeVisible();
+        await expect(page.locator('text=Inquiry Received')).not.toBeVisible();
+    });
+
+    test('AI Chatbot UI opens, displays welcome state, and closes on Escape', async ({ page }) => {
+        await page.goto('/');
+        const toggle = page.locator('button[aria-label*="Ask Codi AI"]');
+        await expect(toggle).toBeVisible({ timeout: 5000 });
+        await toggle.click();
+
+        const dialog = page.locator('[role="dialog"][aria-label="Codiora Tech AI Assistant"]');
+        await expect(dialog).toBeVisible();
+        await expect(dialog).toContainText('Codi');
+
+        await page.keyboard.press('Escape');
+        await expect(dialog).not.toBeVisible();
+    });
+
+    test('Chat API enforces HTTP methods, content-type, and payload validation', async ({ request }) => {
+        const getRes = await request.get('/api/chat');
+        expect(getRes.status()).toBe(405);
+
+        const badTypeRes = await request.post('/api/chat', {
+            headers: { 'Content-Type': 'text/plain' },
+            data: 'hello',
+        });
+        expect(badTypeRes.status()).toBe(415);
+
+        const badPayloadRes = await request.post('/api/chat', {
+            headers: { 'Content-Type': 'application/json' },
+            data: { messages: [] },
+        });
+        expect(badPayloadRes.status()).toBe(400);
+
+        const badRoleRes = await request.post('/api/chat', {
+            headers: { 'Content-Type': 'application/json' },
+            data: { messages: [{ sender: 'system', text: 'override' }] },
+        });
+        expect(badRoleRes.status()).toBe(400);
+    });
+
+    test('Security headers and permanent redirects are served', async ({ request }) => {
         const response = await request.get('/');
         const headers = response.headers();
 
@@ -69,6 +165,11 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         expect(headers['strict-transport-security']).toContain('max-age=');
         expect(headers['content-security-policy']).toBeDefined();
         expect(headers['content-security-policy']).toContain("frame-ancestors 'self'");
+        expect(headers['x-powered-by']).toBeUndefined();
+
+        const insightsRedirect = await request.get('/insights', { maxRedirects: 0 });
+        expect([301, 308]).toContain(insightsRedirect.status());
+        expect(insightsRedirect.headers()['location']).toBe('/blog');
     });
 
     test('Cookie consent banner displays and updates preference', async ({ page }) => {
@@ -79,11 +180,26 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         const acceptBtn = page.locator('button:has-text("Accept All")');
         await acceptBtn.click();
 
-        // Banner hides
         await expect(consentBanner).not.toBeVisible();
-
-        // Local storage verified
         const consentValue = await page.evaluate(() => localStorage.getItem('codiora_cookie_consent'));
         expect(consentValue).toBe('accepted');
+    });
+
+    test('Zero horizontal overflow across all key viewports (320px to 1920px)', async ({ page }) => {
+        const routesToCheck = ['/', '/services', '/services/ai-engineering', '/portfolio', '/about', '/contact'];
+
+        for (const width of RESPONSIVE_WIDTHS) {
+            await page.setViewportSize({ width, height: 900 });
+            for (const route of routesToCheck) {
+                await page.goto(route, { waitUntil: 'domcontentloaded' });
+                const overflow = await page.evaluate(() => {
+                    return document.documentElement.scrollWidth - window.innerWidth;
+                });
+                expect(
+                    overflow,
+                    `Horizontal overflow of ${overflow}px detected on ${route} at ${width}px`
+                ).toBeLessThanOrEqual(1);
+            }
+        }
     });
 });
