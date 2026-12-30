@@ -1,545 +1,348 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import {
+    AlertCircle,
+    ArrowUp,
+    Bot,
+    MessageSquare,
+    RotateCcw,
+    X,
+} from 'lucide-react';
 
-// --- ADVANCED KNOWLEDGE BASE ---
-const KNOWLEDGE_BASE = [
-    // ================================
-    // 1. WEB DEVELOPMENT ECOSYSTEM
-    // ================================
-    {
-        id: 'enterprise_apps_detailed',
-        patterns: [
-            'saas platform', 'enterprise app', 'dashboard', 'web app', 'stripe integration', 'custom billing'
-        ],
-        response: "💻 **Full-Stack Enterprise Applications**: We engineer high-performance, secure web applications, custom SaaS platforms, and enterprise dashboards with strict tenant isolation, subscription billing (Stripe), and auto-scaling cloud deployments.",
-        action: { label: 'View Enterprise Apps', url: '/services/enterprise-apps' },
-        score: 5
-    },
+const WELCOME_MESSAGE = {
+    id: 'welcome',
+    sender: 'bot',
+    text: "Hello! I'm **Codi**, the Codiora Tech assistant. Ask me about our software development, AI engineering, automation, cloud services, or how to start a project.",
+};
 
-    {
-        id: 'scraping_detailed',
-        patterns: [
-            'web scraping', 'scraping', 'data extraction', 'crawling', 'crawler', 'proxy', 'anti-bot', 'data crawler'
-        ],
-        response: "📊 **Data Extraction & Web Scraping**: We build high-scale, proxy-backed data crawlers to bypass CAPTCHAs and Cloudflare protection, supplying clean B2B lead lists and real-time competitor intelligence directly to your database.",
-        action: { label: 'Explore Data Scraping', url: '/services/web-scraping' },
-        score: 5
-    },
-
-    {
-        id: 'ai_detailed',
-        patterns: [
-            'ai development', 'machine learning', 'openai integration', 'python ai', 'ai saas', 'ai api', 'nlp', 'automation', 'workflow automation', 'agent'
-        ],
-        response: "🤖 **AI Automation & Intelligent Agents**: We build custom neural agents, workflow automation, and Large Language Model (LLM) integrations that replace manual toil with instant, secure, and context-aware execution.",
-        action: { label: 'Explore AI Automation', url: '/services/ai-automation' },
-        score: 5
-    },
-
-    {
-        id: 'web_arch_detailed',
-        patterns: [
-            'mern', 'react', 'next.js', 'node.js', 'express.js', 'postgresql', 'mysql', 'javascript', 'typescript', 'website', 'web'
-        ],
-        response: "🚀 **Web Architecture**: We engineer high-performance, scalable web architectures utilizing modern frameworks like Next.js and React, ensuring your application is fast, secure, and ready for future growth.",
-        action: { label: 'View Web Services', url: '/services/web-architecture' },
-        score: 5
-    },
-
-    {
-        id: 'mobile_detailed',
-        patterns: [
-            'flutter', 'react native', 'android app', 'ios app', 'cross platform app', 'mobile api', 'push notifications'
-        ],
-        response: "📱 **Mobile Innovation**: We craft flawless, cross-platform mobile experiences with native-level performance leveraging Flutter & React Native. One sophisticated codebase, deployed globally.",
-        action: { label: 'View Mobile Solutions', url: '/services/mobile-innovation' },
-        score: 5
-    },
-
-    {
-        id: 'ui_ux_detailed',
-        patterns: [
-            'figma', 'ui design', 'ux design', 'wireframe', 'prototyping', 'design system', 'user flow', 'uiux'
-        ],
-        response: "🎨 **Immersive UI/UX**: Exceptional software demands award-winning design. Our methodical approach encompasses deep user research, wireframing, and interactive Figma prototyping to ensure a pixel-perfect aesthetic.",
-        action: { label: 'View Design', url: '/services/immersive-ui-ux' },
-        score: 5
-    },
-
-    {
-        id: 'devops_detailed',
-        patterns: [
-            'aws', 'vercel', 'netlify', 'docker', 'kubernetes', 'github actions', 'terraform', 'ci/cd', 'cloud migration'
-        ],
-        response: "☁️ **DevOps & Cloud Operations**: We bridge the gap between development and operations, ensuring secure, scalable, and automated infrastructure using AWS, Docker, and Kubernetes.",
-        action: { label: 'View DevOps', url: '/services/devops-cloud' },
-        score: 5
-    },
-
-    {
-        id: 'marketing_detailed',
-        patterns: [
-            'seo', 'landing page seo', 'keyword research', 'on page seo', 'conversion optimization', 'marketing', 'growth hacking'
-        ],
-        response: "📈 **Growth Marketing**: We drive exponential business growth through data-driven SEO, strategic conversion rate optimization (CRO), and A/B testing frameworks.",
-        action: { label: 'View Growth Marketing', url: '/services/growth-marketing' },
-        score: 5
-    },
-
-    // ================================
-    // 7. CAREERS (Internships & Jobs)
-    // ================================
-    {
-        id: 'frontend_intern',
-        patterns: ['frontend intern', 'frontend job', 'react job', 'hiring frontend'],
-        response: "💻 **Frontend Engineering Requirements**:\n\n• **Core:** Mastery of **React.js** & **Next.js** 14+.\n• **Styling:** Deep knowledge of **Tailwind CSS**.\n• **State:** Redux or Zustand.\n\n*Ready to build pixel-perfect interfaces?*",
-        action: { label: 'Apply for Frontend', url: '/careers-apply?role=Frontend%20Engineering%20Intern' },
-        score: 10
-    },
-    {
-        id: 'backend_intern',
-        patterns: ['backend intern', 'backend job', 'node job', 'hiring backend'],
-        response: "⚙️ **Backend Engineering Requirements**:\n\n• **Runtime:** Expert in **Node.js** & Express.\n• **Database:** MongoDB (Aggregations) & PostgreSQL.\n• **Architecture:** Microservices & REST/GraphQL APIs.\n\n*Ready to architect scalable systems?*",
-        action: { label: 'Apply for Backend', url: '/careers-apply?role=Backend%20Systems%20Intern' },
-        score: 10
-    },
-    {
-        id: 'ui_ux_intern',
-        patterns: ['ui/ux intern', 'design intern', 'designer job'],
-        response: "🎨 **UI/UX Design Requirements**:\n\n• **Tools:** Mastery of **Figma** (Auto-layout, Components).\n• **Skills:** User Research, Wireframing, & Prototyping.\n• **Bonus:** Basic HTML/CSS understanding.\n\n*Ready to design the future?*",
-        action: { label: 'Apply for Design', url: '/careers-apply?role=Product%20Designer%20(UI%2FUX)' },
-        score: 10
-    },
-    {
-        id: 'careers_general',
-        patterns: ['intern', 'internship', 'job', 'career', 'apply', 'hiring', 'vacancy', 'join team', 'work with you'],
-        response: "🎓 **General Application Roadmap**:\n\n1. **Prepare:** Polish your Portfolio.\n2. **Apply:** Click the button below.\n3. **Challenge:** Complete our coding task.\n\n*Select a specific role (Frontend, Backend) for detailed requirements.*",
-        action: { label: 'Explore Careers', url: '/careers' },
-        score: 5
-    },
-
-    // ================================
-    // 8. COMPANY INFO
-    // ================================
-    {
-        id: 'greetings',
-        patterns: ['hello', 'hi', 'hey', 'start', 'greetings', 'morning', 'evening', 'yo'],
-        response: "Hi there! 👋 I am **Codi**, AI Assistant at Codiora Tech. How can I help you today?",
-        action: { label: 'Explore Our Expertise', url: '/services' },
-        score: 1
-    },
-    {
-        id: 'budget_flexible',
-        patterns: ['budget', 'price', 'cost', 'pricing', 'rate', 'how much', 'quote', 'money', 'expensive', 'cheap'],
-        response: "💰 **Pricing & Quotes**: We offer custom pricing tailored to your project requirements. Contact us for a free quote!",
-        action: { label: 'Get a Quote', url: '/contact' },
-        score: 5
-    },
-    {
-        id: 'contact',
-        patterns: ['contact', 'email', 'phone', 'call', 'address', 'location', 'office'],
-        response: "You can connect with us directly:\n\n📧 **Email:** contact@codioratech.com\n📞 **Phone:** +880 9611 317 892\n💬 **WhatsApp:** [+880 1772-445954](https://wa.me/8801772445954)\n📍 **HQ:** Dhaka, Bangladesh\n\nOr simply fill out our **Contact Form** for a priority response.",
-        action: { label: 'Contact Us', url: '/contact' },
-        score: 2
-    },
-    {
-        id: 'tech_stack',
-        patterns: ['tech stack', 'technology', 'technologies', 'what stack', 'database', 'backend tech', 'frontend tech', 'stack'],
-        response: "💻 **Our Tech Stack**:\n\n• **Frontend:** Next.js, React, Tailwind CSS\n• **Backend:** Node.js, Go\n• **Database:** PostgreSQL, MongoDB, mySQL\n• **AI:** Python, PyTorch, Pinecone",
-        action: { label: 'View Expertise', url: '/services' },
-        score: 8
-    },
-    {
-        id: 'partners',
-        patterns: ['partner', 'collaborate', 'business', 'reseller'],
-        response: "Interested in a strategic partnership? We love collaborating with other agencies and businesses. Reach out to **partners@codioratech.com** to see how we can grow together.",
-        action: { label: 'Partner With Us', url: '/partner-program' },
-        score: 3
-    }
+const QUICK_PROMPTS = [
+    'What services do you offer?',
+    'How do you approach AI engineering?',
+    'How does your development process work?',
+    'How can I start a project?',
 ];
 
-// Fallback logic
-const FALLBACK_RESPONSES = [
-    { text: "I am specialized specifically to assist with **Codiora Tech's services**. How can we help build your web, mobile, or AI project today?", action: { label: 'Explore Services', url: '/services' } },
-    { text: "I only answer queries regarding **Codiora Tech's software engineering & AI services**. Would you like to schedule a free consultation?", action: { label: 'Contact Us', url: '/contact' } }
-];
+function isSafeHref(url) {
+    if (!url || typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    return (
+        trimmed.startsWith('/') ||
+        trimmed.startsWith('https://') ||
+        trimmed.startsWith('mailto:') ||
+        trimmed.startsWith('tel:')
+    );
+}
 
-export default function LiveChat() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState([
-        {
-            id: 1,
-            sender: 'bot',
-            text: "Hi there! 👋 I'm **Codi** from Codiora Tech. How can I help you today?"
+function renderFormattedText(text) {
+    if (!text) return null;
+    const parts = text.split(/(\[[^\]]+\]\([^)]+\))|(\*\*[^*]+\*\*)/g).filter(Boolean);
+
+    return parts.map((part, i) => {
+        if (part.startsWith('**') && part.endsWith('**')) {
+            return (
+                <strong key={i} className="font-semibold text-forest">
+                    {part.slice(2, -2)}
+                </strong>
+            );
         }
-    ]);
-    const [inputValue, setInputValue] = useState("");
-    const [isTyping, setIsTyping] = useState(false);
-    const messagesEndRef = useRef(null);
-
-    useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, [messages, isOpen, isTyping]);
-
-    // Smart Matching Algorithm
-    const findBestResponse = (input) => {
-        const lowerInput = input.toLowerCase();
-        let bestMatch = null;
-        let highestScore = 0;
-
-        KNOWLEDGE_BASE.forEach(item => {
-            let currentScore = 0;
-            item.patterns.forEach(pattern => {
-                if (lowerInput.includes(pattern)) {
-                    currentScore += item.score;
-                }
-            });
-
-            if (currentScore > highestScore) {
-                highestScore = currentScore;
-                bestMatch = item;
+        if (part.startsWith('[') && part.includes('](') && part.endsWith(')')) {
+            const splitIdx = part.indexOf('](');
+            const label = part.slice(1, splitIdx);
+            const url = part.slice(splitIdx + 2, -1);
+            if (!isSafeHref(url)) {
+                return <span key={i}>{label}</span>;
             }
-        });
-
-        if (highestScore > 0 && bestMatch) {
-            return { text: bestMatch.response, action: bestMatch.action };
-        }
-
-        // Return random fallback
-        const fallback = FALLBACK_RESPONSES[Math.floor(Math.random() * FALLBACK_RESPONSES.length)];
-        return { text: fallback.text, action: fallback.action };
-    };
-
-    const handleSendMessage = async (e) => {
-        e.preventDefault();
-        if (!inputValue.trim()) return;
-
-        const userText = inputValue;
-        setInputValue("");
-
-        const currentMessages = [...messages, { id: Date.now(), sender: 'user', text: userText }];
-        setMessages(currentMessages);
-        setIsTyping(true);
-
-        try {
-            const res = await fetch('/api/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ messages: currentMessages })
-            });
-            const data = await res.json();
-            
-            setMessages(prev => [...prev, {
-                id: Date.now() + 1,
-                sender: 'bot',
-                text: data.text
-            }]);
-        } catch (error) {
-            setMessages(prev => [...prev, {
-                id: Date.now() + 1,
-                sender: 'bot',
-                text: "My connection seems to be interrupted. Please try again later."
-            }]);
-        } finally {
-            setIsTyping(false);
-        }
-    };
-
-    // Formatter for bold text and links
-    const formatText = (text) => {
-        const parts = text.split(/(\[.*?\]\(.*?\))|(\*\*.*?\*\*)/g).filter(Boolean);
-
-        return parts.map((part, i) => {
-            if (part.startsWith('**') && part.endsWith('**')) {
-                // Keep keeping bold text purely visual if it's not a link
-                return <strong key={i} className="text-teal-600 font-bold">{part.slice(2, -2)}</strong>;
-            }
-            if (part.startsWith('[') && part.includes('](') && part.endsWith(')')) {
-                const [label, url] = part.slice(1, -1).split('](');
+            if (url.startsWith('/')) {
                 return (
-                    <Link key={i} href={url} className="text-blue-400 hover:text-blue-300 underline underline-offset-2 decoration-blue-500/30 font-medium">
+                    <Link
+                        key={i}
+                        href={url}
+                        className="font-semibold text-forest underline decoration-lime-brand decoration-2 underline-offset-2 hover:text-sage transition-colors"
+                    >
                         {label}
                     </Link>
                 );
             }
-            return <span key={i}>{part}</span>;
-        });
-    };
+            return (
+                <a
+                    key={i}
+                    href={url}
+                    target={url.startsWith('https://') ? '_blank' : undefined}
+                    rel={url.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                    className="font-semibold text-forest underline decoration-lime-brand decoration-2 underline-offset-2 hover:text-sage transition-colors"
+                >
+                    {label}
+                </a>
+            );
+        }
+        return <span key={i}>{part}</span>;
+    });
+}
 
-    const sendSuggestion = async (text) => {
-        setInputValue(""); // Clear input when suggestion is sent
-        const userText = text;
-        const currentMessages = [...messages, { id: Date.now(), sender: 'user', text: userText }];
-        setMessages(currentMessages);
-        setIsTyping(true);
+export default function LiveChat() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [messages, setMessages] = useState([WELCOME_MESSAGE]);
+    const [inputValue, setInputValue] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const [errorText, setErrorText] = useState('');
+    const messagesEndRef = useRef(null);
+    const inputRef = useRef(null);
+
+    useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [messages, isOpen, isLoading]);
+
+    useEffect(() => {
+        if (isOpen) {
+            const timer = setTimeout(() => inputRef.current?.focus(), 180);
+            return () => clearTimeout(timer);
+        }
+    }, [isOpen]);
+
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape' && isOpen) {
+                setIsOpen(false);
+            }
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [isOpen]);
+
+    const sendUserText = async (rawText) => {
+        const trimmed = rawText.trim();
+        if (!trimmed || isLoading) return;
+
+        setInputValue('');
+        setErrorText('');
+
+        const nextHistory = [
+            ...messages,
+            { id: `u-${Date.now()}`, sender: 'user', text: trimmed },
+        ];
+        setMessages(nextHistory);
+        setIsLoading(true);
+
+        // Send only bounded history (excluding static welcome greeting if > 18 msgs)
+        const payloadMessages = nextHistory.slice(-18).map(({ sender, text }) => ({
+            sender,
+            text,
+        }));
 
         try {
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ messages: currentMessages })
+                body: JSON.stringify({ messages: payloadMessages }),
             });
-            const data = await res.json();
-            
-            setMessages(prev => [...prev, {
-                id: Date.now() + 1,
-                sender: 'bot',
-                text: data.text
-            }]);
-        } catch (error) {
-            setMessages(prev => [...prev, {
-                id: Date.now() + 1,
-                sender: 'bot',
-                text: "My connection seems to be interrupted. Please try again later."
-            }]);
+            const data = await res.json().catch(() => ({}));
+
+            if (!res.ok || !data.text) {
+                setErrorText(
+                    data.message ||
+                        'Unable to reach the assistant right now. Please try again or email contact@codioratech.com.'
+                );
+                return;
+            }
+
+            setMessages((prev) => [
+                ...prev,
+                { id: `b-${Date.now()}`, sender: 'bot', text: data.text },
+            ]);
+        } catch {
+            setErrorText(
+                'Network connection interrupted. Please try again or contact us at contact@codioratech.com.'
+            );
         } finally {
-            setIsTyping(false);
+            setIsLoading(false);
         }
     };
 
-    // Reset Chat Logic
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        sendUserText(inputValue);
+    };
+
     const resetChat = () => {
-        setMessages([
-            {
-                id: 1,
-                sender: 'bot',
-                text: "Hi there! 👋 I'm **Codi** from Codiora Tech. How can I help you today?"
-            }
-        ]);
-        setInputValue("");
+        setMessages([WELCOME_MESSAGE]);
+        setInputValue('');
+        setErrorText('');
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-4 pointer-events-none font-sans">
+        <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[90] flex flex-col items-end gap-3 pointer-events-none">
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: 30, scale: 0.9, transformOrigin: "bottom right" }}
+                        role="dialog"
+                        aria-label="Codiora Tech AI Assistant"
+                        initial={{ opacity: 0, y: 16, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 30, scale: 0.9 }}
-                        className="pointer-events-auto bg-white/95 backdrop-blur-xl w-[340px] sm:w-[380px] h-[600px] max-h-[80vh] rounded-3xl shadow-2xl overflow-hidden border border-[#122a46]/10 flex flex-col ring-1 ring-white/10"
+                        exit={{ opacity: 0, y: 16, scale: 0.96 }}
+                        transition={{ duration: 0.22, ease: 'easeOut' }}
+                        className="pointer-events-auto w-[calc(100vw-2.5rem)] sm:w-[390px] h-[540px] max-h-[78vh] bg-white border border-line rounded-3xl shadow-elevated overflow-hidden flex flex-col"
                     >
                         {/* Header */}
-                        <div className="bg-gradient-to-r from-white to-[#f1f5f9] p-5 flex justify-between items-center border-b border-[#122a46]/5 relative overflow-hidden shrink-0">
-                            <div className="absolute inset-0 bg-teal-500/5 mix-blend-overlay"></div>
-
-                            <div className="flex items-center gap-3.5 relative z-10">
-                                <div className="relative">
-                                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center border border-[#122a46]/10 shadow-lg">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 text-[#122a46]">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z" />
-                                        </svg>
-                                    </div>
-                                    <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#0f172a]"></div>
+                        <div className="bg-forest text-white px-5 py-4 flex items-center justify-between shrink-0">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-2xl bg-white/10 border border-white/15 text-lime-brand flex items-center justify-center relative">
+                                    <Bot className="w-5 h-5" aria-hidden="true" />
+                                    <span
+                                        className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-lime-brand border-2 border-forest"
+                                        aria-hidden="true"
+                                    />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-[#0f172a] text-base tracking-tight">Codi AI</h3>
-                                    <span className="text-[11px] text-slate-500 font-medium tracking-wide flex items-center gap-1.5">
-                                        Support Agent
-                                    </span>
+                                    <h3 className="font-heading text-sm font-bold text-white leading-tight">
+                                        Codi AI Assistant
+                                    </h3>
+                                    <p className="text-[11px] text-white/70">
+                                        Codiora Tech · Software &amp; AI Guide
+                                    </p>
                                 </div>
                             </div>
 
-                            <button
-                                onClick={() => setIsOpen(false)}
-                                className="w-8 h-8 flex items-center justify-center rounded-full bg-[#122a46]/5 hover:bg-[#122a46]/10 text-[#122a46]/60 hover:text-[#122a46] transition-all relative z-10"
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                            </button>
+                            <div className="flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onClick={resetChat}
+                                    aria-label="Start new conversation"
+                                    title="Reset conversation"
+                                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors"
+                                >
+                                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsOpen(false)}
+                                    aria-label="Close AI assistant"
+                                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors"
+                                >
+                                    <X className="w-4 h-4" aria-hidden="true" />
+                                </button>
+                            </div>
                         </div>
 
-                        {/* Chat Area */}
-                        <div className="flex-grow p-4 overflow-y-auto overflow-x-hidden bg-[#f8fafc] chat-scrollbar">
-
-                            {/* Intro/Cleanup */}
-                            <div className="text-center mb-6 mt-2">
-                                <p className="text-[10px] text-gray-600 uppercase tracking-[0.2em] font-bold">Today</p>
-                            </div>
-
-                            <div className="space-y-5">
-                                {messages.map((msg) => (
-                                    <motion.div
+                        {/* Messages Area */}
+                        <div
+                            className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-canvas chat-scrollbar"
+                            aria-live="polite"
+                        >
+                            {messages.map((msg) => {
+                                const isUser = msg.sender === 'user';
+                                return (
+                                    <div
                                         key={msg.id}
-                                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                                        transition={{ duration: 0.3 }}
-                                        className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
+                                        className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                                     >
                                         <div
-                                            className={`max-w-[85%] px-4 py-3 rounded-2xl text-[14px] leading-relaxed relative group ${msg.sender === 'user'
-                                                ? 'bg-gradient-to-br from-cyan-600 to-blue-600 text-white rounded-tr-sm shadow-xl shadow-cyan-900/10'
-                                                : 'bg-white border border-[#122a46]/10 text-[#0f172a] rounded-tl-sm shadow-sm'
-                                                }`}
+                                            className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                                                isUser
+                                                    ? 'bg-forest text-white rounded-br-md'
+                                                    : 'bg-white border border-line text-ink-secondary rounded-bl-md shadow-soft'
+                                            }`}
                                         >
-                                            <div className="whitespace-pre-wrap">{formatText(msg.text)}</div>
-
-                                            {/* Action Button */}
-                                            {msg.action && (
-                                                <div className="mt-3 pt-3 border-t border-[#122a46]/10">
-                                                    <Link href={msg.action.url} className="flex items-center justify-center gap-2 w-full py-2 bg-[#122a46]/5 hover:bg-[#122a46]/10 border border-[#122a46]/5 hover:border-teal-500/30 rounded-lg transition-all group/btn">
-                                                        <span className="text-xs font-semibold text-teal-600 group-hover/btn:text-cyan-300">{msg.action.label}</span>
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3 h-3 text-teal-600 group-hover/btn:translate-x-0.5 transition-transform">
-                                                            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
-                                                        </svg>
-                                                    </Link>
-                                                </div>
-                                            )}
-
-                                            {/* Timestamp */}
-                                            <div className={`text-[9px] mt-1.5 opacity-40 font-medium ${msg.sender === 'user' ? 'text-right text-cyan-100' : 'text-left text-slate-500'}`}>
-                                                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                            </div>
+                                            {isUser ? msg.text : renderFormattedText(msg.text)}
                                         </div>
-                                    </motion.div>
-                                ))}
+                                    </div>
+                                );
+                            })}
 
-                                {isTyping && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="flex justify-start"
-                                    >
-                                        <div className="bg-white border border-[#122a46]/10 shadow-sm px-4 py-3 rounded-2xl rounded-tl-sm flex gap-1.5 items-center h-10 w-16 justify-center">
-                                            <motion.span
-                                                animate={{ y: [0, -4, 0] }}
-                                                transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
-                                                className="w-1.5 h-1.5 bg-slate-400 rounded-full"
-                                            ></motion.span>
-                                            <motion.span
-                                                animate={{ y: [0, -4, 0] }}
-                                                transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
-                                                className="w-1.5 h-1.5 bg-slate-400 rounded-full"
-                                            ></motion.span>
-                                            <motion.span
-                                                animate={{ y: [0, -4, 0] }}
-                                                transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
-                                                className="w-1.5 h-1.5 bg-slate-400 rounded-full"
-                                            ></motion.span>
-                                        </div>
-                                    </motion.div>
-                                )}
-                                <div ref={messagesEndRef} />
-                            </div>
+                            {isLoading && (
+                                <div className="flex justify-start" role="status" aria-label="Assistant is typing">
+                                    <div className="bg-white border border-line rounded-2xl rounded-bl-md px-4 py-3 flex items-center gap-1.5 shadow-soft">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-sage animate-bounce" />
+                                        <span
+                                            className="w-1.5 h-1.5 rounded-full bg-sage animate-bounce"
+                                            style={{ animationDelay: '0.15s' }}
+                                        />
+                                        <span
+                                            className="w-1.5 h-1.5 rounded-full bg-sage animate-bounce"
+                                            style={{ animationDelay: '0.3s' }}
+                                        />
+                                    </div>
+                                </div>
+                            )}
+
+                            {errorText && (
+                                <div
+                                    role="alert"
+                                    className="flex items-start gap-2 p-3 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs leading-relaxed"
+                                >
+                                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                                    <span>{errorText}</span>
+                                </div>
+                            )}
+
+                            <div ref={messagesEndRef} />
                         </div>
 
-                        {/* Suggestions */}
-                        {!isTyping && messages.length < 3 && (
-                            <div className="px-4 pb-2 bg-[#f8fafc] flex gap-2 overflow-x-auto scrollbar-none snap-x">
-                                {['💰 Budget?', '🚀 Web Dev', '📱 Mobile Apps', '📧 Contact'].map((tag, i) => (
+                        {/* Quick Prompt Suggestions */}
+                        {!isLoading && messages.length <= 2 && (
+                            <div className="px-4 py-2.5 bg-canvas border-t border-line flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+                                {QUICK_PROMPTS.map((prompt) => (
                                     <button
-                                        key={i}
-                                        onClick={() => sendSuggestion(tag)}
-                                        className="flex-shrink-0 snap-start text-xs bg-[#122a46]/5 hover:bg-[#122a46]/10 border border-[#122a46]/10 hover:border-teal-500/50 text-slate-500 hover:text-teal-600 px-3 py-1.5 rounded-full transition-all whitespace-nowrap"
+                                        key={prompt}
+                                        type="button"
+                                        onClick={() => sendUserText(prompt)}
+                                        className="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-lime-soft border border-line hover:border-lime-border text-xs font-medium text-forest transition-colors"
                                     >
-                                        {tag}
+                                        {prompt}
                                     </button>
                                 ))}
                             </div>
                         )}
 
-                        {/* Input Area */}
-                        <div className="p-4 bg-white border-t border-[#122a46]/5 relative z-20">
-                            <div className="relative flex items-end gap-2">
-                                {/* Reset Button */}
-                                <button
-                                    onClick={resetChat}
-                                    className="h-[46px] w-[46px] flex items-center justify-center rounded-xl bg-white border border-[#122a46]/10 hover:bg-slate-50 text-slate-500 hover:text-[#122a46] transition-all hover:rotate-180 shadow-sm"
-                                    title="Start New Chat"
-                                >
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-                                    </svg>
-                                </button>
-
-                                <form onSubmit={handleSendMessage} className="relative flex-grow flex items-end gap-2">
-                                    <div className="relative flex-grow">
-                                        <input
-                                            type="text"
-                                            value={inputValue}
-                                            onChange={(e) => setInputValue(e.target.value)}
-                                            placeholder="Ask Codi..."
-                                            aria-label="Type your message for Codi AI"
-                                            className="w-full bg-white border border-[#122a46]/20 rounded-xl pl-4 pr-4 py-3 text-sm text-[#0f172a] focus:border-teal-500/50 focus:ring-1 focus:ring-cyan-500/20 outline-none transition-all placeholder:text-slate-500 resize-none h-[46px] shadow-sm font-medium"
-                                        />
-                                    </div>
-
-                                    <button
-                                        type="submit"
-                                        aria-label="Send message"
-                                        disabled={!inputValue.trim() || isTyping}
-                                        className="h-[46px] w-[46px] flex-shrink-0 flex items-center justify-center bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-xl hover:shadow-lg hover:shadow-cyan-500/20 disabled:opacity-30 disabled:scale-95 transition-all transform active:scale-90"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 ml-0.5">
-                                            <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
-                                        </svg>
-                                    </button>
-                                </form>
-                            </div>
-                            <div className="text-center mt-3 flex items-center justify-center gap-1.5 opacity-30 hover:opacity-100 transition-opacity">
-                                <span className="w-1 h-1 bg-green-500 rounded-full"></span>
-                                <p className="text-[9px] text-slate-500 font-medium tracking-wide">SECURE CHAT WITH CODI</p>
-                            </div>
-                        </div>
+                        {/* Input Form */}
+                        <form
+                            onSubmit={handleSubmit}
+                            className="p-3.5 bg-white border-t border-line flex items-center gap-2 shrink-0"
+                        >
+                            <input
+                                ref={inputRef}
+                                type="text"
+                                value={inputValue}
+                                onChange={(e) => setInputValue(e.target.value)}
+                                maxLength={1500}
+                                placeholder="Ask about our services or process..."
+                                aria-label="Message Codiora Tech AI assistant"
+                                className="flex-1 bg-canvas border border-line rounded-full px-4 py-2.5 text-sm text-forest placeholder:text-ink-muted focus:bg-white focus:border-forest outline-none transition-colors"
+                            />
+                            <button
+                                type="submit"
+                                disabled={!inputValue.trim() || isLoading}
+                                aria-label="Send message"
+                                className="w-10 h-10 rounded-full bg-forest hover:bg-forest-muted text-lime-brand flex items-center justify-center shrink-0 transition-colors disabled:opacity-40"
+                            >
+                                <ArrowUp className="w-4 h-4" aria-hidden="true" />
+                            </button>
+                        </form>
                     </motion.div>
                 )}
             </AnimatePresence>
 
-            {/* Toggle Button (Floating Action Button) */}
-            <motion.div
-                className="relative group z-50"
+            {/* Floating Toggle Button */}
+            <button
+                type="button"
+                onClick={() => setIsOpen((prev) => !prev)}
+                aria-label={isOpen ? 'Close Codi AI assistant' : 'Ask Codi AI — open assistant'}
+                aria-expanded={isOpen}
+                className="pointer-events-auto h-14 px-5 rounded-full bg-forest hover:bg-forest-muted text-white border border-forest-soft shadow-elevated flex items-center gap-2.5 transition-all"
             >
-                {/* Ambient Glow */}
-                <div className="absolute inset-0 rounded-full bg-teal-500/20 blur-xl group-hover:bg-teal-500/40 transition-all duration-500"></div>
-
-                <motion.button
-                    onClick={() => setIsOpen(!isOpen)}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    aria-label={isOpen ? "Close live chat" : "Open live chat"}
-                    className="pointer-events-auto w-14 h-14 md:w-16 md:h-16 rounded-full bg-white border border-teal-500/50 text-teal-600 shadow-2xl flex items-center justify-center relative z-20 overflow-hidden group-hover:border-cyan-400 transition-colors"
-                >
-                    {/* Inner Gradient Shine */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-                    <AnimatePresence mode="wait">
-                        {isOpen ? (
-                            <motion.svg
-                                key="close"
-                                initial={{ rotate: -90, opacity: 0 }}
-                                animate={{ rotate: 0, opacity: 1 }}
-                                exit={{ rotate: 90, opacity: 0 }}
-                                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6 md:w-7 md:h-7">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                            </motion.svg>
-                        ) : (
-                            <motion.div
-                                key="chat"
-                                initial={{ scale: 0.5, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.5, opacity: 0 }}
-                            >
-                                {/* Chat Bubble Icon */}
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 md:w-7 md:h-7">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
-                                </svg>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                </motion.button>
-
-                {/* Notification Badge */}
-                {!isOpen && (
-                    <div className="absolute top-0 right-0 -mr-1 -mt-1 pointer-events-none z-30">
-                        <span className="relative flex h-4 w-4">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500 border-2 border-[#0a0a0a]"></span>
-                        </span>
-                    </div>
+                <span className="w-2 h-2 rounded-full bg-lime-brand shrink-0" aria-hidden="true" />
+                {isOpen ? (
+                    <>
+                        <X className="w-4 h-4 text-lime-brand" aria-hidden="true" />
+                        <span className="text-xs font-semibold">Close</span>
+                    </>
+                ) : (
+                    <>
+                        <MessageSquare className="w-4 h-4 text-lime-brand" aria-hidden="true" />
+                        <span className="text-xs font-semibold hidden sm:inline">Ask Codi AI</span>
+                    </>
                 )}
-            </motion.div>
+            </button>
         </div>
     );
 }

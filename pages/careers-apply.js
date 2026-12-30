@@ -1,157 +1,40 @@
-import SEO from '@/components/SEO';
-import Breadcrumbs from '@/components/Breadcrumbs';
-import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import emailjs from '@emailjs/browser';
+import { ArrowLeft, Check, Copy, Mail } from 'lucide-react';
+import SEO from '@/components/SEO';
+import PageHeader from '@/components/ui/PageHeader';
+import Button from '@/components/ui/Button';
+import { careerRoles } from '@/lib/careers';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 
-const jobDetails = {
-    "AI-Integrated Full-Stack Engineer": {
-        slug: "ai-integrated-full-stack-engineer",
-        level: "Mid to Senior Level",
-        employmentType: "Full-Time (Hybrid / On-site)",
-        location: "Dhaka, Bangladesh",
-        department: "Engineering & AI Labs",
-        description: "At Codiora Tech, we build scalable, intelligent software solutions and AI-driven platforms for modern businesses. As an AI-Integrated Full-Stack Engineer, you will operate at the intersection of modern full-stack web architecture, Machine Learning pipelines, and Large Language Models (LLMs). You will design scalable web applications, build robust Python/Node backend microservices, and seamlessly integrate AI/ML models (OpenAI, Gemini, Claude, Custom ML pipelines, Vector DBs) into real-world SaaS products.",
-        responsibilities: [
-            "Full-Stack Application Development: Architect, build, and maintain high-performance web applications using Next.js, React, Node.js, and Express.js.",
-            "Python & AI/ML Microservices: Develop and optimize Machine Learning microservices using Python (FastAPI / Flask / PyTorch / Scikit-Learn).",
-            "AI & LLM Integration: Connect and fine-tune generative AI models, custom LLM APIs (OpenAI, Gemini, Claude, DeepSeek), and build RAG pipelines or workflow automation engines.",
-            "Database & API Architecture: Design efficient database schemas using PostgreSQL, MongoDB, and Prisma ORM with focus on high query performance and vector search capabilities.",
-            "Automation & Data Extraction: Develop custom web scrapers, data pipelines, and automation bots to ingest structured data for ML model training and workflows.",
-            "DevOps & Deployment: Containerize applications using Docker, set up CI/CD pipelines, and manage cloud hosting environments (AWS / Vercel / Render)."
-        ],
-        requirements: [
-            "Frontend: Strong expertise in Next.js, React, TypeScript, Tailwind CSS, and modern UI/UX practices.",
-            "Backend & Programming: Advanced proficiency in Python (FastAPI/Flask) and JavaScript/TypeScript (Node.js, Express.js, REST APIs, WebSockets).",
-            "AI / ML Core: Practical experience with Machine Learning fundamentals, Model Fine-tuning, Prompt Engineering, LLM APIs, and Vector DBs (ChromaDB, Pinecone, PGVector).",
-            "AI Frameworks: Familiarity with LangChain, LlamaIndex, PyTorch, or Scikit-Learn for AI workflow implementation.",
-            "Database & DevOps: Hands-on experience with PostgreSQL, Prisma ORM, Redis, Docker, Git, and Linux environments."
-        ],
-        bonusSkills: [
-            "Experience with Advanced Retrieval-Augmented Generation (RAG) architecture.",
-            "Familiarity with MLOps frameworks (MLflow, Weights & Biases) or Model Deployment pipelines.",
-            "Familiarity with web automation tools (Puppeteer, Playwright, or Selenium)."
-        ],
-        whatWeOffer: [
-            "Competitive salary package based on skills and performance.",
-            "Hands-on exposure to next-generation AI/ML projects and SaaS application development.",
-            "Collaborative and modern engineering culture with continuous learning opportunities.",
-            "Performance-based bonuses and career growth tracks."
-        ]
-    },
-    "Senior Full Stack Engineer": {
-        slug: "senior-full-stack-engineer",
-        level: "Senior Level",
-        employmentType: "Full-Time",
-        location: "Remote",
-        department: "Engineering",
-        description: "We are looking for a Senior Engineer who thinks like an architect. You won't just move tickets; you will own entire subsystems of our core infrastructure. You will work directly with the founders to scale our platform to millions of users.",
-        responsibilities: [
-            "Architect and implement low-latency APIs using Node.js and Go.",
-            "Build pixel-perfect, accessible UIs with React and Next.js.",
-            "Optimize database queries and schema designs for high-throughput Postgres clusters.",
-            "Mentor junior engineers and conduct rigorous code reviews."
-        ],
-        requirements: [
-            "5+ years of production experience with modern JS stacks.",
-            "Deep understanding of distributed systems and microservices.",
-            "Obsession with performance auditing and optimization.",
-            "Ability to communicate technical concepts to non-technical stakeholders."
-        ]
-    },
-    "Product Designer (UI/UX)": {
-        slug: "product-designer",
-        level: "Mid to Senior Level",
-        employmentType: "Full-Time",
-        location: "Remote (APAC)",
-        department: "Design",
-        description: "We need a visionary designer who can translate complex technical requirements into intuitive, beautiful user interfaces. You will define the visual language of Codiora.",
-        responsibilities: [
-            "Create high-fidelity mockups and prototypes in Figma.",
-            "Maintain and evolve our design system.",
-            "Collaborate with engineers to ensure design implementation quality.",
-            "Conduct user research and usability testing."
-        ],
-        requirements: [
-            "Portfolio demonstrating exceptional UI/UX skills.",
-            "Proficiency in Figma and Adobe Creative Suite.",
-            "Understanding of basic HTML/CSS principles.",
-            "Experience designing for B2B SaaS or developer tools."
-        ]
-    },
-    "Growth Marketing Lead": {
-        slug: "growth-marketing-lead",
-        level: "Lead Level",
-        employmentType: "Contract / Full-Time",
-        location: "London / Remote",
-        department: "Marketing",
-        description: "You will drive our user acquisition strategy, experimenting with new channels and optimizing our conversion funnels.",
-        responsibilities: [
-            "Develop and execute go-to-market strategies.",
-            "Manage paid acquisition campaigns across LinkedIn and Twitter.",
-            "Optimize landing pages for higher conversion rates.",
-            "Analyze data to identify growth opportunities."
-        ],
-        requirements: [
-            "Proven track record of scaling B2B products.",
-            "Data-driven mindset with deep analytics expertise.",
-            "Experience with marketing automation tools.",
-            "Strong copywriting skills."
-        ]
-    },
-    "AI Research Scientist": {
-        slug: "ai-research-scientist",
-        level: "Senior Level",
-        employmentType: "Full-Time",
-        location: "San Francisco / Remote",
-        department: "R&D",
-        description: "Join our R&D team to push the boundaries of what is possible with LLMs and generative AI.",
-        responsibilities: [
-            "Read and implement state-of-the-art papers.",
-            "Fine-tune open-source models for specific use cases.",
-            "Optimize inference pipelines for latency and cost.",
-            "Collaborate with product teams to integrate AI features."
-        ],
-        requirements: [
-            "PhD or Masters in CS, AI, or related field.",
-            "Strong publication record or open-source contributions.",
-            "Proficiency in PyTorch or TensorFlow.",
-            "Experience with large-scale model training."
-        ]
-    }
-};
-
-export default function CareerApply() {
+export default function CareersApply() {
     const router = useRouter();
-    const [role, setRole] = useState('');
-    const [details, setDetails] = useState(null);
-    const [mounted, setMounted] = useState(false);
+    const [selectedSlug, setSelectedSlug] = useState(careerRoles[0]?.slug || '');
     const [copied, setCopied] = useState(false);
 
-    const positions = Object.keys(jobDetails);
-
     useEffect(() => {
-        setMounted(true);
         if (router.isReady && router.query.role) {
-            const decodedRole = decodeURIComponent(router.query.role);
-            const slug = decodedRole.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-            router.replace(`/careers/${slug}`);
+            const decoded = decodeURIComponent(String(router.query.role)).toLowerCase();
+            const match = careerRoles.find(
+                (r) => r.title.toLowerCase() === decoded || r.slug === decoded
+            );
+            if (match) {
+                router.replace(`/careers/${match.slug}`);
+            }
         }
-    }, [router.isReady, router.query]);
+    }, [router, router.isReady, router.query.role]);
 
-    const handleRoleChange = (e) => {
-        const selectedRole = e.target.value;
-        setRole(selectedRole);
-        setDetails(jobDetails[selectedRole] || null);
-    };
+    const selectedRole = careerRoles.find((r) => r.slug === selectedSlug) || careerRoles[0];
+    const mailtoHref = `mailto:${SITE_CONFIG.contact.careersEmail}?subject=${encodeURIComponent(
+        `Application: ${selectedRole?.title || 'General Role'} - Codiora Tech`
+    )}`;
 
-    const handleCopyEmail = () => {
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText('career@codioratech.com');
+    const handleCopy = () => {
+        if (typeof navigator !== 'undefined' && navigator.clipboard) {
+            navigator.clipboard.writeText(SITE_CONFIG.contact.careersEmail);
             setCopied(true);
-            setTimeout(() => setCopied(false), 3000);
+            setTimeout(() => setCopied(false), 2500);
         }
     };
 
@@ -159,225 +42,96 @@ export default function CareerApply() {
         <>
             <SEO
                 title="Apply for Careers | Codiora Tech"
-                description="Apply for open engineering, design, and growth positions at Codiora Tech."
+                description="Apply for open software engineering, AI, and design positions at Codiora Tech."
                 canonicalPath="/careers-apply"
                 noindex={true}
             />
 
-            <div className="bg-[#f8fafc] min-h-screen text-[#122a46] overflow-hidden selection:bg-teal-500/30">
-                <div className="fixed inset-0 pointer-events-none">
-                    <div className="absolute top-[-20%] left-[50%] -translate-x-1/2 w-[800px] h-[800px] bg-teal-900/10 rounded-full blur-[150px] animate-pulse-slow" />
-                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-                </div>
+            <PageHeader
+                eyebrow="Careers Application"
+                title="Apply to Codiora Tech"
+                description="Select a role below to review its scope and send your application directly to our recruiting inbox."
+                breadcrumbs={[
+                    { label: 'Careers', href: '/careers' },
+                    { label: 'Apply', href: '/careers-apply' },
+                ]}
+                compact
+            />
 
-                <div className="container mx-auto px-6 pt-36 sm:pt-40 md:pt-44 pb-20 relative z-10 transition-all duration-500">
-                    <div className="max-w-7xl mx-auto">
-                        <Breadcrumbs
-                            items={[
-                                { label: 'Home', href: '/' },
-                                { label: 'Careers', href: '/careers' },
-                                { label: 'Apply', href: '/careers-apply' }
-                            ]}
-                        />
+            <section className="py-16 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-3xl mx-auto bg-white border border-line rounded-3xl p-7 sm:p-10 shadow-card space-y-6">
+                    <div>
+                        <label
+                            htmlFor="career_role_select"
+                            className="block text-xs font-semibold uppercase tracking-[0.12em] text-forest mb-2"
+                        >
+                            Select Role
+                        </label>
+                        <select
+                            id="career_role_select"
+                            value={selectedSlug}
+                            onChange={(e) => setSelectedSlug(e.target.value)}
+                            className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm font-medium text-forest focus:bg-white focus:border-forest outline-none"
+                        >
+                            {careerRoles.map((r) => (
+                                <option key={r.slug} value={r.slug}>
+                                    {r.title} ({r.status === 'open' ? 'Open' : 'Talent Pool'})
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
-                        <div className="mb-8 mt-4">
-                            <Link href="/careers" legacyBehavior>
-                                <a className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-600 hover:text-teal-700 transition-colors">
-                                    ← Back to Careers
-                                </a>
+                    {selectedRole && (
+                        <div className="p-5 rounded-2xl bg-canvas border border-line space-y-2">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-sage">
+                                {selectedRole.department} · {selectedRole.location}
+                            </p>
+                            <p className="text-sm text-ink-secondary leading-relaxed">
+                                {selectedRole.description}
+                            </p>
+                            <Link
+                                href={`/careers/${selectedRole.slug}`}
+                                className="inline-block text-xs font-semibold text-forest underline decoration-lime-brand decoration-2 underline-offset-2 pt-1"
+                            >
+                                View full role details →
                             </Link>
                         </div>
+                    )}
 
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-                            {/* Left Column: Job Details */}
-                            <motion.div
-                                initial={{ opacity: 0, x: -30 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                className="space-y-12 lg:sticky lg:top-32"
-                            >
-                                {details ? (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="space-y-10"
-                                    >
-                                        <div>
-                                            <div className="inline-block px-4 py-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 text-teal-600 text-xs font-bold uppercase tracking-widest mb-6">
-                                                Selected Role
-                                            </div>
-                                            <h1 className="text-3xl md:text-5xl font-black tracking-tighter mb-4 text-[#122a46]">
-                                                {role}
-                                            </h1>
+                    <div className="space-y-2 text-sm text-ink-secondary">
+                        <p className="font-semibold text-forest">Include in your email:</p>
+                        <ul className="list-disc pl-5 space-y-1 text-ink-muted">
+                            <li>Resume / CV (PDF or link)</li>
+                            <li>GitHub profile, portfolio, or live work links</li>
+                            <li>A short note about projects you have enjoyed building</li>
+                        </ul>
+                    </div>
 
-                                            {(details.location || details.employmentType || details.level || details.department) && (
-                                                <div className="grid grid-cols-2 gap-3 mb-6 p-4 bg-slate-50 border border-[#122a46]/10 rounded-2xl">
-                                                    {details.level && (
-                                                        <div>
-                                                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Position Level</span>
-                                                            <span className="text-sm font-bold text-[#122a46]">{details.level}</span>
-                                                        </div>
-                                                    )}
-                                                    {details.employmentType && (
-                                                        <div>
-                                                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Employment Type</span>
-                                                            <span className="text-sm font-bold text-[#122a46]">{details.employmentType}</span>
-                                                        </div>
-                                                    )}
-                                                    {details.location && (
-                                                        <div>
-                                                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Location</span>
-                                                            <span className="text-sm font-bold text-[#122a46]">{details.location}</span>
-                                                        </div>
-                                                    )}
-                                                    {details.department && (
-                                                        <div>
-                                                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Department</span>
-                                                            <span className="text-sm font-bold text-[#122a46]">{details.department}</span>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            )}
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <Button href={mailtoHref} variant="primary" size="md" external arrow>
+                            Open Email Application
+                        </Button>
+                        <button
+                            type="button"
+                            onClick={handleCopy}
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-canvas border border-line hover:border-forest/30 text-xs font-semibold text-forest"
+                        >
+                            {copied ? <Check className="w-4 h-4 text-sage" /> : <Copy className="w-4 h-4" />}
+                            <span>{copied ? 'Copied!' : SITE_CONFIG.contact.careersEmail}</span>
+                        </button>
+                    </div>
 
-                                            <p className="text-slate-600 text-lg leading-relaxed">
-                                                {details.description}
-                                            </p>
-                                        </div>
-                                    </motion.div>
-                                ) : (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                    >
-                                        <div>
-                                            <div className="inline-block px-4 py-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 text-teal-600 text-xs font-bold uppercase tracking-widest mb-6">
-                                                Join The Vanguard
-                                            </div>
-                                            <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-6 bg-gradient-to-r from-[#122a46] to-gray-500 bg-clip-text text-transparent">
-                                                Your Next Chapter Starts Here.
-                                            </h1>
-                                            <p className="text-slate-500 text-lg leading-relaxed max-w-lg">
-                                                We don't care about your pedigree. We care about your output. Show us what you've built, and why you want to build with us.
-                                            </p>
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </motion.div>
-
-                            {/* Right Column: Direct Email Application Instructions */}
-                            <motion.div
-                                initial={{ opacity: 0, x: 30 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.2 }}
-                            >
-                                <div suppressHydrationWarning className="bg-white border border-[#122a46]/10 rounded-[2.5rem] p-8 md:p-10 shadow-2xl shadow-[#122a46]/10 relative overflow-hidden space-y-8">
-                                    {/* Ambient Glow */}
-                                    <div className="absolute top-0 right-0 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
-                                    <div>
-                                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-600 text-xs font-bold uppercase tracking-wider mb-4">
-                                            <span className="w-2 h-2 rounded-full bg-teal-500 animate-ping" />
-                                            Direct Email Application
-                                        </div>
-                                        <h3 className="text-3xl font-extrabold text-[#122a46] tracking-tight">How to Apply</h3>
-                                        <p className="text-slate-500 text-sm mt-2 leading-relaxed">
-                                            Select your position and click below to send your application directly via email.
-                                        </p>
-                                    </div>
-
-                                    {/* Role Selector */}
-                                    <div className="space-y-2">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-teal-600">Select Position</label>
-
-                                        {role ? (
-                                            <div className="w-full bg-slate-50 border border-[#122a46]/10 rounded-xl px-4 py-3 text-[#122a46] font-bold text-sm shadow-sm select-none truncate">
-                                                {role}
-                                            </div>
-                                        ) : mounted ? (
-                                            <div className="relative">
-                                                <select
-                                                    name="position"
-                                                    value={role}
-                                                    onChange={handleRoleChange}
-                                                    className="w-full bg-white border border-[#122a46]/10 rounded-xl px-4 py-3 text-[#122a46] focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all outline-none font-medium text-sm appearance-none cursor-pointer"
-                                                >
-                                                    <option value="" disabled>Select a role...</option>
-                                                    {positions.map((p) => (
-                                                        <option key={p} value={p}>{p}</option>
-                                                    ))}
-                                                </select>
-                                                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
-                                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                                                </div>
-                                            </div>
-                                        ) : (
-                                            <div className="w-full bg-white border border-[#122a46]/10 rounded-xl px-4 py-3 h-11" />
-                                        )}
-                                    </div>
-
-                                    {/* Application Checklist */}
-                                    <div className="space-y-4">
-                                        <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400">Application Checklist & Requirements</h4>
-
-                                        <div className="grid grid-cols-1 gap-3">
-                                            <div className="p-4 bg-slate-50 border border-[#122a46]/5 rounded-xl flex items-center gap-3.5 hover:border-teal-500/30 transition-all">
-                                                <div className="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm shrink-0 border border-teal-100">
-                                                    1
-                                                </div>
-                                                <div>
-                                                    <strong className="text-[#122a46] text-sm font-bold block">Attach CV / Resume (PDF)</strong>
-                                                    <span className="text-xs text-slate-500">Attach a PDF copy or share your Google Drive / Dropbox link</span>
-                                                </div>
-                                            </div>
-
-                                            <div className="p-4 bg-slate-50 border border-[#122a46]/5 rounded-xl flex items-center gap-3.5 hover:border-teal-500/30 transition-all">
-                                                <div className="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm shrink-0 border border-teal-100">
-                                                    2
-                                                </div>
-                                                <div>
-                                                    <strong className="text-[#122a46] text-sm font-bold block">Portfolio & Code Links</strong>
-                                                    <span className="text-xs text-slate-500 font-medium">Links to live work, GitHub repos, or personal site</span>
-                                                </div>
-                                            </div>
-
-                                            <div className="p-4 bg-slate-50 border border-[#122a46]/5 rounded-xl flex items-center gap-3.5 hover:border-teal-500/30 transition-all">
-                                                <div className="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm shrink-0 border border-teal-100">
-                                                    3
-                                                </div>
-                                                <div>
-                                                    <strong className="text-[#122a46] text-sm font-bold block">Brief Intro (Why You?)</strong>
-                                                    <span className="text-xs text-slate-500 font-medium">Add a brief introduction explaining why you are the best fit for this role</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Actions */}
-                                    <div className="space-y-3 pt-2">
-                                        <div className="w-full py-4 rounded-2xl bg-slate-100 border border-slate-200 text-slate-400 font-bold text-base tracking-wide flex items-center justify-center gap-2.5 cursor-not-allowed">
-                                            <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                                            Applications Closed
-                                        </div>
-
-                                        <div className="flex items-center justify-between gap-3 p-4 bg-slate-50 border border-[#122a46]/10 rounded-2xl text-xs">
-                                            <div className="truncate">
-                                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Direct Email</span>
-                                                <span className="font-bold text-[#122a46] text-sm truncate">career@codioratech.com</span>
-                                            </div>
-                                            <button
-                                                onClick={handleCopyEmail}
-                                                type="button"
-                                                className="text-teal-600 font-bold hover:text-[#122a46] transition-colors shrink-0 uppercase tracking-widest text-[11px] px-3.5 py-2 rounded-xl bg-white border border-teal-200 shadow-sm hover:bg-teal-50"
-                                            >
-                                                {copied ? '✓ Copied!' : 'Copy Email'}
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </div>
+                    <div className="pt-4 border-t border-line">
+                        <Link
+                            href="/careers"
+                            className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted hover:text-forest"
+                        >
+                            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Back to Careers</span>
+                        </Link>
                     </div>
                 </div>
-            </div>
+            </section>
         </>
     );
 }

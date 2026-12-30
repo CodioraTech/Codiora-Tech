@@ -1,120 +1,153 @@
-import SEO from '@/components/SEO';
-import Breadcrumbs from '@/components/Breadcrumbs';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import SEO from '@/components/SEO';
+import PageHeader from '@/components/ui/PageHeader';
+import { portfolioProjects } from '@/lib/portfolio';
+import { insightsList } from '@/lib/insights';
 
-const map = [
+const SITEMAP_SECTIONS = [
     {
-        category: "Main",
+        title: 'Primary Pages',
         links: [
-            { name: "Home", href: "/" },
-            { name: "Expertise", href: "/expertise" },
-            { name: "Platform", href: "/platform" },
-            { name: "Process", href: "/process" },
-            { name: "Portfolio", href: "/portfolio" },
-            { name: "Case Studies", href: "/case-studies" },
-            { name: "Pricing", href: "/pricing" },
-            { name: "Why Us", href: "/why-us" },
-            { name: "Skills", href: "/skills" },
-            { name: "Contact", href: "/contact" }
-        ]
+            { label: 'Home', href: '/' },
+            { label: 'Services Overview', href: '/services' },
+            { label: 'Our Work', href: '/portfolio' },
+            { label: 'About Codiora Tech', href: '/about' },
+            { label: 'Development Process', href: '/process' },
+            { label: 'Insights', href: '/blog' },
+            { label: 'Contact', href: '/contact' },
+        ],
     },
     {
-        category: "Core Services",
+        title: 'Core Services',
         links: [
-            { name: "AI & Automation", href: "/services/ai-automation" },
-            { name: "Enterprise Apps", href: "/services/enterprise-apps" },
-            { name: "Web Architecture", href: "/services/web-architecture" },
-            { name: "Mobile Innovation", href: "/services/mobile-innovation" },
-            { name: "Immersive UI/UX", href: "/services/immersive-ui-ux" },
-            { name: "DevOps & Cloud", href: "/services/devops-cloud" },
-            { name: "Web Scraping", href: "/services/web-scraping" },
-            { name: "Growth Marketing", href: "/services/growth-marketing" }
-        ]
+            { label: '01. Software Development', href: '/services/software-development' },
+            { label: '02. AI Engineering', href: '/services/ai-engineering' },
+            { label: '03. AI & Business Automation', href: '/services/ai-automation' },
+            { label: '04. Cloud Engineering', href: '/services/cloud-engineering' },
+            { label: 'Enterprise Applications', href: '/services/enterprise-apps' },
+            { label: 'Web Architecture', href: '/services/web-architecture' },
+            { label: 'Data Automation Pipelines', href: '/services/web-scraping' },
+            { label: 'DevOps & Cloud Operations', href: '/services/devops-cloud' },
+            { label: 'Mobile Engineering', href: '/services/mobile-innovation' },
+            { label: 'Product Design & UI/UX', href: '/services/immersive-ui-ux' },
+            { label: 'Technical SEO & Performance', href: '/services/growth-marketing' },
+        ],
     },
     {
-        category: "Company",
+        title: 'Company & Resources',
         links: [
-            { name: "About Us", href: "/about" },
-            { name: "Leadership", href: "/leadership" },
-            { name: "Team", href: "/team" },
-            { name: "Culture", href: "/culture" },
-            { name: "History", href: "/history" },
-            { name: "Testimonials", href: "/testimonials" },
-            { name: "Partners", href: "/partners" },
-            { name: "Partner Program", href: "/partner-program" }
-        ]
+            { label: 'Why Codiora Tech', href: '/why-us' },
+            { label: 'Engagement Models', href: '/pricing' },
+            { label: 'Technology Expertise', href: '/expertise' },
+            { label: 'Platform Architecture', href: '/platform' },
+            { label: 'Technical Skills', href: '/skills' },
+            { label: 'Team & Disciplines', href: '/team' },
+            { label: 'Leadership', href: '/leadership' },
+            { label: 'Our Story', href: '/history' },
+            { label: 'Culture', href: '/culture' },
+            { label: 'Client Feedback', href: '/testimonials' },
+            { label: 'Partners', href: '/partners' },
+            { label: 'Partner Program', href: '/partner-program' },
+            { label: 'Careers', href: '/careers' },
+            { label: 'Internship Tracks', href: '/internship' },
+            { label: 'CodeCamp', href: '/codecamp' },
+            { label: 'FAQ', href: '/faq' },
+        ],
     },
     {
-        category: "Resources & Legal",
+        title: 'Legal',
         links: [
-            { name: "Blog", href: "/blog" },
-            { name: "FAQ", href: "/faq" },
-            { name: "CodeCamp", href: "/codecamp" },
-            { name: "Internship", href: "/internship" },
-            { name: "Careers", href: "/careers" },
-            { name: "Privacy Policy", href: "/privacy-policy" },
-            { name: "Terms & Conditions", href: "/terms-conditions" },
-            { name: "Refund Policy", href: "/refund-policy" }
-        ]
-    }
+            { label: 'Privacy Policy', href: '/privacy-policy' },
+            { label: 'Terms of Service', href: '/terms-conditions' },
+            { label: 'Refund Policy', href: '/refund-policy' },
+        ],
+    },
 ];
 
 export default function Sitemap() {
     return (
         <>
             <SEO
-                title="HTML Sitemap | Codiora Tech"
-                description="Explore the complete site map and architecture of all services, case studies, company profiles, and resources at Codiora Tech."
+                title="Sitemap | Codiora Tech"
+                description="Complete directory of pages, services, engineering showcases, insights, and legal policies on Codiora Tech."
                 canonicalPath="/sitemap"
+                breadcrumbs={[{ label: 'Sitemap', href: '/sitemap' }]}
             />
 
-            <div className="bg-[#f8fafc] min-h-screen text-[#122a46] overflow-hidden selection:bg-emerald-500/30">
-                <div className="fixed inset-0 pointer-events-none">
-                    <div className="absolute bottom-[0%] left-[50%] -translate-x-1/2 w-[800px] h-[800px] bg-emerald-900/10 rounded-full blur-[150px] animate-pulse-slow" />
-                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-                </div>
+            <PageHeader
+                eyebrow="Directory"
+                title="Website Sitemap"
+                description="Navigate directly to any service, showcase, article, company page, or policy across codioratech.com."
+                breadcrumbs={[{ label: 'Sitemap', href: '/sitemap' }]}
+                compact
+            />
 
-                <div className="container mx-auto px-6 pt-36 sm:pt-40 md:pt-44 pb-40 relative z-10">
-                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Sitemap', href: '/sitemap' }]} />
-                    <div className="text-center mb-24">
-                        <div className="inline-block px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-6">
-                            Architecture
-                        </div>
-                        <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="text-5xl md:text-8xl font-black tracking-tighter mb-8"
-                        >
-                            SITE <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-600">MAP</span>
-                        </motion.h1>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 max-w-6xl mx-auto">
-                        {map.map((section, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: i * 0.1 }}
-                                className="space-y-6"
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto space-y-12">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {SITEMAP_SECTIONS.map((section) => (
+                            <div
+                                key={section.title}
+                                className="bg-white border border-line rounded-3xl p-7 shadow-soft"
                             >
-                                <h2 className="text-sm font-bold uppercase tracking-widest text-slate-500 border-b border-[#122a46]/10 pb-4">{section.category}</h2>
-                                <ul className="space-y-4">
-                                    {section.links.map((link, j) => (
-                                        <li key={j}>
-                                            <Link href={link.href} className="text-xl font-bold text-slate-600 hover:text-emerald-500 transition-colors flex items-center gap-2 group">
-                                                <span className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300 text-emerald-500">→</span>
-                                                {link.name}
+                                <h2 className="font-heading text-lg font-bold text-forest pb-3 mb-4 border-b border-line">
+                                    {section.title}
+                                </h2>
+                                <ul className="space-y-2.5">
+                                    {section.links.map((link) => (
+                                        <li key={link.href}>
+                                            <Link
+                                                href={link.href}
+                                                className="text-sm text-ink-muted hover:text-forest transition-colors"
+                                            >
+                                                {link.label}
                                             </Link>
                                         </li>
                                     ))}
                                 </ul>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
+                            <h2 className="font-heading text-lg font-bold text-forest pb-3 mb-4 border-b border-line">
+                                Engineering Showcases
+                            </h2>
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                {portfolioProjects.map((project) => (
+                                    <li key={project.slug}>
+                                        <Link
+                                            href={`/portfolio/${project.slug}`}
+                                            className="text-sm text-ink-muted hover:text-forest transition-colors"
+                                        >
+                                            {project.title}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
+                            <h2 className="font-heading text-lg font-bold text-forest pb-3 mb-4 border-b border-line">
+                                Insights &amp; Articles
+                            </h2>
+                            <ul className="space-y-2.5">
+                                {insightsList.map((article) => (
+                                    <li key={article.slug}>
+                                        <Link
+                                            href={`/blog/${article.slug}`}
+                                            className="text-sm text-ink-muted hover:text-forest transition-colors"
+                                        >
+                                            {article.title}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </section>
         </>
     );
 }

@@ -1,196 +1,221 @@
-import SEO from '@/components/SEO';
-import Breadcrumbs from '@/components/Breadcrumbs';
-import { motion } from 'framer-motion';
 import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
+import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
+import SEO from '@/components/SEO';
+import PageHeader from '@/components/ui/PageHeader';
+import Button from '@/components/ui/Button';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export default function PartnerApply() {
+    const formRef = useRef(null);
     const [status, setStatus] = useState('idle');
-    const form = useRef();
+    const [errorMessage, setErrorMessage] = useState('');
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setStatus('submitting');
+        if (!formRef.current || status === 'submitting') return;
 
-        const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'hZTzq_6Nf7MBfsPYt';
-        const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_PARTNER_SERVICE_ID || process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_0d54igh';
-        const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_PARTNER_TEMPLATE_ID || process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_v3zts87';
+        const formData = new FormData(formRef.current);
+        const name = String(formData.get('full_name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const company = String(formData.get('company') || '').trim();
+        const partnershipType = String(formData.get('partnership_type') || '').trim();
+        const details = String(formData.get('message') || '').trim();
+        const honeypot = String(formData.get('website_check') || '').trim();
 
-        if (!PUBLIC_KEY || !SERVICE_ID || !TEMPLATE_ID) {
-            console.warn("EmailJS environment variables not configured for partner application.");
-            alert("Partner application service is currently offline. Please contact us directly at contact@codioratech.com.");
-            setStatus('idle');
+        if (honeypot) {
+            setStatus('error');
+            setErrorMessage(`Please email ${SITE_CONFIG.contact.partnersEmail} directly.`);
             return;
         }
 
-        emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY)
-            .then((result) => {
-                console.log(result.text);
-                setStatus('success');
-            }, (error) => {
-                console.log(error.text);
-                alert("Submission failed. Please try again or contact us directly at contact@codioratech.com.");
-                setStatus('idle');
-            });
+        if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || details.length < 15) {
+            setStatus('error');
+            setErrorMessage('Please enter your name, a valid email, and brief details about your partnership interest.');
+            return;
+        }
+
+        const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+        const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+        const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+
+        if (!PUBLIC_KEY || !SERVICE_ID || !TEMPLATE_ID) {
+            setStatus('error');
+            setErrorMessage(`Online submission is currently unavailable. Please email ${SITE_CONFIG.contact.partnersEmail}.`);
+            return;
+        }
+
+        setStatus('submitting');
+        setErrorMessage('');
+
+        try {
+            await emailjs.send(
+                SERVICE_ID,
+                TEMPLATE_ID,
+                {
+                    full_name: name,
+                    from_name: name,
+                    email,
+                    from_email: email,
+                    project_type: `Partnership: ${partnershipType || 'General'}`,
+                    message: `Company: ${company || 'Not specified'}\nPartnership Type: ${partnershipType || 'General'}\n\n${details}`,
+                },
+                { publicKey: PUBLIC_KEY }
+            );
+            setStatus('success');
+            formRef.current.reset();
+        } catch (err) {
+            console.error('Partner application EmailJS error:', err);
+            setStatus('error');
+            setErrorMessage(`Unable to submit right now. Please email ${SITE_CONFIG.contact.partnersEmail} directly.`);
+        }
     };
 
     return (
         <>
             <SEO
                 title="Partner Application | Codiora Tech"
-                description="Apply to join the Codiora Tech partner network to deliver joint engineering and digital solutions."
+                description="Apply to partner with Codiora Tech on software engineering, AI integration, or client referrals."
                 canonicalPath="/partner-apply"
                 noindex={true}
             />
 
-            <div className="bg-[#f8fafc] min-h-screen text-[#122a46] overflow-hidden selection:bg-teal-500/10">
-                {/* 1. Global Ambient Background */}
-                <div className="fixed inset-0 pointer-events-none">
-                    <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-teal-900/10 rounded-full blur-[150px] animate-pulse-slow" />
-                    <div className="absolute bottom-[-20%] left-[-10%] w-[800px] h-[800px] bg-teal-500/10 rounded-full blur-[150px] animate-pulse-slow delay-1000" />
-                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-                </div>
+            <PageHeader
+                eyebrow="Partner Application"
+                title="Apply to partner with Codiora Tech"
+                description={`Share your agency or consultancy details below, or write directly to ${SITE_CONFIG.contact.partnersEmail}.`}
+                breadcrumbs={[
+                    { label: 'Partners', href: '/partners' },
+                    { label: 'Apply', href: '/partner-apply' },
+                ]}
+                compact
+            />
 
-                <div className="container mx-auto px-6 pt-36 sm:pt-40 md:pt-44 pb-28 relative z-10 max-w-3xl">
-                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Partners', href: '/partners' }, { label: 'Partner Application', href: '/partner-apply' }]} />
-
-                    {/* Header */}
-                    <div className="text-center mb-16 mt-8">
-                        <motion.h1
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="text-5xl md:text-7xl font-black tracking-tighter mb-6"
-                        >
-                            INITIATE <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500">ALLIANCE</span>
-                        </motion.h1>
-                        <motion.p
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.2 }}
-                            className="text-slate-500 text-lg md:text-xl font-light"
-                        >
-                            Complete the dossier below. We review every application personally.
-                        </motion.p>
-                    </div>
-
-                    {/* The Dossier Form */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3, duration: 0.6 }}
-                        className="bg-white border border-[#122a46]/10 rounded-[2rem] p-8 md:p-12 shadow-2xl relative overflow-hidden group"
-                    >
-                        {/* Subtle Form Glow */}
-                        <div className="absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-transparent via-pink-500/50 to-transparent opacity-50"></div>
-
-                        {status === 'success' ? (
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                className="text-center py-20"
-                            >
-                                <div className="w-24 h-24 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 border border-green-500/50">
-                                    <svg className="w-12 h-12 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-                                </div>
-                                <h3 className="text-3xl font-bold text-[#122a46] mb-2">Transmission Secure</h3>
-                                <p className="text-slate-500">Your application has been successfully logged in our secure archives.</p>
-                            </motion.div>
-                        ) : (
-                            <form ref={form} onSubmit={handleSubmit} className="space-y-8 relative z-10">
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <div className="space-y-3">
-                                        <label htmlFor="partner_org_name" className="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Organization Name</label>
-                                        <input
-                                            id="partner_org_name"
-                                            type="text"
-                                            name="organization_name"
-                                            required
-                                            placeholder="Acme Corp"
-                                            className="w-full bg-white shadow-sm border border-[#122a46]/10 rounded-xl px-5 py-4 text-[#122a46] focus:border-teal-500 focus:bg-[#f8fafc] focus:ring-2 focus:ring-teal-500/20 transition-all outline-none placeholder:text-slate-400 font-medium"
-                                        />
-                                    </div>
-                                    <div className="space-y-3">
-                                        <label htmlFor="partner_website" className="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Website / Portfolio</label>
-                                        <input
-                                            id="partner_website"
-                                            type="url"
-                                            name="website_link"
-                                            required
-                                            placeholder="https://"
-                                            className="w-full bg-white shadow-sm border border-[#122a46]/10 rounded-xl px-5 py-4 text-[#122a46] focus:border-teal-500 focus:bg-[#f8fafc] focus:ring-2 focus:ring-teal-500/20 transition-all outline-none placeholder:text-slate-400 font-medium"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="space-y-3">
-                                    <label htmlFor="partner_contact_person" className="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Contact Person</label>
+            <section className="py-16 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-3xl mx-auto bg-white border border-line rounded-3xl p-7 sm:p-10 shadow-card">
+                    {status === 'success' ? (
+                        <div role="status" className="py-10 text-center space-y-4">
+                            <div className="w-14 h-14 rounded-full bg-lime-soft border border-lime-border text-forest flex items-center justify-center mx-auto">
+                                <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
+                            </div>
+                            <h2 className="font-heading text-2xl font-bold text-forest">
+                                Partner Inquiry Submitted
+                            </h2>
+                            <p className="text-sm text-ink-muted max-w-md mx-auto">
+                                Thank you for reaching out. Our team will review your message and respond via email.
+                            </p>
+                            <Button type="button" variant="secondary" size="sm" onClick={() => setStatus('idle')}>
+                                Submit Another Inquiry
+                            </Button>
+                        </div>
+                    ) : (
+                        <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label htmlFor="partner_name" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2">
+                                        Full Name *
+                                    </label>
                                     <input
-                                        id="partner_contact_person"
+                                        id="partner_name"
+                                        name="full_name"
                                         type="text"
-                                        name="contact_person"
                                         required
-                                        placeholder="Your Name & Role"
-                                        className="w-full bg-white shadow-sm border border-[#122a46]/10 rounded-xl px-5 py-4 text-[#122a46] focus:border-teal-500 focus:bg-[#f8fafc] focus:ring-2 focus:ring-teal-500/20 transition-all outline-none placeholder:text-slate-400 font-medium"
+                                        placeholder="Your name"
+                                        className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:bg-white focus:border-forest outline-none"
                                     />
                                 </div>
-
-                                <div className="space-y-3">
-                                    <label htmlFor="partner_alignment_strategy" className="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Alignment Strategy</label>
-                                    <textarea
-                                        id="partner_alignment_strategy"
-                                        name="alignment_strategy"
+                                <div>
+                                    <label htmlFor="partner_email" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2">
+                                        Work Email *
+                                    </label>
+                                    <input
+                                        id="partner_email"
+                                        name="email"
+                                        type="email"
                                         required
-                                        placeholder="What is your core proposal for this alliance?"
-                                        className="w-full bg-white shadow-sm border border-[#122a46]/10 rounded-xl px-5 py-4 text-[#122a46] focus:border-teal-500 focus:bg-[#f8fafc] focus:ring-2 focus:ring-teal-500/20 transition-all outline-none placeholder:text-slate-400 font-medium h-32 resize-none"
-                                    ></textarea>
+                                        placeholder="you@agency.com"
+                                        className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:bg-white focus:border-forest outline-none"
+                                    />
                                 </div>
+                            </div>
 
-                                <div className="space-y-3">
-                                    <label htmlFor="partner_market_vision" className="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Market Vision</label>
-                                    <textarea
-                                        id="partner_market_vision"
-                                        name="market_vision"
-                                        required
-                                        placeholder="Why Codiora Tech? How do you see us dominating the market together?"
-                                        className="w-full bg-white shadow-sm border border-[#122a46]/10 rounded-xl px-5 py-4 text-[#122a46] focus:border-teal-500 focus:bg-[#f8fafc] focus:ring-2 focus:ring-teal-500/20 transition-all outline-none placeholder:text-slate-400 font-medium h-32 resize-none"
-                                    ></textarea>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label htmlFor="partner_company" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2">
+                                        Organization / Agency
+                                    </label>
+                                    <input
+                                        id="partner_company"
+                                        name="company"
+                                        type="text"
+                                        placeholder="Company name"
+                                        className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:bg-white focus:border-forest outline-none"
+                                    />
                                 </div>
+                                <div>
+                                    <label htmlFor="partner_type" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2">
+                                        Partnership Type
+                                    </label>
+                                    <select
+                                        id="partner_type"
+                                        name="partnership_type"
+                                        defaultValue="Agency Delivery"
+                                        className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:bg-white focus:border-forest outline-none"
+                                    >
+                                        <option value="Agency Delivery">Agency Delivery Collaboration</option>
+                                        <option value="Client Referral">Client Referral Partner</option>
+                                        <option value="Technical Advisory">Technical Advisory</option>
+                                    </select>
+                                </div>
+                            </div>
 
-                                <motion.button
-                                    whileHover={{ scale: 1.02 }}
-                                    whileTap={{ scale: 0.98 }}
-                                    type="submit"
-                                    disabled={status === 'submitting'}
-                                    className="w-full py-5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-bold text-lg tracking-wide shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
-                                >
-                                    {status === 'submitting' ? (
-                                        <span className="flex items-center gap-2">
-                                            <svg className="animate-spin h-5 w-5 text-[#122a46]" viewBox="0 0 24 24">
-                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                            </svg>
-                                            Validating Dossier...
-                                        </span>
-                                    ) : (
-                                        <>
-                                            Submit Partnership Application
-                                            <svg className="w-5 h-5 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                                        </>
-                                    )}
-                                </motion.button>
-                            </form>
-                        )}
-                    </motion.div>
+                            <div>
+                                <label htmlFor="partner_message" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2">
+                                    Collaboration Details *
+                                </label>
+                                <textarea
+                                    id="partner_message"
+                                    name="message"
+                                    rows={4}
+                                    required
+                                    placeholder="Share what your organization focuses on and how we can collaborate..."
+                                    className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:bg-white focus:border-forest outline-none resize-y"
+                                />
+                            </div>
 
-                    <div className="mt-12 text-center">
-                        <p className="text-slate-500 text-sm">
-                            Prefer secure comms? <a href="mailto:partners@codioratech.com" className="text-[#122a46] hover:text-pink-400 transition-colors underline decoration-pink-500/30 underline-offset-4">Email our Alliance Director directly.</a>
-                        </p>
-                    </div>
+                            <div className="sr-only" aria-hidden="true">
+                                <label htmlFor="partner_website_check">Leave blank</label>
+                                <input id="partner_website_check" name="website_check" type="text" tabIndex={-1} autoComplete="off" />
+                            </div>
 
+                            {status === 'error' && errorMessage && (
+                                <div role="alert" className="flex items-start gap-2 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm">
+                                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                                    <span>{errorMessage}</span>
+                                </div>
+                            )}
+
+                            <button
+                                type="submit"
+                                disabled={status === 'submitting'}
+                                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-forest hover:bg-forest-muted text-white font-semibold text-sm transition-colors disabled:opacity-60"
+                            >
+                                {status === 'submitting' ? (
+                                    <>
+                                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                                        <span>Submitting...</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <span>Submit Partner Inquiry</span>
+                                        <Send className="w-4 h-4" aria-hidden="true" />
+                                    </>
+                                )}
+                            </button>
+                        </form>
+                    )}
                 </div>
-            </div>
+            </section>
         </>
     );
 }

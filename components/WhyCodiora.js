@@ -1,51 +1,87 @@
-import { motion } from 'framer-motion';
+import { CheckCircle2, Code2, Cpu, Layers, MessageSquare, ShieldCheck, TrendingUp } from 'lucide-react';
+import SectionHeader from '@/components/ui/SectionHeader';
 
-const reasons = [
-    { title: "38% Faster Launch", icon: "⚡", desc: "Agile sprints, daily standups, and weekly demos to deploy production-ready code 38% faster than the industry average." },
-    { title: "Auto-Scaling Build", icon: "📈", desc: "Optimized architectures engineered to scale from initial prototype to millions of API requests with zero downtime." },
-    { title: "80% Ticket Reduction", icon: "🤖", desc: "Intelligent knowledge-base chatbots trained on your databases that resolve up to 80% of routine customer support tickets." },
-    { title: "99.9% Crawler Uptime", icon: "📊", desc: "Resilient web scraping pipelines with dynamic proxy rotation and captcha bypassing built for non-stop execution." },
-    { title: "Enterprise Compliance", icon: "🛡️", desc: "Strict data isolation, secure encryption, and role-based access controls (RBAC) protecting your business data." },
+const PILLARS = [
+    {
+        icon: Code2,
+        title: 'Engineering-First Execution',
+        desc: 'Architectural decisions are driven by system reliability, clean data modeling, and readability—not short-lived trends.',
+    },
+    {
+        icon: Layers,
+        title: 'Business-Aligned Scoping',
+        desc: 'We break requirements into meaningful milestones tied to real product and operational goals rather than unnecessary scope.',
+    },
+    {
+        icon: Cpu,
+        title: 'Pragmatic AI Architecture',
+        desc: 'We choose deterministic code when it fits best and apply LLMs, RAG, and automation where they create verifiable operational leverage.',
+    },
+    {
+        icon: ShieldCheck,
+        title: 'Security & Accessibility Built In',
+        desc: 'Server-side validation, rate limiting, environment secret hygiene, and WCAG-conscious UI patterns are standard practices.',
+    },
+    {
+        icon: MessageSquare,
+        title: 'Transparent Collaboration',
+        desc: 'Work directly with the engineers writing your code—supported by written technical notes and staging previews.',
+    },
+    {
+        icon: TrendingUp,
+        title: 'Built for Long-Term Value',
+        desc: 'Standard open-source frameworks, clean documentation, and full repository ownership protect your investment long after launch.',
+    },
 ];
 
 export default function WhyCodiora() {
     return (
-        <section className="py-24 bg-white dark:bg-[#f8fafc] relative transition-colors duration-300">
-            <div className="container mx-auto px-6">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-cyan-600 mb-4">
-                        Why Codiora Tech?
-                    </h1>
-                    <p className="text-gray-600 dark:text-slate-500 max-w-2xl mx-auto">
-                        We define excellence in digital engineering.
-                    </p>
-                </motion.div>
+        <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <div className="max-w-7xl mx-auto">
+                <SectionHeader
+                    eyebrow="Engineering Differentiators"
+                    title="What sets our approach apart."
+                    description="Clear engineering standards designed for businesses that value dependable software over exaggerated marketing promises."
+                    className="mb-12"
+                />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-                    {reasons.map((item, idx) => (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            whileHover={{ scale: 1.05, y: -5 }}
-                            transition={{ delay: idx * 0.1 }}
-                            viewport={{ once: true }}
-                            className="card bg-gray-50 dark:bg-[#122a46]/5 border border-black/5 dark:border-[#122a46]/10 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300"
-                        >
-                            <div className="card-body items-center text-center p-6">
-                                <div className="text-4xl mb-4 bg-white dark:bg-[#122a46]/10 p-4 rounded-full shadow-sm">
-                                    {item.icon}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {PILLARS.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                            <div
+                                key={item.title}
+                                className="bg-white border border-line rounded-3xl p-7 shadow-soft hover:border-forest/25 hover:shadow-card transition-all"
+                            >
+                                <div className="w-11 h-11 rounded-2xl bg-lime-soft border border-lime-border text-forest flex items-center justify-center mb-5">
+                                    <Icon className="w-5 h-5" aria-hidden="true" />
                                 </div>
-                                <h3 className="card-title text-gray-900 dark:text-[#122a46] text-lg">{item.title}</h3>
-                                <p className="text-sm text-slate-500 dark:text-slate-500">{item.desc}</p>
+                                <h3 className="font-heading text-xl font-bold text-forest mb-2.5">
+                                    {item.title}
+                                </h3>
+                                <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
                             </div>
-                        </motion.div>
-                    ))}
+                        );
+                    })}
+                </div>
+
+                <div className="mt-12 bg-white border border-line rounded-3xl p-7 sm:p-9">
+                    <h3 className="font-heading text-xl font-bold text-forest mb-5">
+                        Included in every standard build
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {[
+                            'Full Git repository & source ownership',
+                            'Responsive desktop & mobile testing',
+                            'Environment & deployment documentation',
+                            'Mutual NDA available before discovery',
+                        ].map((item) => (
+                            <div key={item} className="flex items-start gap-2.5 text-sm text-ink-secondary">
+                                <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                                <span>{item}</span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>
