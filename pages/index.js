@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import {
     ArrowDown,
     ArrowLeft,
@@ -125,20 +125,156 @@ const ENGINEERING_STANDARDS = [
     },
 ];
 
-const INSIGHT_THUMBNAILS = {
-    'advanced-rag': '/images/editorial/blog-rag-ai.jpg',
-    'scaling-websockets': '/images/editorial/blog-cloud-systems.jpg',
-    'redux-vs-zustand': '/images/editorial/blog-modern-react.jpg',
+const HOME_SERVICE_CARDS = {
+    'software-development': {
+        displayTitle: ['Software', 'Development'],
+        shortSummary:
+            'Custom web applications, SaaS platforms, and clean API backends engineered for reliability and long-term scale.',
+    },
+    'ai-engineering': {
+        displayTitle: ['AI Engineering', 'Solutions'],
+        shortSummary:
+            'Transform complex data and workflows into grounded LLM applications, RAG pipelines, and intelligent product features.',
+    },
+    'ai-automation': {
+        displayTitle: ['AI & Business', 'Automation'],
+        shortSummary:
+            'Intelligent agents, document processing, and connected API workflows that remove repetitive operational bottlenecks.',
+    },
 };
 
+const INSIGHT_CARD_META = {
+    'advanced-rag': {
+        thumb: '/images/editorial/blog-rag-ai.jpg',
+        shortTitle: 'Practical RAG Pipelines',
+        shortSummary:
+            'How hybrid retrieval, structured metadata, and clear guardrails make AI software dependable.',
+    },
+    'scaling-websockets': {
+        thumb: '/images/editorial/blog-cloud-systems.jpg',
+        shortTitle: 'Scaling Real-Time Cloud',
+        shortSummary:
+            'Key patterns for high-concurrency WebSockets, Redis pub/sub fan-out, and resilient connections.',
+    },
+    'redux-vs-zustand': {
+        thumb: '/images/editorial/blog-modern-react.jpg',
+        shortTitle: 'Choosing Modern React State',
+        shortSummary:
+            'Keep Next.js interfaces fast and maintainable by separating server state from lightweight stores.',
+    },
+};
+
+function InsightMagneticPhoto({ src, alt, showRestingPill, onHoverChange }) {
+    const containerRef = useRef(null);
+    const prefersReducedMotion = useReducedMotion();
+    const [hovered, setHovered] = useState(false);
+
+    const rawX = useMotionValue(0);
+    const rawY = useMotionValue(0);
+    const smoothX = useSpring(rawX, { stiffness: 280, damping: 24, mass: 0.45 });
+    const smoothY = useSpring(rawY, { stiffness: 280, damping: 24, mass: 0.45 });
+
+    const updatePointer = (event) => {
+        const el = containerRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const padX = 64;
+        const padY = 30;
+        const clampedX = Math.max(padX, Math.min(rect.width - padX, event.clientX - rect.left));
+        const clampedY = Math.max(padY, Math.min(rect.height - padY, event.clientY - rect.top));
+        rawX.set(clampedX);
+        rawY.set(clampedY);
+    };
+
+    const handleMouseEnter = (event) => {
+        const el = containerRef.current;
+        if (el) {
+            const rect = el.getBoundingClientRect();
+            const clampedX = Math.max(64, Math.min(rect.width - 64, event.clientX - rect.left));
+            const clampedY = Math.max(30, Math.min(rect.height - 30, event.clientY - rect.top));
+            rawX.jump(clampedX);
+            rawY.jump(clampedY);
+        }
+        setHovered(true);
+        if (onHoverChange) onHoverChange(true);
+    };
+
+    const handleMouseMove = (event) => {
+        if (prefersReducedMotion) return;
+        updatePointer(event);
+    };
+
+    const handleMouseLeave = () => {
+        setHovered(false);
+        if (onHoverChange) onHoverChange(false);
+    };
+
+    return (
+        <div
+            ref={containerRef}
+            onMouseEnter={handleMouseEnter}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden border border-line bg-surface-muted shadow-soft"
+        >
+            <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-forest/15 group-hover:bg-forest/30 transition-colors duration-300" />
+
+            {/* Desktop cursor-following Read More pill */}
+            {!prefersReducedMotion && (
+                <motion.span
+                    aria-hidden="true"
+                    style={{
+                        x: smoothX,
+                        y: smoothY,
+                        translateX: '-50%',
+                        translateY: '-50%',
+                    }}
+                    initial={false}
+                    animate={{
+                        opacity: hovered ? 1 : 0,
+                        scale: hovered ? 1 : 0.82,
+                    }}
+                    transition={{ duration: 0.18, ease: 'easeOut' }}
+                    className="hidden sm:inline-flex pointer-events-none absolute left-0 top-0 z-20 items-center justify-center px-5 py-2 rounded-full bg-white text-forest text-xs font-semibold shadow-elevated whitespace-nowrap"
+                >
+                    Read More
+                </motion.span>
+            )}
+
+            {/* Static fallback for touch devices, reduced-motion, or resting featured card */}
+            <div
+                className={`absolute inset-0 z-10 flex items-center justify-center pointer-events-none transition-opacity duration-200 ${
+                    hovered && !prefersReducedMotion
+                        ? 'sm:opacity-0'
+                        : showRestingPill
+                        ? 'opacity-100'
+                        : 'opacity-100 sm:opacity-0'
+                }`}
+            >
+                <span className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white/95 text-forest text-xs font-semibold shadow-card">
+                    Read More
+                </span>
+            </div>
+        </div>
+    );
+}
+
 export default function Home() {
-    const coreServices = getCoreServices();
+    const featuredServices = getCoreServices().slice(0, 3);
     const showcaseProjects = portfolioProjects.slice(0, 3);
     const recentInsights = insightsList.slice(0, 3);
 
     const [openWhy, setOpenWhy] = useState(0);
     const [activeServiceIdx, setActiveServiceIdx] = useState(1);
     const [standardsOffset, setStandardsOffset] = useState(0);
+    const [hoveredBlogSlug, setHoveredBlogSlug] = useState(null);
 
     const visibleStandards = [0, 1, 2].map(
         (slot) => ENGINEERING_STANDARDS[(standardsOffset + slot) % ENGINEERING_STANDARDS.length]
@@ -474,59 +610,72 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    4. SERVICES — SPLIT EDITORIAL HEADER + CLEAN CARDS
+                    4. SERVICES — EXACT 3-CARD FORMAT (View all -> All Services)
                 ============================================================ */}
-                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
+                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-t border-line/70">
                     <div className="max-w-7xl mx-auto">
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-11 sm:mb-14">
-                            <div className="lg:col-span-7">
-                                <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
-                                    <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-7">
-                                        Services
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center mb-12 sm:mb-16">
+                            <div className="lg:col-span-6">
+                                <h2 className="font-heading text-[2.2rem] sm:text-[3rem] lg:text-[3.35rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
+                                    <span className="inline-block text-xs sm:text-[15px] font-normal text-ink-muted tracking-normal align-middle mr-6 sm:mr-12">
+                                        Service
                                     </span>
-                                    Solutions Built to Accelerate Your Growth
+                                    Solutions Built
+                                    <br />
+                                    to Accelerate Your
+                                    <br />
+                                    Growth
                                 </h2>
                             </div>
-                            <div className="lg:col-span-5">
-                                <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                    From custom SaaS architecture and grounded AI engineering to workflow automation and cloud operations, we build dependable systems tailored to your business goals.
+                            <div className="lg:col-span-6 lg:flex lg:justify-end">
+                                <p className="text-sm sm:text-[15px] text-ink-muted leading-[1.68] max-w-md">
+                                    Combining deep expertise in custom software, applied AI engineering, and scalable cloud systems, we empower businesses to adapt faster, automate operations, and grow cleanly.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                            {coreServices.map((service, idx) => {
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {featuredServices.map((service, idx) => {
                                 const Icon = SERVICE_ICONS[service.iconKey] || Code2;
                                 const isHighlighted = activeServiceIdx === idx;
+                                const cardCopy = HOME_SERVICE_CARDS[service.slug];
 
                                 return (
                                     <Link
                                         key={service.slug}
                                         href={`/services/${service.slug}`}
                                         onMouseEnter={() => setActiveServiceIdx(idx)}
-                                        className={`group rounded-[22px] p-6 sm:p-7 border transition-all duration-300 flex flex-col justify-between min-h-[250px] sm:min-h-[290px] ${
+                                        className={`group rounded-[24px] p-7 sm:p-9 lg:p-10 transition-all duration-300 flex flex-col justify-between min-h-[340px] sm:min-h-[410px] ${
                                             isHighlighted
-                                                ? 'bg-white border-forest/20 shadow-card'
-                                                : 'bg-[#F3F5F0] border-line hover:bg-white hover:border-forest/20 hover:shadow-card'
+                                                ? 'bg-[#F7FAF4] border-2 border-[#CED8CB] shadow-[0_18px_40px_-20px_rgba(23,34,27,0.14)]'
+                                                : 'bg-[#FAFAFA] border border-[#EFF1EE] hover:bg-[#F7FAF4] hover:border-[#CED8CB] hover:shadow-[0_18px_40px_-20px_rgba(23,34,27,0.12)]'
                                         }`}
                                     >
                                         <div>
-                                            <div className="w-11 h-11 rounded-full bg-[#879E7B] text-white flex items-center justify-center mb-7 transition-transform duration-300 group-hover:scale-105">
-                                                <Icon className="w-5 h-5" aria-hidden="true" />
+                                            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#9BB08E] text-white flex items-center justify-center mb-14 sm:mb-20 transition-transform duration-300 group-hover:scale-105">
+                                                <Icon className="w-6 h-6" aria-hidden="true" />
                                             </div>
 
-                                            <h3 className="font-heading text-xl sm:text-[1.35rem] font-medium tracking-[-0.02em] leading-snug text-forest mb-2.5">
-                                                {service.title}
+                                            <h3 className="font-heading text-2xl sm:text-[1.85rem] font-medium tracking-[-0.025em] leading-[1.18] text-[#0D1410] mb-4">
+                                                {cardCopy ? (
+                                                    <>
+                                                        {cardCopy.displayTitle[0]}
+                                                        <br />
+                                                        {cardCopy.displayTitle[1]}
+                                                    </>
+                                                ) : (
+                                                    service.title
+                                                )}
                                             </h3>
 
-                                            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                                                {service.summary}
+                                            <p className="text-sm text-ink-muted leading-[1.62] max-w-[320px]">
+                                                {cardCopy ? cardCopy.shortSummary : service.summary}
                                             </p>
                                         </div>
 
-                                        <div className="mt-7 pt-2 inline-flex items-center gap-2.5 text-xs font-semibold text-forest">
-                                            <span className="w-7 h-7 rounded-full bg-forest text-white inline-flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:bg-sage">
-                                                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                                        <div className="mt-8 pt-2 inline-flex items-center gap-3.5 text-sm font-medium text-[#0D1410]">
+                                            <span className="w-10 h-10 rounded-full bg-[#0A0F0C] text-white inline-flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:bg-sage">
+                                                <Plus className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                                             </span>
                                             <span>Read More</span>
                                         </div>
@@ -535,10 +684,10 @@ export default function Home() {
                             })}
                         </div>
 
-                        <div className="mt-9 sm:mt-10">
+                        <div className="mt-9 sm:mt-11">
                             <Link
                                 href="/services"
-                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
                                 View all
                             </Link>
@@ -775,27 +924,29 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    8. BLOG — INSIGHTS & UPDATES (Real Photography + Real Articles)
+                    8. BLOG — INSIGHTS & UPDATES (Clean Copy + Cursor-Following Pill)
                 ============================================================ */}
                 <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line">
                     <div className="max-w-7xl mx-auto">
-                        <div className="text-center max-w-2xl mx-auto mb-11 sm:mb-14">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
+                        <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[3rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
                                 <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-3.5 sm:mr-4">
                                     Blog
                                 </span>
                                 Insights &amp; Updates
                             </h2>
                             <p className="mt-4 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                Explore engineering articles, architecture notes, and practical perspectives to help your digital products scale cleanly.
+                                Explore engineering articles, architecture notes, and practical insights to help your digital products scale.
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {recentInsights.map((article, idx) => {
-                                const thumbSrc =
-                                    INSIGHT_THUMBNAILS[article.slug] ||
-                                    '/images/editorial/blog-rag-ai.jpg';
+                                const meta = INSIGHT_CARD_META[article.slug] || {
+                                    thumb: '/images/editorial/blog-rag-ai.jpg',
+                                    shortTitle: article.title,
+                                    shortSummary: article.excerpt,
+                                };
 
                                 return (
                                     <Link
@@ -803,53 +954,46 @@ export default function Home() {
                                         href={`/blog/${article.slug}`}
                                         className="group flex flex-col justify-between"
                                     >
-                                        <div className="mb-4">
-                                            <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted mb-2.5">
+                                        <div className="mb-5 space-y-2.5">
+                                            <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
                                                 <Calendar className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
                                                 <time dateTime={article.datePublished}>
                                                     {article.dateLabel}
                                                 </time>
                                             </div>
 
-                                            <h3 className="font-heading text-lg sm:text-xl font-medium tracking-[-0.015em] leading-snug text-forest group-hover:text-sage transition-colors line-clamp-2 mb-2">
-                                                {article.title}
+                                            <h3 className="font-heading text-lg sm:text-[1.25rem] font-medium tracking-[-0.02em] leading-snug text-[#0D1410] group-hover:text-sage transition-colors">
+                                                {meta.shortTitle}
                                             </h3>
 
-                                            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
-                                                {article.excerpt}
+                                            <p className="text-xs sm:text-[13.5px] text-ink-muted leading-[1.6]">
+                                                {meta.shortSummary}
                                             </p>
                                         </div>
 
-                                        <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-line bg-surface-muted shadow-soft">
-                                            <Image
-                                                src={thumbSrc}
-                                                alt={article.title}
-                                                fill
-                                                sizes="(max-width: 768px) 100vw, 33vw"
-                                                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                                            />
-                                            <div className="absolute inset-0 bg-forest/20 group-hover:bg-forest/35 transition-colors" />
-                                            <div className="absolute inset-0 flex items-center justify-center">
-                                                <span
-                                                    className={`inline-flex items-center justify-center px-5 py-2 rounded-full text-xs font-semibold transition-all duration-300 shadow-card ${
-                                                        idx === 0
-                                                            ? 'bg-white text-forest group-hover:bg-[#D5E8C7]'
-                                                            : 'bg-white/95 text-forest opacity-95 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 group-hover:bg-[#D5E8C7]'
-                                                    }`}
-                                                >
-                                                    Read More
-                                                </span>
-                                            </div>
-                                        </div>
+                                        <InsightMagneticPhoto
+                                            src={meta.thumb}
+                                            alt={article.title}
+                                            showRestingPill={hoveredBlogSlug === null && idx === 0}
+                                            onHoverChange={(isOver) =>
+                                                setHoveredBlogSlug((prev) =>
+                                                    isOver
+                                                        ? article.slug
+                                                        : prev === article.slug
+                                                        ? null
+                                                        : prev
+                                                )
+                                            }
+                                        />
                                     </Link>
                                 );
                             })}
                         </div>
 
-                        <div className="mt-10 sm:mt-12 text-center">
+                        <div className="mt-11 sm:mt-14 text-center">
                             <Link
                                 href="/blog"
-                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
                                 View all
                             </Link>
