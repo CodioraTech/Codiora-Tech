@@ -6,11 +6,6 @@ import {
     ArrowRight,
     CheckCircle2,
     ChevronDown,
-    Cpu,
-    Database,
-    Globe,
-    Layers,
-    Server,
     ShieldCheck,
 } from 'lucide-react';
 import SEO from '@/components/SEO';
@@ -18,9 +13,9 @@ import Button from '@/components/ui/Button';
 import SectionHeader from '@/components/ui/SectionHeader';
 import ServiceCard from '@/components/ui/ServiceCard';
 import ProjectCard from '@/components/ui/ProjectCard';
-import TechBadge from '@/components/ui/TechBadge';
 import CtaSection from '@/components/ui/CtaSection';
 import HeroVisual from '@/components/HeroVisual';
+import SolutionBlueprint from '@/components/SolutionBlueprint';
 import { getCoreServices } from '@/lib/services';
 import { getFeaturedProjects } from '@/lib/portfolio';
 
@@ -104,45 +99,6 @@ const DIFFERENTIATORS = [
         title: 'Focus on long-term product value',
         description:
             'We design for total lifecycle clarity: security fundamentals, accessibility, technical SEO, and operational observability built in from day one.',
-    },
-];
-
-const TECHNOLOGY_GROUPS = [
-    {
-        name: 'Frontend',
-        icon: Globe,
-        summary: 'Accessible, responsive product interfaces and design systems.',
-        items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
-    },
-    {
-        name: 'Backend',
-        icon: Server,
-        summary: 'Structured APIs, business logic services, and worker pipelines.',
-        items: ['Node.js', 'NestJS', 'Express.js', 'Python', 'FastAPI'],
-    },
-    {
-        name: 'Databases',
-        icon: Database,
-        summary: 'Normalized relational stores, document models, and fast caching.',
-        items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'],
-    },
-    {
-        name: 'AI & Automation',
-        icon: Cpu,
-        summary: 'Grounded language models, retrieval pipelines, and task agents.',
-        items: [
-            'Large Language Models',
-            'AI API Integration',
-            'AI Agents',
-            'Machine Learning Integration',
-            'Intelligent Automation',
-        ],
-    },
-    {
-        name: 'Infrastructure',
-        icon: Layers,
-        summary: 'Containerized deployments, CI/CD automation, and cloud operations.',
-        items: ['Docker', 'AWS', 'Vercel', 'Cloud Services'],
     },
 ];
 
@@ -525,65 +481,9 @@ export default function Home() {
             </section>
 
             {/* ================================================================
-                SECTION 8: TECHNOLOGY EXPERTISE
+                SECTION 8: INTERACTIVE SOLUTION BLUEPRINTS
             ================================================================ */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
-                <div className="max-w-7xl mx-auto">
-                    <SectionHeader
-                        eyebrow="Technology Stack"
-                        title="Modern tools chosen for clarity and durability."
-                        description="We work across established open-source frameworks, cloud platforms, and AI ecosystems—selecting the right stack for each project's constraints."
-                        action={
-                            <Button href="/expertise" variant="secondary" size="md" arrow>
-                                Explore Tech Stack
-                            </Button>
-                        }
-                        className="mb-12"
-                    />
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {TECHNOLOGY_GROUPS.map((group, idx) => {
-                            const Icon = group.icon;
-                            const spanTwo = idx === 3; // Give AI & Automation balanced editorial breathing room on desktop
-                            return (
-                                <div
-                                    key={group.name}
-                                    className={`bg-canvas border border-line rounded-3xl p-6 sm:p-7 hover:bg-white hover:border-forest/20 hover:shadow-soft transition-all ${
-                                        spanTwo ? 'lg:col-span-2' : ''
-                                    }`}
-                                >
-                                    <div className="flex items-center gap-3 mb-4">
-                                        <div className="w-10 h-10 rounded-2xl bg-white border border-line flex items-center justify-center text-forest">
-                                            <Icon className="w-5 h-5" aria-hidden="true" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-heading text-lg font-bold text-forest">
-                                                {group.name}
-                                            </h3>
-                                        </div>
-                                    </div>
-
-                                    <p className="text-sm text-ink-muted leading-relaxed mb-5">
-                                        {group.summary}
-                                    </p>
-
-                                    <div className="flex flex-wrap gap-2">
-                                        {group.items.map((tech) => (
-                                            <TechBadge key={tech} variant="white">
-                                                {tech}
-                                            </TechBadge>
-                                        ))}
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </div>
-
-                    <p className="mt-6 text-xs text-ink-muted">
-                        Technology names represent tools and frameworks our engineers build with; Codiora Tech operates as an independent engineering company.
-                    </p>
-                </div>
-            </section>
+            <SolutionBlueprint />
 
             {/* ================================================================
                 SECTION 9: ENGAGEMENT CTA
