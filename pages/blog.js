@@ -92,7 +92,7 @@ export default function Insights() {
                 breadcrumbs={[{ label: 'Insights', href: '/blog' }]}
             />
 
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-14 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     {/* Category Filter */}
                     <div

@@ -16,9 +16,11 @@ export default function Navbar() {
     const dropdownRef = useRef(null);
     const hoverOpenedAtRef = useRef(0);
 
+    const isHeroOverlay = router.pathname === '/' && !scrolled;
+
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 16);
+            setScrolled(window.scrollY > 24);
         };
         handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
@@ -75,16 +77,18 @@ export default function Navbar() {
         <>
             <header
                 className={`fixed top-0 inset-x-0 z-50 h-20 transition-all duration-300 ${
-                    scrolled
+                    isHeroOverlay
+                        ? 'bg-transparent border-b border-transparent pt-2 sm:pt-3'
+                        : scrolled
                         ? 'bg-white/95 backdrop-blur-md border-b border-line shadow-soft'
-                        : 'bg-canvas/90 backdrop-blur-sm border-b border-transparent'
+                        : 'bg-white/90 backdrop-blur-sm border-b border-line/60'
                 }`}
             >
-                <div className="max-w-7xl mx-auto h-full px-5 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+                <div className="max-w-7xl mx-auto h-full px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
                     {/* Brand Logo */}
                     <BrandLogo
-                        variant="light"
-                        size="md"
+                        variant={isHeroOverlay ? 'dark' : 'light'}
+                        size={isHeroOverlay ? 'sm' : 'md'}
                         priority
                         onClick={() => {
                             setServicesOpen(false);
@@ -125,17 +129,21 @@ export default function Navbar() {
                                                 }
                                                 setServicesOpen((prev) => !prev);
                                             }}
-                                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                                                active || servicesOpen
+                                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm transition-colors ${
+                                                isHeroOverlay
+                                                    ? active || servicesOpen
+                                                        ? 'text-white bg-white/15 font-semibold'
+                                                        : 'text-white/90 font-medium hover:text-white hover:bg-white/10'
+                                                    : active || servicesOpen
                                                     ? 'text-forest bg-surface-muted font-semibold'
-                                                    : 'text-ink-muted hover:text-forest hover:bg-white/80'
+                                                    : 'text-ink-muted font-medium hover:text-forest hover:bg-surface-muted/70'
                                             }`}
                                         >
                                             <span>{item.label}</span>
                                             <ChevronDown
                                                 className={`w-4 h-4 transition-transform duration-200 ${
-                                                    servicesOpen ? 'rotate-180 text-forest' : 'text-ink-muted'
-                                                }`}
+                                                    servicesOpen ? 'rotate-180' : ''
+                                                } ${isHeroOverlay ? 'text-white/85' : 'text-ink-muted'}`}
                                                 aria-hidden="true"
                                             />
                                         </button>
@@ -215,9 +223,13 @@ export default function Navbar() {
                                     href={item.href}
                                     aria-current={active ? 'page' : undefined}
                                     className={`px-4 py-2 rounded-full text-sm transition-colors ${
-                                        active
+                                        isHeroOverlay
+                                            ? active
+                                                ? 'text-white bg-white/15 font-semibold'
+                                                : 'text-white/90 font-medium hover:text-white hover:bg-white/10'
+                                            : active
                                             ? 'text-forest bg-surface-muted font-semibold'
-                                            : 'text-ink-muted font-medium hover:text-forest hover:bg-white/80'
+                                            : 'text-ink-muted font-medium hover:text-forest hover:bg-surface-muted/70'
                                     }`}
                                 >
                                     {item.label}
@@ -226,33 +238,41 @@ export default function Navbar() {
                         })}
                     </nav>
 
-                    {/* Desktop CTA */}
+                    {/* Desktop CTA (Crisp white pill on Hero, dark forest pill on light header) */}
                     <div className="hidden lg:flex items-center gap-3 shrink-0">
-                        <Button href="/contact" variant="primary" size="sm" arrow>
+                        <Button
+                            href="/contact"
+                            variant={isHeroOverlay ? 'white' : 'primary'}
+                            size="sm"
+                        >
                             Get Started
                         </Button>
                     </div>
 
-                    {/* Mobile Menu Toggle */}
-                    <div className="flex lg:hidden items-center gap-2.5">
-                        <Link
-                            href="/contact"
-                            className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-forest text-white text-xs font-semibold hover:bg-forest-muted transition-colors"
-                        >
-                            Get Started
-                        </Link>
+                    {/* Mobile Menu Pill (Truvista mobile top-right white Menu pill) */}
+                    <div className="flex lg:hidden items-center gap-2">
                         <button
                             type="button"
                             onClick={() => setMobileOpen((prev) => !prev)}
                             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
                             aria-expanded={mobileOpen}
                             aria-controls="mobile-navigation-drawer"
-                            className="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center text-forest hover:bg-surface-muted transition-colors"
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors shadow-soft ${
+                                isHeroOverlay
+                                    ? 'bg-white text-forest hover:bg-[#CDE6B5]'
+                                    : 'bg-white border border-line text-forest hover:bg-surface-muted'
+                            }`}
                         >
                             {mobileOpen ? (
-                                <X className="w-5 h-5" aria-hidden="true" />
+                                <>
+                                    <X className="w-4 h-4" aria-hidden="true" />
+                                    <span>Close</span>
+                                </>
                             ) : (
-                                <Menu className="w-5 h-5" aria-hidden="true" />
+                                <>
+                                    <Menu className="w-4 h-4" aria-hidden="true" />
+                                    <span>Menu</span>
+                                </>
                             )}
                         </button>
                     </div>
@@ -269,7 +289,7 @@ export default function Navbar() {
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.2 }}
                             onClick={() => setMobileOpen(false)}
-                            className="fixed inset-0 z-40 bg-forest/40 backdrop-blur-xs lg:hidden"
+                            className="fixed inset-0 z-40 bg-forest/40 backdrop-blur-sm lg:hidden"
                             aria-hidden="true"
                         />
                         <motion.div
@@ -367,7 +387,7 @@ export default function Navbar() {
                                                 onClick={() => setMobileOpen(false)}
                                                 className={`block px-4 py-3 rounded-2xl text-base font-semibold transition-colors ${
                                                     active
-                                                        ? 'bg-lime-soft text-forest'
+                                                        ? 'bg-[#E3EEDB] text-forest'
                                                         : 'text-forest hover:bg-canvas'
                                                 }`}
                                             >
@@ -404,13 +424,13 @@ export default function Navbar() {
                             <div className="p-5 border-t border-line bg-canvas shrink-0">
                                 <Button
                                     href="/contact"
-                                    variant="primary"
+                                    variant="lime"
                                     size="md"
                                     arrow
                                     onClick={() => setMobileOpen(false)}
                                     className="w-full"
                                 >
-                                    Get Started
+                                    Start a Project
                                 </Button>
                             </div>
                         </motion.div>

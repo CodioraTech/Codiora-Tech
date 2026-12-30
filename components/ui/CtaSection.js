@@ -1,54 +1,67 @@
-import Button from './Button';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
+/**
+ * Full-width soft sage-green editorial CTA banner matching the bottom band
+ * of the Truvista desktop & mobile design language, flowing flush into Footer.
+ */
 export default function CtaSection({
-    eyebrow = 'Start a Conversation',
-    title = 'Have an idea worth building?',
-    description = "Let's turn your next big idea into a reliable digital product.",
-    primaryLabel = "Let's Talk",
+    eyebrow = 'Start a Project',
+    title = 'Ready to turn your next idea into reliable software?',
+    description = 'Tell us what you are building. Our engineering team in Dhaka will review your goals and propose a clear, practical technical path forward.',
+    primaryLabel = 'Get Free Consultation',
     primaryHref = '/contact',
     secondaryLabel = 'Explore Our Work',
     secondaryHref = '/portfolio',
 }) {
     return (
-        <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                <div className="relative overflow-hidden rounded-[2rem] bg-forest text-white px-7 py-14 sm:px-14 sm:py-20 border border-forest-soft shadow-elevated">
-                    <div className="absolute inset-0 dark-grid-bg pointer-events-none" aria-hidden="true" />
-                    <div
-                        className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-lime-brand/15 blur-3xl pointer-events-none"
-                        aria-hidden="true"
-                    />
-                    <div
-                        className="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-sage/20 blur-3xl pointer-events-none"
-                        aria-hidden="true"
-                    />
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#536854] via-[#748B6E] to-[#BBD2AC] text-white">
+            {/* Soft organic atmospheric diffusion matching Hero */}
+            <div
+                className="absolute -top-24 -left-24 w-[360px] h-[360px] rounded-full bg-[#243628]/45 blur-3xl pointer-events-none"
+                aria-hidden="true"
+            />
+            <div
+                className="absolute -bottom-24 -right-24 w-[400px] h-[400px] rounded-full bg-[#DCF0C8]/45 blur-3xl pointer-events-none"
+                aria-hidden="true"
+            />
 
-                    <div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
-                        <div className="max-w-2xl">
-                            {eyebrow && (
-                                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-lime-brand text-xs font-semibold uppercase tracking-[0.14em] mb-6">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-lime-brand" aria-hidden="true" />
-                                    {eyebrow}
-                                </span>
-                            )}
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.1] text-white">
-                                {title}
-                            </h2>
-                            <p className="mt-4 text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
-                                {description}
-                            </p>
-                        </div>
+            <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24">
+                <div className="max-w-4xl">
+                    <h2 className="font-heading text-3xl sm:text-4xl lg:text-[3rem] font-medium tracking-[-0.025em] leading-[1.12] text-white">
+                        {eyebrow && (
+                            <span className="inline-block text-xs sm:text-sm font-normal text-white/85 tracking-normal align-middle mr-4 sm:mr-6">
+                                {eyebrow}
+                            </span>
+                        )}
+                        <span>{title}</span>
+                        <ArrowLeft
+                            className="inline-block w-6 h-6 sm:w-8 sm:h-8 ml-2.5 text-white/90 stroke-[1.75] align-middle"
+                            aria-hidden="true"
+                        />
+                    </h2>
 
-                        <div className="flex flex-wrap items-center gap-3 shrink-0">
-                            <Button href={primaryHref} variant="lime" size="lg" arrow>
-                                {primaryLabel}
-                            </Button>
-                            {secondaryLabel && secondaryHref && (
-                                <Button href={secondaryHref} variant="ghost-dark" size="lg">
-                                    {secondaryLabel}
-                                </Button>
-                            )}
-                        </div>
+                    {description && (
+                        <p className="mt-5 text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
+                            {description}
+                        </p>
+                    )}
+
+                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <Link
+                            href={primaryHref}
+                            className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white hover:bg-[#CDE6B5] text-forest text-xs sm:text-sm font-semibold transition-colors shadow-soft"
+                        >
+                            {primaryLabel}
+                        </Link>
+                        {secondaryLabel && secondaryHref && (
+                            <Link
+                                href={secondaryHref}
+                                className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-forest/25 hover:bg-forest/40 text-white border border-white/35 backdrop-blur-sm text-xs sm:text-sm font-medium transition-colors"
+                            >
+                                {secondaryLabel}
+                            </Link>
+                        )}
                     </div>
                 </div>
             </div>

@@ -5,11 +5,13 @@ const VARIANTS = {
     primary:
         'bg-forest text-white border border-forest hover:bg-forest-muted shadow-soft',
     lime:
-        'bg-lime-brand text-forest border border-lime-brand hover:bg-lime-hover shadow-soft',
+        'bg-[#CDE6B5] text-forest border border-[#CDE6B5] hover:bg-lime-brand hover:border-lime-brand shadow-soft',
+    white:
+        'bg-white text-forest border border-white hover:bg-[#CDE6B5] hover:border-[#CDE6B5] shadow-soft',
     secondary:
         'bg-white text-forest border border-line hover:border-forest/30 hover:bg-surface-muted',
     'ghost-dark':
-        'bg-white/10 text-white border border-white/20 hover:bg-white/15 backdrop-blur-sm',
+        'bg-forest/20 text-white border border-white/35 hover:bg-forest/35 backdrop-blur-sm',
     ghost:
         'bg-transparent text-forest border border-transparent hover:bg-surface-muted',
 };

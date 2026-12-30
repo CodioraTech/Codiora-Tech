@@ -19,7 +19,7 @@ const Layout = ({ children }) => {
     }, []);
 
     return (
-        <div className="flex flex-col min-h-screen bg-canvas text-forest">
+        <div className="flex flex-col min-h-screen bg-white text-forest">
             <a
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:px-5 focus:py-3 focus:bg-forest focus:text-lime-brand focus:font-semibold focus:text-sm focus:rounded-full focus:shadow-elevated focus:outline-none focus:ring-2 focus:ring-lime-brand"

@@ -18,33 +18,26 @@ export default function SectionHeader({
             } ${className}`}
         >
             <div className={isCenter ? 'w-full' : 'max-w-2xl'}>
-                {eyebrow && (
-                    <div
-                        className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] mb-4 ${
-                            dark ? 'text-lime-brand' : 'text-sage'
-                        }`}
-                    >
-                        <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                                dark ? 'bg-lime-brand' : 'bg-forest'
-                            }`}
-                            aria-hidden="true"
-                        />
-                        <span>{eyebrow}</span>
-                    </div>
-                )}
-
                 <h2
-                    className={`font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] leading-[1.12] ${
+                    className={`font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-[-0.025em] leading-[1.12] ${
                         dark ? 'text-white' : 'text-forest'
                     }`}
                 >
+                    {eyebrow && (
+                        <span
+                            className={`inline-block text-xs sm:text-sm font-normal tracking-normal align-middle ${
+                                isCenter ? 'mr-3.5' : 'mr-4 sm:mr-6'
+                            } ${dark ? 'text-lime-brand/90' : 'text-ink-muted'}`}
+                        >
+                            {eyebrow}
+                        </span>
+                    )}
                     {title}
                 </h2>
 
                 {description && (
                     <p
-                        className={`mt-4 text-base sm:text-lg leading-relaxed ${
+                        className={`mt-4 text-sm sm:text-base leading-relaxed ${
                             dark ? 'text-white/75' : 'text-ink-muted'
                         } ${isCenter ? 'max-w-2xl mx-auto' : 'max-w-xl'}`}
                     >
