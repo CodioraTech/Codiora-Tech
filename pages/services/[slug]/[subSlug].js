@@ -1,18 +1,22 @@
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { servicesData } from '../../../lib/services';
-import TechMarquee from '@/components/TechMarquee';
+import { ArrowLeft } from 'lucide-react';
+import { servicesData } from '@/lib/services';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 import SEO from '@/components/SEO';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PageHeader from '@/components/ui/PageHeader';
+import TechBadge from '@/components/ui/TechBadge';
+import ProcessTimeline from '@/components/ui/ProcessTimeline';
+import Button from '@/components/ui/Button';
+import CtaSection from '@/components/ui/CtaSection';
 
 export async function getStaticPaths() {
-    let paths = [];
+    const paths = [];
     Object.keys(servicesData).forEach((slug) => {
         const service = servicesData[slug];
         if (service.subServices) {
             service.subServices.forEach((sub) => {
                 paths.push({
-                    params: { slug: slug, subSlug: sub.id }
+                    params: { slug, subSlug: sub.id },
                 });
             });
         }
@@ -22,147 +26,126 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-    const service = servicesData[params.slug];
-    const subService = service.subServices.find(s => s.id === params.subSlug);
+    const service = servicesData[params.slug] || null;
+    const subService = service?.subServices?.find((s) => s.id === params.subSlug) || null;
     return { props: { service, subService, slug: params.slug } };
 }
 
 export default function SubServicePage({ service, subService, slug }) {
-    if (!subService) return <div>Loading...</div>;
+    if (!service || !subService) return null;
 
     const { details } = subService;
-    const pageTitle = `${subService.name} | Codiora Tech`.slice(0, 58);
-    const pageDesc = (subService.desc || `Expert ${subService.name} solutions by Codiora Tech in Dhaka.`).slice(0, 155);
+    const breadcrumbs = [
+        { label: 'Services', href: '/services' },
+        { label: service.title, href: `/services/${slug}` },
+        { label: subService.name, href: `/services/${slug}/${subService.id}` },
+    ];
+
+    const serviceSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: subService.name,
+        description: subService.desc,
+        provider: {
+            '@type': 'Organization',
+            name: SITE_CONFIG.name,
+            url: SITE_CONFIG.domain,
+        },
+        url: `${SITE_CONFIG.domain}/services/${slug}/${subService.id}`,
+    };
 
     return (
         <>
             <SEO
-                title={pageTitle}
-                description={pageDesc}
+                title={`${subService.name} | Codiora Tech`}
+                description={subService.desc}
                 canonicalPath={`/services/${slug}/${subService.id}`}
-                schemaType="Service"
+                breadcrumbs={breadcrumbs}
+                serviceSchema={serviceSchema}
             />
 
-            <div className="min-h-screen bg-[#f8fafc] text-[#122a46] pt-36 sm:pt-40 md:pt-44 pb-20 relative overflow-hidden">
-                {/* Background ambient lighting */}
-                <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
-                    <div className="absolute top-[-20%] right-[-20%] w-[60%] h-[60%] bg-accent/5 rounded-full blur-[150px]" />
-                    <div className="absolute bottom-[-20%] left-[-20%] w-[60%] h-[60%] bg-secondary/5 rounded-full blur-[150px]" />
-                </div>
-
-                <div className="container mx-auto px-6 relative z-10">
-                    {/* Breadcrumbs */}
-                    <div className="mb-6">
-                        <Breadcrumbs
-                            items={[
-                                { label: 'Home', href: '/' },
-                                { label: 'Services', href: '/services' },
-                                { label: service.title, href: `/services/${slug}` },
-                                { label: subService.name, href: `/services/${slug}/${subService.id}` }
-                            ]}
-                        />
-                    </div>
-
-                    <div className="max-w-5xl mx-auto">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8 }}
-                            className="text-center mb-20"
+            <PageHeader
+                eyebrow={service.title}
+                title={subService.name}
+                description={subService.desc}
+                breadcrumbs={breadcrumbs}
+                actions={
+                    <>
+                        <Button
+                            href={`/contact?service=${encodeURIComponent(service.shortTitle || service.title)}`}
+                            variant="primary"
+                            size="md"
+                            arrow
                         >
-                            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-[#122a46]">
-                                {subService.name}
-                            </h1>
-                            <p className="text-xl text-slate-500 max-w-3xl mx-auto">
-                                {subService.desc}
+                            Discuss This Capability
+                        </Button>
+                        <Link
+                            href={`/services/${slug}`}
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-ink-muted hover:text-forest transition-colors px-3 py-2"
+                        >
+                            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                            <span>Back to {service.title}</span>
+                        </Link>
+                    </>
+                }
+            />
+
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto space-y-16">
+                    {/* What We Do + Stack */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div className="lg:col-span-7 bg-white border border-line rounded-3xl p-8 sm:p-10 shadow-soft">
+                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                Engineering Scope
+                            </span>
+                            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2 mb-4">
+                                What we build
+                            </h2>
+                            <p className="text-base text-ink-secondary leading-relaxed">
+                                {details.whatWeDo}
                             </p>
-                        </motion.div>
+                        </div>
 
-                        {/* What We Do Section */}
-                        <motion.section
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="mb-20 glass-panel p-10 rounded-3xl border border-[#122a46]/5 bg-gradient-to-b from-[#122a46]/5 to-transparent backdrop-blur-md"
-                        >
-                            <div className="flex flex-col md:flex-row gap-10 items-start">
-                                <div className="md:w-1/3">
-                                    <h2 className="text-3xl font-bold text-accent mb-4">What We Do</h2>
-                                    <div className="h-1 w-20 bg-[#122a46]/20 rounded-full"></div>
-                                </div>
-                                <div className="md:w-2/3">
-                                    <p className="text-lg text-slate-600 leading-relaxed">
-                                        {details.whatWeDo}
-                                    </p>
-                                </div>
-                            </div>
-                        </motion.section>
-
-                        {/* Technologies Marquee */}
-                        <motion.section
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="mb-20"
-                        >
-                            <h2 className="text-3xl font-bold text-center mb-10">Tech Stack</h2>
-                            <TechMarquee technologies={details.technologies} />
-                        </motion.section>
-
-                        {/* Process Steps - Redesigned */}
-                        <motion.section
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="mb-20 relative"
-                        >
-                            <h2 className="text-3xl font-bold text-center mb-20 text-[#122a46]">How We Execute</h2>
-
-                            {/* Connecting Line Background (Desktop) */}
-                            <div className="hidden lg:block absolute top-[160px] left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-accent/30 to-transparent z-0"></div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                                {details.process.map((step, idx) => (
-                                    <div key={idx} className="relative group pt-10">
-                                        {/* Glowing vertical line connector (Mobile) */}
-                                        <div className="lg:hidden absolute left-1/2 -top-6 bottom-0 w-0.5 bg-[#122a46]/10 -translate-x-1/2 z-0"></div>
-
-                                        <div className="relative z-10 flex flex-col items-center">
-                                            {/* Number Bubble with Pulse */}
-                                            <div className="relative mb-6">
-                                                <div className="absolute inset-0 bg-accent blur-xl opacity-20 group-hover:opacity-50 transition-opacity duration-500 rounded-full" />
-                                                <div className="w-20 h-20 rounded-full bg-[#f8fafc] border-2 border-accent/30 group-hover:border-accent text-[#122a46] flex items-center justify-center text-2xl font-black shadow-[0_0_15px_rgba(0,229,255,0.2)] transition-all duration-300 group-hover:scale-110 relative z-10 bg-gradient-to-br from-[#122a46]/10 to-transparent backdrop-blur-md">
-                                                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-accent to-secondary">
-                                                        0{idx + 1}
-                                                    </span>
-                                                </div>
-                                                {/* Circuit Node Dot */}
-                                                <div className="absolute -bottom-3 left-1/2 w-3 h-3 bg-accent rounded-full -translate-x-1/2 shadow-[0_0_10px_#00E5FF]"></div>
-                                            </div>
-
-                                            {/* Content Card */}
-                                            <div className="w-full bg-[#122a46]/5 border border-[#122a46]/5 p-6 rounded-2xl backdrop-blur-sm group-hover:bg-[#122a46]/10 group-hover:border-accent/20 transition-all duration-300 hover:shadow-2xl hover:shadow-accent/5">
-                                                <div className="h-1 w-10 bg-gradient-to-r from-accent to-secondary rounded-full mb-4 mx-auto transition-all duration-500 group-hover:w-20"></div>
-                                                <h3 className="text-xl font-bold text-center mb-3 text-[#122a46] group-hover:text-accent transition-colors">{step.title}</h3>
-                                                <p className="text-sm text-slate-500 text-center leading-relaxed">
-                                                    {step.desc}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
+                        <div className="lg:col-span-5 bg-white border border-line rounded-3xl p-8 shadow-soft">
+                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                Technology Stack
+                            </span>
+                            <h2 className="font-heading text-xl font-bold text-forest mt-2 mb-4">
+                                Core tools &amp; frameworks
+                            </h2>
+                            <div className="flex flex-wrap gap-2">
+                                {(details.technologies || []).map((tech) => (
+                                    <TechBadge key={tech} variant="light">
+                                        {tech}
+                                    </TechBadge>
                                 ))}
                             </div>
-                        </motion.section>
-
-                        {/* CTA */}
-                        <div className="text-center mt-32">
-                            <Link href={`/contact?service=${encodeURIComponent(service.title)}`} className="inline-block px-12 py-5 bg-[#122a46] text-white font-bold text-lg rounded-full hover:bg-teal-500 hover:scale-105 transition-all shadow-[0_0_40px_rgba(18,42,70,0.2)]">
-                                Discuss Your {subService.name} Project
-                            </Link>
                         </div>
                     </div>
+
+                    {/* Execution Stages */}
+                    <div>
+                        <div className="mb-8">
+                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                Execution Steps
+                            </span>
+                            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2">
+                                How we deliver {subService.name}
+                            </h2>
+                        </div>
+                        <ProcessTimeline steps={details.process || []} columns={4} />
+                    </div>
                 </div>
-            </div>
+            </section>
+
+            <CtaSection
+                title={`Planning a ${subService.name} initiative?`}
+                description="Let's review your technical requirements and define a clear delivery plan."
+                primaryLabel="Let's Talk"
+                primaryHref={`/contact?service=${encodeURIComponent(service.shortTitle || service.title)}`}
+                secondaryLabel={`More in ${service.title}`}
+                secondaryHref={`/services/${slug}`}
+            />
         </>
     );
 }

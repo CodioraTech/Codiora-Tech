@@ -1,721 +1,602 @@
+import { useState } from 'react';
 import Link from 'next/link';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { useState, useRef, useEffect } from 'react';
-import ElasticStack from '@/components/ElasticStack';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+    ArrowDown,
+    ArrowRight,
+    CheckCircle2,
+    ChevronDown,
+    Cpu,
+    Database,
+    Globe,
+    Layers,
+    Server,
+    ShieldCheck,
+} from 'lucide-react';
 import SEO from '@/components/SEO';
+import Button from '@/components/ui/Button';
+import SectionHeader from '@/components/ui/SectionHeader';
+import ServiceCard from '@/components/ui/ServiceCard';
+import ProjectCard from '@/components/ui/ProjectCard';
+import TechBadge from '@/components/ui/TechBadge';
+import CtaSection from '@/components/ui/CtaSection';
+import HeroVisual from '@/components/HeroVisual';
+import { getCoreServices } from '@/lib/services';
+import { getFeaturedProjects } from '@/lib/portfolio';
 
-const trustItems = [
-    { id: 1, image: "/images/avatars/avatar-1.webp", name: "Rafiq A., CTO at HealthOS" },
-    { id: 2, image: "/images/avatars/avatar-2.webp", name: "Sophia L., Founder at UrbanCart" },
-    { id: 3, image: "/images/avatars/avatar-3.webp", name: "Mohammed K., CEO at Finvault" },
-    { id: 4, image: "/images/avatars/avatar-4.webp", name: "Elena R., Head of Tech at NexaCorp" },
-    { id: 5, image: "/images/avatars/avatar-5.webp", name: "David C., Lead Architect at LogiTrack" },
-    { id: 6, image: "/images/avatars/avatar-6.webp", name: "Amara O., Product Lead at AeroBase" }
+const APPROACH_STAGES = [
+    {
+        number: '01',
+        title: 'Discover',
+        description:
+            'Clarify business objectives, user workflows, constraints, and existing technical systems before defining a solution.',
+    },
+    {
+        number: '02',
+        title: 'Strategize',
+        description:
+            'Establish system architecture, data models, milestone scope, and whether deterministic code or AI best fits each requirement.',
+    },
+    {
+        number: '03',
+        title: 'Design',
+        description:
+            'Translate requirements into intuitive user flows, accessible component systems, and clean responsive interfaces.',
+    },
+    {
+        number: '04',
+        title: 'Develop',
+        description:
+            'Engineer maintainable frontend applications, backend APIs, AI integrations, and automation pipelines in transparent sprints.',
+    },
+    {
+        number: '05',
+        title: 'Test',
+        description:
+            'Validate functionality, responsive layouts, accessibility, input security, and edge cases prior to release.',
+    },
+    {
+        number: '06',
+        title: 'Deploy',
+        description:
+            'Configure production infrastructure, environment security, CI/CD checks, and monitoring for controlled launches.',
+    },
+    {
+        number: '07',
+        title: 'Improve',
+        description:
+            'Support post-launch stability, iterate on real user feedback, and keep dependencies and systems healthy over time.',
+    },
 ];
 
-const FAQ_ITEMS = [
-    { q: "How long does a typical project take?", a: "Most web projects take 4-12 weeks depending on scope. A simple landing page or MVP can be ready in 2-3 weeks. Enterprise platforms take 2-6 months. During discovery, we give you a precise timeline. We don't pad estimates." },
-    { q: "What happens if we're not happy with the work?", a: "We have a structured revision process built into every project. If something isn't right, we fix it, included. We also offer a satisfaction guarantee: if you're not happy after the first sprint, you can cancel with a full refund of any unused prepayment." },
-    { q: "Do you sign NDAs?", a: "Yes, absolutely. We sign NDAs before any detailed project discussion for all clients. Confidentiality is a baseline expectation, not an add-on. We also offer IP assignment agreements where all code belongs entirely to you." },
-    { q: "We have an existing codebase, can you work with it?", a: "Yes, and this is one of our strengths. We do thorough code audits before joining any existing project. We'll give you an honest technical assessment and a clear plan for extending or refactoring. No sugarcoating." },
-    { q: "What's your timezone and communication style?", a: "We're based in Dhaka (GMT+6) but work overlap hours with EU and US clients. You get daily Slack/email updates, weekly video demos, and a live Notion/Linear board showing every task in real-time. No chasing required." },
-    { q: "Who owns the code after the project?", a: "You do. 100%. On final payment, all IP, code, assets, and documentation transfer to you. We provide full Git repository access and thorough handover documentation so your team can continue independently." }
+const DIFFERENTIATORS = [
+    {
+        title: 'Engineering-first approach',
+        description:
+            'Every recommendation starts from system reliability, clean data modeling, and maintainable architecture—not visual gimmicks or short-lived hacks.',
+    },
+    {
+        title: 'Business-focused problem solving',
+        description:
+            'We focus on the operational bottlenecks and product goals that matter to your users, avoiding overengineered abstractions that slow teams down.',
+    },
+    {
+        title: 'Modern technology stack',
+        description:
+            'We build on proven, widely adopted open-source technologies such as Next.js, TypeScript, Node.js, Python, PostgreSQL, and Docker—preventing vendor lock-in.',
+    },
+    {
+        title: 'AI-ready software architecture',
+        description:
+            'Whether you are shipping AI features today or planning for them later, we structure clean APIs, data boundaries, and evaluation guardrails from the start.',
+    },
+    {
+        title: 'Scalable and maintainable solutions',
+        description:
+            'Readable code, modular components, typed interfaces, and clear documentation mean your internal engineers can confidently own and extend what we build.',
+    },
+    {
+        title: 'Transparent communication',
+        description:
+            'Direct collaboration with the engineers building your product—backed by written technical decisions, staged previews, and realistic scoping.',
+    },
+    {
+        title: 'Focus on long-term product value',
+        description:
+            'We design for total lifecycle clarity: security fundamentals, accessibility, technical SEO, and operational observability built in from day one.',
+    },
 ];
 
-const FAQItem = ({ q, a, isOpen, onToggle }) => {
-    return (
-        <div className={`faq-item ${isOpen ? 'open' : ''}`}>
-            <button className="faq-q" onClick={onToggle} type="button" aria-expanded={isOpen}>
-                <span>{q}</span><div className="faq-icon" aria-hidden="true">+</div>
-            </button>
-            <div className="faq-a">{a}</div>
-        </div>
-    );
-};
-
-const CountUpAnimation = ({ start = 0, end, suffix = "", prefix = "", duration = 1.4, isKilo = false }) => {
-    const spanRef = useRef(null);
-    const containerRef = useRef(null);
-    const inView = useInView(containerRef, { once: true });
-
-    useEffect(() => {
-        if (!inView) return;
-
-        let startTimestamp = null;
-        let animationFrameId = null;
-
-        const formatVal = (val) => {
-            let str = val;
-            if (isKilo) {
-                if (val >= 1000) str = `1M`;
-                else str = `${val}k`;
-            }
-            return `${prefix}${str}${suffix}`;
-        };
-
-        if (spanRef.current) {
-            spanRef.current.textContent = formatVal(start);
-        }
-
-        const step = (timestamp) => {
-            if (!startTimestamp) startTimestamp = timestamp;
-            const progress = Math.min((timestamp - startTimestamp) / (duration * 1000), 1);
-            
-            // easeOutQuad for silky smooth easing
-            const easeOut = progress * (2 - progress);
-            const currentVal = Math.floor(start + (end - start) * easeOut);
-            
-            if (spanRef.current) {
-                spanRef.current.textContent = formatVal(currentVal);
-            }
-            
-            if (progress < 1) {
-                animationFrameId = window.requestAnimationFrame(step);
-            } else if (spanRef.current) {
-                spanRef.current.textContent = formatVal(end);
-            }
-        };
-
-        animationFrameId = window.requestAnimationFrame(step);
-        return () => {
-            if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
-        };
-    }, [inView, start, end, duration, prefix, suffix, isKilo]);
-
-    const initialDisplay = isKilo ? (end >= 1000 ? '1M' : `${end}k`) : end;
-
-    return (
-        <span ref={containerRef}>
-            <span ref={spanRef}>{prefix}{initialDisplay}{suffix}</span>
-        </span>
-    );
-};
-
-const HERO_WORDS = ["AI Automation", "Web Scraping", "SaaS Platforms", "Enterprise Apps"];
+const TECHNOLOGY_GROUPS = [
+    {
+        name: 'Frontend',
+        icon: Globe,
+        summary: 'Accessible, responsive product interfaces and design systems.',
+        items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+    },
+    {
+        name: 'Backend',
+        icon: Server,
+        summary: 'Structured APIs, business logic services, and worker pipelines.',
+        items: ['Node.js', 'NestJS', 'Express.js', 'Python', 'FastAPI'],
+    },
+    {
+        name: 'Databases',
+        icon: Database,
+        summary: 'Normalized relational stores, document models, and fast caching.',
+        items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'],
+    },
+    {
+        name: 'AI & Automation',
+        icon: Cpu,
+        summary: 'Grounded language models, retrieval pipelines, and task agents.',
+        items: [
+            'Large Language Models',
+            'AI API Integration',
+            'AI Agents',
+            'Machine Learning Integration',
+            'Intelligent Automation',
+        ],
+    },
+    {
+        name: 'Infrastructure',
+        icon: Layers,
+        summary: 'Containerized deployments, CI/CD automation, and cloud operations.',
+        items: ['Docker', 'AWS', 'Vercel', 'Cloud Services'],
+    },
+];
 
 export default function Home() {
-    const [openFaq, setOpenFaq] = useState(0);
-    const [activeProcess, setActiveProcess] = useState(1);
-    const [wordIdx, setWordIdx] = useState(0);
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-        const interval = setInterval(() => {
-            setWordIdx((prev) => (prev + 1) % HERO_WORDS.length);
-        }, 3000);
-        return () => clearInterval(interval);
-    }, []);
+    const coreServices = getCoreServices();
+    const featuredProjects = getFeaturedProjects();
+    const [openDiff, setOpenDiff] = useState(0);
 
     return (
         <>
             <SEO
-                title="Codiora Tech | Custom AI Automation & System Engineering"
-                description="Codiora Tech builds custom AI automation, intelligent web scraping, and scalable enterprise applications from Dhaka to accelerate global business workflows."
+                title="Codiora Tech | Software Development & AI Engineering"
+                description="Codiora Tech helps businesses turn complex ideas into custom software platforms, intelligent AI solutions, business automation, and scalable cloud systems."
                 canonicalPath="/"
-                schemaType="WebSite"
-                schemaData={{
-                    faqItems: FAQ_ITEMS
-                }}
             />
 
-            <div className="landing-wrapper">
-                
-                {/* HERO */}
-                <section className="hero">
-                    <div className="hero-mesh">
-                        <motion.div initial={{opacity:0, scale:0.8}} animate={{opacity:0.45, scale:1}} transition={{duration:1}} className="mesh-blob blob1"></motion.div>
-                        <motion.div initial={{opacity:0, scale:0.8}} animate={{opacity:0.45, scale:1}} transition={{duration:1, delay:0.2}} className="mesh-blob blob2"></motion.div>
-                        <motion.div initial={{opacity:0, scale:0.8}} animate={{opacity:0.45, scale:1}} transition={{duration:1, delay:0.4}} className="mesh-blob blob3"></motion.div>
-                    </div>
-                    <div className="hero-grid"></div>
-                    <div className="hero-inner">
-                        <div className="hero-badge">
-                            <span className="badge-dot"></span>
-                            <span className="badge-text">Currently accepting new clients for Q3 2026</span>
-                        </div>
-                        <h1>
-                            We Build Custom<br/>
-                            {!mounted ? (
-                                <span className="hl">AI Automation</span>
-                            ) : (
-                                <span className="hl inline-flex flex-col relative overflow-hidden" style={{ verticalAlign: "bottom" }}>
-                                    <span className="opacity-0 pointer-events-none select-none">
-                                        Enterprise Apps
-                                    </span>
-                                    <AnimatePresence mode="wait">
-                                        <motion.span
-                                            key={wordIdx}
-                                            initial={{ y: 25, opacity: 0 }}
-                                            animate={{ y: 0, opacity: 1 }}
-                                            exit={{ y: -25, opacity: 0 }}
-                                            transition={{ duration: 0.35, ease: "easeOut" }}
-                                            className="absolute inset-0"
-                                            style={{ whiteSpace: "nowrap" }}
-                                        >
-                                            {HERO_WORDS[wordIdx]}
-                                        </motion.span>
-                                    </AnimatePresence>
-                                </span>
-                            )}
-                            <br/>& System Engineering.
-                        </h1>
-                        <p className="hero-sub">
-                            From intelligent knowledge-base chatbots to high-scale web scraping solutions, <strong>Codiora Tech automates your workflows</strong> so your business can scale without the headcount.
-                        </p>
-                        <div className="hero-actions">
-                            <Link href="/contact?subject=Automation%20Audit" className="cta-main">Book a Free Automation Audit <span style={{opacity:0.8}}>→</span></Link>
-                            <Link href="/portfolio" className="cta-sec">See Our Work <span style={{color:'var(--text3)'}}>↗</span></Link>
-                        </div>
-                        <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:0.6, delay:0.65}} className="hero-trust">
-                            <ElasticStack items={trustItems} itemSize={32} overlap={8} pushForce={8} className="trust-avatars" />
-                            <div className="trust-text"><strong>Trusted by 60+ clients</strong>across 12 countries</div>
-                            <div className="trust-sep"></div>
-                            <div className="rating">
-                                <span style={{fontSize:'13px',color:'var(--text2)',fontWeight:500}}>4.9/5 Average Rating</span>
-                            </div>
-                        </motion.div>
-                    </div>
-                </section>
+            {/* ================================================================
+                SECTION 2: HERO (Editorial framed forest/sage canvas)
+            ================================================================ */}
+            <section className="pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto">
+                    <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-[#2B3E32] via-[#1C2A21] to-[#17221B] text-white border border-forest-soft shadow-elevated px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+                        <div className="absolute inset-0 dark-grid-bg opacity-70 pointer-events-none" aria-hidden="true" />
+                        <div
+                            className="absolute -top-32 right-0 w-[440px] h-[440px] rounded-full bg-lime-brand/15 blur-3xl pointer-events-none"
+                            aria-hidden="true"
+                        />
+                        <div
+                            className="absolute bottom-0 -left-24 w-[360px] h-[360px] rounded-full bg-sage-hero/25 blur-3xl pointer-events-none"
+                            aria-hidden="true"
+                        />
 
-                {/* LOGO BAR */}
-                <div className="logo-bar">
-                    <div className="logo-bar-inner">
-                        <div className="logo-bar-label">Trusted by teams at</div>
-                        <div className="client-logos">
-                            <div className="client-logo">NexaCorp</div>
-                            <div className="client-logo">BrightMed</div>
-                            <div className="client-logo">UrbanCart</div>
-                            <div className="client-logo">Finvault</div>
-                            <div className="client-logo">HealthOS</div>
-                            <div className="client-logo">LogiTrack</div>
-                            <div className="client-logo">AeroBase</div>
+                        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                            {/* Left Column: Editorial Headline & CTAs */}
+                            <div className="lg:col-span-7 flex flex-col justify-between">
+                                <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-lime-brand mb-7">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-lime-brand" aria-hidden="true" />
+                                    <span>Software Development &amp; AI Engineering · Dhaka, Bangladesh</span>
+                                </div>
+
+                                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.65rem] font-bold tracking-[-0.03em] leading-[1.06] text-white max-w-2xl">
+                                    We build digital products for a more intelligent world.
+                                </h1>
+
+                                <p className="mt-6 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
+                                    Codiora Tech helps businesses turn complex ideas into powerful software, intelligent AI solutions, and scalable digital experiences.
+                                </p>
+
+                                <div className="mt-9 flex flex-wrap items-center gap-3.5">
+                                    <Button href="/contact" variant="lime" size="lg" arrow>
+                                        Start a Project
+                                    </Button>
+                                    <Button href="/portfolio" variant="ghost-dark" size="lg">
+                                        Explore Our Work
+                                    </Button>
+                                </div>
+
+                                {/* Scroll cue + concise positioning strip */}
+                                <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/70">
+                                        <span>Custom Software &amp; SaaS</span>
+                                        <span className="w-1 h-1 rounded-full bg-lime-brand/60 hidden sm:inline-block" aria-hidden="true" />
+                                        <span>Applied AI &amp; Automation</span>
+                                        <span className="w-1 h-1 rounded-full bg-lime-brand/60 hidden sm:inline-block" aria-hidden="true" />
+                                        <span>Cloud Architecture</span>
+                                    </div>
+
+                                    <a
+                                        href="#positioning"
+                                        aria-label="Scroll to company overview"
+                                        className="w-10 h-10 rounded-full border border-white/20 bg-white/5 hover:bg-lime-brand hover:text-forest hover:border-lime-brand flex items-center justify-center text-white transition-colors"
+                                    >
+                                        <ArrowDown className="w-4 h-4" aria-hidden="true" />
+                                    </a>
+                                </div>
+                            </div>
+
+                            {/* Right Column: Sophisticated Technical Visual */}
+                            <div className="lg:col-span-5">
+                                <HeroVisual />
+                            </div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                {/* STATS */}
-                <div className="stats-strip">
-                    <div className="stats-inner">
-                        <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.1}} className="stat-cell">
-                            <div className="stat-num"><CountUpAnimation end={60} suffix="+" duration={4} /></div>
-                            <div className="stat-label">Projects successfully delivered</div>
-                        </motion.div>
-                        <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.2}} className="stat-cell">
-                            <div className="stat-num"><CountUpAnimation end={98} suffix="%" duration={4} /></div>
-                            <div className="stat-label">Client satisfaction rate</div>
-                        </motion.div>
-                        <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.3}} className="stat-cell">
-                            <div className="stat-num"><CountUpAnimation start={100} end={1000} isKilo={true} suffix="+" duration={4} /></div>
-                            <div className="stat-label">Lines of production code</div>
-                        </motion.div>
-                        <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.4}} className="stat-cell">
-                            <div className="stat-num"><CountUpAnimation end={24} suffix="h" duration={4} /></div>
-                            <div className="stat-label">Guaranteed first response</div>
-                        </motion.div>
-                    </div>
-                </div>
-
-                {/* SERVICES */}
-                <section className="services-section section">
-                    <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.6}} className="services-head">
-                        <div>
-                            <div className="chip">What We Do</div>
-                            <h2 className="s-title">Core Systems &<br/>Automation Services</h2>
-                        </div>
-                        <p className="s-sub" style={{maxWidth:'380px',fontSize:'15px'}}>We build custom solutions designed to scale your business operations and data acquisition.</p>
-                    </motion.div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 relative z-10">
-                        {/* Service 1 */}
-                        <Link href="/services/ai-automation" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">01</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">AI Automation & Intelligent Agents</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">Custom knowledge-base chatbots and autonomous workflow agents that connect your CRM and communication channels, cutting support tickets by 80%.</p>
-                            </motion.div>
-                        </Link>
-
-                        {/* Service 2 */}
-                        <Link href="/services/enterprise-apps" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">02</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">Full-Stack Enterprise Applications</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">Secure multi-tenant SaaS architectures, complex pricing integrations, and interactive real-time dashboards that scale without tech debt.</p>
-                            </motion.div>
-                        </Link>
-
-                        {/* Service 3 */}
-                        <Link href="/services/web-architecture" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">03</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">Web Architecture</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">Scalable, high-performance web systems utilizing Next.js and modern serverless infrastructures designed for global traffic demands.</p>
-                            </motion.div>
-                        </Link>
-
-                        {/* Service 4 */}
-                        <Link href="/services/mobile-innovation" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">04</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">Mobile Innovation</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">Cross-platform iOS and Android apps with native modules, biometric authentication, and offline-first architectures.</p>
-                            </motion.div>
-                        </Link>
-
-                        {/* Service 5 */}
-                        <Link href="/services/immersive-ui-ux" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">05</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">Immersive UI/UX</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">User journey mapping, wireframing, motion design systems, and WCAG accessibility compliance validated by interactive prototypes.</p>
-                            </motion.div>
-                        </Link>
-
-                        {/* Service 6 */}
-                        <Link href="/services/devops-cloud" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">06</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">DevOps & Cloud</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">CI/CD pipelines, Kubernetes container orchestration, auto-scaling setups, and 24/7 infrastructure performance monitoring.</p>
-                            </motion.div>
-                        </Link>
-
-                        {/* Service 7 */}
-                        <Link href="/services/web-scraping" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">07</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">Data Extraction & Web Scraping</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">High-scale residential-proxy crawlers designed to bypass CAPTCHAs and anti-bots, yielding millions of B2B leads and pricing data points daily.</p>
-                            </motion.div>
-                        </Link>
-
-                        {/* Service 8 */}
-                        <Link href="/services/growth-marketing" className="block outline-none">
-                            <motion.div className="group/svc relative h-full bg-[#f8fafc] border border-[#122a46]/5 rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5 hover:border-teal-500/20">
-                                <div className="flex justify-between items-start mb-10">
-                                    <div className="text-sm font-bold text-teal-800 font-serif tracking-widest uppercase">08</div>
-                                    <div className="text-[#122a46]/30 group-hover/svc:text-teal-500 group-hover/svc:-rotate-45 transition-all duration-300">
-                                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                    </div>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#122a46] mb-3 group-hover/svc:text-teal-600 transition-colors">Growth Marketing</h3>
-                                <p className="text-slate-500 text-sm leading-relaxed">Technical SEO audits, schema markup implementation, conversion rate optimization (CRO), and statistical A/B testing models.</p>
-                            </motion.div>
-                        </Link>
-                    </div>
-                </section>
-                {/* WHY US */}
-                <div className="why-section-wrap">
-                    <section className="why-section section">
-                        <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.6}}>
-                            <div className="chip">Why Codiora</div>
-                            <h2 className="s-title">What Sets Us Apart</h2>
-                        </motion.div>
-                        <div className="why-grid">
-                            <motion.div initial={{opacity:0, scale:0.95}} whileInView={{opacity:1, scale:1}} viewport={{once:true}} transition={{duration:0.5}} className="why-card featured">
-                                <div>
-                                    <div className="why-metric">38%</div>
-                                    <div className="why-metric-label">Faster delivery than industry average</div>
-                                    <div className="why-metric-sub">Our battle-tested workflows, reusable component systems, and dedicated project managers mean you get to market faster without cutting corners on quality.</div>
-                                </div>
-                                <div>
-                                    <div className="why-title">Speed Without Compromise</div>
-                                    <div className="why-desc">We've refined our dev process across 60+ projects. Agile sprints, daily standups, and weekly demos keep everyone aligned and shipping consistently.</div>
-                                    <div style={{display:'flex',gap:'10px',marginTop:'20px',flexWrap:'wrap'}}>
-                                        <div style={{fontSize:'12px',padding:'4px 12px',borderRadius:'4px',background:'rgba(79,142,247,0.08)',border:'1px solid rgba(79,142,247,0.15)',color:'var(--blue)'}}>Agile methodology</div>
-                                        <div style={{fontSize:'12px',padding:'4px 12px',borderRadius:'4px',background:'rgba(79,142,247,0.08)',border:'1px solid rgba(79,142,247,0.15)',color:'var(--blue)'}}>Weekly demos</div>
-                                        <div style={{fontSize:'12px',padding:'4px 12px',borderRadius:'4px',background:'rgba(79,142,247,0.08)',border:'1px solid rgba(79,142,247,0.15)',color:'var(--blue)'}}>Dedicated PM</div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.1}} className="why-card">
-                                <div className="why-title">Transparent Communication</div>
-                                <div className="why-desc">No black boxes. You get a live project dashboard, daily progress updates, and a direct line to your dev team, not just a sales rep.</div>
-                            </motion.div>
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.2}} className="why-card">
-                                <div className="why-title">Built to Scale</div>
-                                <div className="why-desc">We architect for tomorrow, not just today. Every codebase follows SOLID principles with full documentation and test coverage handoff.</div>
-                            </motion.div>
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.3}} className="why-card">
-                                <div className="why-title">Global Quality, Local Pricing</div>
-                                <div className="why-desc">Enterprise-grade engineering at a fraction of Western agency costs. Our Dhaka-based team delivers world-class output, your budget goes further.</div>
-                            </motion.div>
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.4}} className="why-card">
-                                <div className="why-title">Post-Launch Support</div>
-                                <div className="why-desc">We don't disappear after go-live. Every project includes 30-day post-launch monitoring and bug fixing included, no extra charge.</div>
-                            </motion.div>
-                        </div>
-                    </section>
-                </div>
-
-                {/* PORTFOLIO */}
-                <section className="portfolio-section section">
-                    <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.6}} className="pf-head">
-                        <div>
-                            <div className="chip">Selected Work</div>
-                            <h2 className="s-title">Projects That<br/>Delivered Results</h2>
-                        </div>
-                        <Link href="/portfolio" className="cta-sec" style={{fontSize:'13.5px'}}>Browse all projects ↗</Link>
-                    </motion.div>
-                    <div className="pf-grid">
-                        <Link href="/portfolio/medibot-ai" className="pf-card pf-main">
-                            <div className="pf-thumb" style={{background:'linear-gradient(135deg,#070d1a,#0a1828)'}}>
-                                <img src="/images/portfolio/medibot-ai.webp" alt="MediBot AI" className="pf-image-overlay" loading="lazy" decoding="async" />
-                                <div className="pf-thumb-label">Healthcare · SaaS · AI</div>
-                                <div className="pf-thumb-center">
-                                     <div style={{fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:'38px',fontWeight:800,color:'rgba(79,142,247,0.7)',letterSpacing:'-0.03em'}}>MediBot AI</div>
-                                    <div style={{fontSize:'12px',color:'var(--text3)',marginTop:'8px',letterSpacing:'.15em'}}>AI DIAGNOSTIC ASSISTANT</div>
-                                </div>
+            {/* ================================================================
+                SECTION 3: TRUST & POSITIONING
+            ================================================================ */}
+            <section id="positioning" className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                        <div className="lg:col-span-5">
+                            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-4">
+                                <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
+                                <span>About Codiora Tech</span>
                             </div>
-                            <div className="pf-body">
-                                <div className="pf-cats"><span className="pf-cat">Next.js</span><span className="pf-cat">Python</span><span className="pf-cat">TensorFlow</span><span className="pf-cat">OpenAI</span></div>
-                                <div className="pf-name">MediBot AI: AI Diagnostic Assistant</div>
-                                <div className="text-emerald-600 font-bold text-sm mb-3 flex items-center gap-1.5 bg-emerald-500/5 border border-emerald-500/10 px-3 py-1.5 rounded-lg w-fit">
-                                    <span>📈</span> <strong>Outcome: 12 hrs/week saved for clinicians | 94% diagnostic accuracy</strong>
-                                </div>
-                                <div className="pf-desc">Advanced AI diagnostic assistant designed to support healthcare professionals with real-time medical insights and intelligent patient data analysis.</div>
-                                <div className="pf-link">View full case study ↗</div>
-                            </div>
-                        </Link>
-                        <Link href="/portfolio/explorer-nature" className="pf-card">
-                            <div className="pf-thumb" style={{background:'linear-gradient(135deg,#110d07,#1a1207)'}}>
-                                <img src="/images/portfolio/explorer-nature.webp" alt="Explorer Nature" className="pf-image-overlay" loading="lazy" decoding="async" />
-                                <div className="pf-thumb-label">Tourism · Platform</div>
-                                <div className="pf-thumb-center">
-                                    <div style={{fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:'28px',fontWeight:800,color:'rgba(245,158,11,0.65)',letterSpacing:'.12em'}}>Explorer Nature</div>
-                                    <div style={{fontSize:'11px',color:'var(--text3)',marginTop:'8px',letterSpacing:'.15em'}}>PREMIUM TOURISM PLATFORM</div>
-                                </div>
-                            </div>
-                            <div className="pf-body">
-                                <div className="pf-cats"><span className="pf-cat">Next.js</span><span className="pf-cat">Three.js</span><span className="pf-cat">TailwindCSS</span></div>
-                                <div className="pf-name">Explorer Nature: Premium Tourism Platform</div>
-                                <div className="text-emerald-600 font-bold text-sm mb-3 flex items-center gap-1.5 bg-emerald-500/5 border border-emerald-500/10 px-3 py-1.5 rounded-lg w-fit">
-                                    <span>📈</span> <strong>Outcome: 42% increase in booking conversions | 3D Immersive Tours</strong>
-                                </div>
-                                <div className="pf-desc">Premium tourism platform connecting travelers with nature through immersive 3D experiences, custom booking flows, and curated destination guides.</div>
-                                <div className="pf-link">View case study ↗</div>
-                            </div>
-                        </Link>
-                        <Link href="/portfolio/neonmarket" className="pf-card">
-                            <div className="pf-thumb" style={{background:'linear-gradient(135deg,#0a0a18,#0e0e22)'}}>
-                                <img src="/images/portfolio/neonmarket.webp" alt="NeonMarket" className="pf-image-overlay" loading="lazy" decoding="async" />
-                                <div className="pf-thumb-label">Web3 · Marketplace</div>
-                                <div className="pf-thumb-center">
-                                    <div style={{fontFamily:"'Bricolage Grotesque',sans-serif",fontSize:'24px',fontWeight:800,color:'rgba(167,139,250,0.65)',letterSpacing:'.08em'}}>NeonMarket</div>
-                                    <div style={{fontSize:'11px',color:'var(--text3)',marginTop:'8px',letterSpacing:'.15em'}}>NEXT-GEN CRYPTO MARKETPLACE</div>
-                                </div>
-                            </div>
-                            <div className="pf-body">
-                                <div className="pf-cats"><span className="pf-cat">Next.js</span><span className="pf-cat">Solidity</span><span className="pf-cat">Web3.js</span><span className="pf-cat">TailwindCSS</span></div>
-                                <div className="pf-name">NeonMarket: Next-gen Crypto Marketplace</div>
-                                <div className="text-emerald-600 font-bold text-sm mb-3 flex items-center gap-1.5 bg-emerald-500/5 border border-emerald-500/10 px-3 py-1.5 rounded-lg w-fit">
-                                    <span>📈</span> <strong>Outcome: 15,000+ active concurrent traders | 99.99% system uptime</strong>
-                                </div>
-                                <div className="pf-desc">Next-gen crypto marketplace offering real-time token tracking, secure wallet integration, and a seamless decentralized trading experience.</div>
-                                <div className="pf-link">View case study ↗</div>
-                            </div>
-                        </Link>
-                    </div>
-                </section>
-
-                {/* TESTIMONIALS */}
-                <div className="testimonials-wrap">
-                    <section className="testimonials">
-                        <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.6}}>
-                            <div className="chip">Client Stories</div>
-                            <h2 className="s-title">What Our Clients Say</h2>
-                        </motion.div>
-                        <div className="testi-grid">
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.1}} className="testi-card">
-                                <div className="testi-quote">"</div>
-                                <div className="testi-text">Codiora delivered our MVP in 6 weeks when other agencies quoted 4 months. The code quality was production-ready from day one.</div>
-                                <div className="testi-divider"></div>
-                                <div className="testi-author">
-                                    <img src="/images/avatars/avatar-1.webp" alt="Rafiq A., CTO at HealthOS" width={44} height={44} loading="lazy" decoding="async" className="testi-avatar" />
-                                    <div><div className="testi-name">Rafiq A.</div><div className="testi-role">CTO, HealthOS</div></div>
-                                </div>
-                            </motion.div>
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.2}} className="testi-card">
-                                <div className="testi-quote">"</div>
-                                <div className="testi-text">We tried 3 agencies before Codiora. The difference? They actually understood our business, not just the tech requirements.</div>
-                                <div className="testi-divider"></div>
-                                <div className="testi-author">
-                                    <img src="/images/avatars/avatar-2.webp" alt="Sophia L., Founder at UrbanCart" width={44} height={44} loading="lazy" decoding="async" className="testi-avatar" />
-                                    <div><div className="testi-name">Sophia L.</div><div className="testi-role">Founder, UrbanCart</div></div>
-                                </div>
-                            </motion.div>
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.3}} className="testi-card">
-                                <div className="testi-quote">"</div>
-                                <div className="testi-text">Communication was flawless. Daily updates, weekly demos, zero surprises at launch. Will definitely work with them again.</div>
-                                <div className="testi-divider"></div>
-                                <div className="testi-author">
-                                    <img src="/images/avatars/avatar-3.webp" alt="Mohammed K., CEO at Finvault" width={44} height={44} loading="lazy" decoding="async" className="testi-avatar" />
-                                    <div><div className="testi-name">Mohammed K.</div><div className="testi-role">CEO, Finvault</div></div>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </section>
-                </div>
-
-                {/* PROCESS */}
-                <section className="process-section">
-                    <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.6}} className="process-head">
-                        <div>
-                            <div className="chip">How We Work</div>
-                            <h2 className="s-title">Simple 4-Step Process,<br/>Zero Surprises</h2>
-                        </div>
-                        <p className="s-sub" style={{maxWidth:'360px',fontSize:'15px'}}>We've refined this process across 60+ projects. It works.</p>
-                    </motion.div>
-                    <div className="process-timeline">
-                        <div className="process-line"></div>
-                        <div className="process-steps">
-                            <div className="process-step" onMouseEnter={() => setActiveProcess(1)}>
-                                <div className={`step-bubble ${activeProcess === 1 ? 'active' : ''}`}>01</div>
-                                <div className="step-duration">Day 1-2</div>
-                                <div className="step-title">Deep-Dive & Discovery</div>
-                                <div className="step-desc">We analyze your current manual workflows and data architecture to identify operational leakage points and bottleneck stages.</div>
-                            </div>
-                            <div className="process-step" onMouseEnter={() => setActiveProcess(2)}>
-                                <div className={`step-bubble ${activeProcess === 2 ? 'active' : ''}`}>02</div>
-                                <div className="step-duration">Day 3-5</div>
-                                <div className="step-title">Architectural Blueprint</div>
-                                <div className="step-desc">We map out a custom database schema, proxy rotation layout, or LLM system prompt blueprint before writing any production code.</div>
-                            </div>
-                            <div className="process-step" onMouseEnter={() => setActiveProcess(3)}>
-                                <div className={`step-bubble ${activeProcess === 3 ? 'active' : ''}`}>03</div>
-                                <div className="step-duration">Sprint-Based</div>
-                                <div className="step-title">Agile Dev & Testing</div>
-                                <div className="step-desc">Fast and secure iterations using Next.js/Python, integrated with regression testing and real-world high-volume load testing.</div>
-                            </div>
-                            <div className="process-step" onMouseEnter={() => setActiveProcess(4)}>
-                                <div className={`step-bubble ${activeProcess === 4 ? 'active' : ''}`}>04</div>
-                                <div className="step-duration">Post-Launch</div>
-                                <div className="step-title">Deployment & SLA</div>
-                                <div className="step-desc">Complete cloud infrastructure integration with automated performance monitoring, error logging, and 24/7 crawler/bot maintenance.</div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ENGAGEMENT MODELS */}
-                <div className="pricing-section-wrap">
-                    <section className="pricing-section">
-                        <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.6}} style={{textAlign:'center',marginBottom:'52px'}}>
-                            <div className="chip" style={{justifyContent:'center',marginBottom:'14px'}}>Engagement Models</div>
-                            <h2 className="s-title" style={{margin:'0 auto 12px'}}>Flexible Ways to Work Together</h2>
-                            <p className="s-sub" style={{margin:'0 auto',textAlign:'center',maxWidth:'480px'}}>No hidden fees. No surprise invoices. Pick the model that fits your project best.</p>
-                        </motion.div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mt-16 px-4 pb-12">
-                            {/* Card 1 */}
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.1}} className="bg-white rounded-[2.5rem] p-10 border border-[#122a46]/5 hover:shadow-2xl hover:shadow-teal-500/5 transition-all duration-300 flex flex-col h-full relative group">
-                                <div className="w-12 h-12 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-8 border border-teal-100">
-                                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                                </div>
-                                <div className="flex items-baseline gap-2 mb-1">
-                                    <h3 className="text-4xl font-black text-[#0f172a] tracking-tight">Project</h3>
-                                    <span className="text-[10px] font-bold text-teal-600 tracking-widest uppercase">Based</span>
-                                </div>
-                                <div className="text-[10px] font-bold text-slate-400 tracking-widest uppercase mb-6">Fixed Price & MVP</div>
-                                <p className="text-slate-500 text-sm leading-relaxed mb-10 flex-grow pr-4">Ideal for clear scopes and defined timelines. Rapid deployment for high-growth MVPs.</p>
-                                
-                                <ul className="space-y-4 mb-10">
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">UI/UX Systems</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">Tech Architecture</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">Frontend & Backend</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">Core API Hub</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">QA & Weekly Demos</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">IP & Source Code</span></li>
-                                </ul>
-                                
-                                <Link href="/contact" className="mt-auto block">
-                                    <button className="w-full bg-white border border-slate-200 hover:bg-teal-500 hover:border-teal-500 text-[#0f172a] hover:text-white font-bold text-[11px] tracking-widest uppercase py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-teal-500/20">
-                                        Get Started <span className="text-lg leading-none transition-transform group-hover:translate-x-1">→</span>
-                                    </button>
-                                </Link>
-                            </motion.div>
-
-                            {/* Card 2 */}
-                            <motion.div initial={{opacity:0, scale:0.95}} whileInView={{opacity:1, scale:1}} viewport={{once:true}} transition={{duration:0.5, delay:0.2}} className="rounded-[2.5rem] p-10 border border-teal-400/20 shadow-2xl shadow-teal-500/20 transition-all duration-300 flex flex-col relative group -my-4" style={{background: 'linear-gradient(145deg, #2dd4bf 0%, #14b8a6 40%, #0d9488 100%)'}}>
-                                <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-white text-teal-600 text-[9px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-b-xl shadow-sm">Most Popular</div>
-                                <div className="w-12 h-12 bg-white/20 text-white rounded-2xl flex items-center justify-center mb-8 border border-white/20 mt-2">
-                                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                                </div>
-                                <div className="flex items-baseline gap-2 mb-1">
-                                    <h3 className="text-4xl font-black text-white tracking-tight">Monthly</h3>
-                                    <span className="text-[10px] font-bold text-teal-200 tracking-widest uppercase">Plan</span>
-                                </div>
-                                <div className="text-[10px] font-bold text-teal-200/80 tracking-widest uppercase mb-6">Dedicated Team</div>
-                                <p className="text-teal-100/90 text-sm leading-relaxed mb-10 flex-grow pr-4">Seamless extension of your in-house team. Advanced ecosystem with agile scaling.</p>
-                                
-                                <ul className="space-y-4 mb-10">
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-white uppercase">Senior Engineers</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-white uppercase">Agentic AI & ML</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-white uppercase">Multi-Platform</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-white uppercase">Microservices</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-white uppercase">Agile Sprints</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-white uppercase">CI/CD & Data Ops</span></li>
-                                </ul>
-                                
-                                <Link href="/contact" className="mt-auto block">
-                                    <button className="w-full bg-white hover:bg-teal-50 text-teal-600 font-bold text-[11px] tracking-widest uppercase py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-black/10">
-                                        Get Started <span className="text-lg leading-none transition-transform hover:translate-x-1">→</span>
-                                    </button>
-                                </Link>
-                            </motion.div>
-
-                            {/* Card 3 */}
-                            <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.5, delay:0.3}} className="bg-white rounded-[2.5rem] p-10 border border-[#122a46]/5 hover:shadow-2xl hover:shadow-teal-500/5 transition-all duration-300 flex flex-col h-full relative group">
-                                <div className="w-12 h-12 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-8 border border-teal-100">
-                                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                                </div>
-                                <div className="flex items-baseline gap-2 mb-1">
-                                    <h3 className="text-4xl font-black text-[#0f172a] tracking-tight">Retainer</h3>
-                                    <span className="text-[10px] font-bold text-teal-600 tracking-widest uppercase">Model</span>
-                                </div>
-                                <div className="text-[10px] font-bold text-slate-400 tracking-widest uppercase mb-6">Strategic Partner</div>
-                                <p className="text-slate-500 text-sm leading-relaxed mb-10 flex-grow pr-4">Enterprise cloud architecture, independent system control, and end-to-end product delivery.</p>
-                                
-                                <ul className="space-y-4 mb-10">
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">Autonomous Squad</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">Custom LLMs</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">High-Availability Cloud</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">Enterprise Sec</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">Global Compliance</span></li>
-                                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></div><span className="text-[11px] font-bold tracking-widest text-[#0f172a] uppercase">24/7 SLA Support</span></li>
-                                </ul>
-                                
-                                <Link href="/contact" className="mt-auto block">
-                                    <button className="w-full bg-white border border-slate-200 hover:bg-teal-500 hover:border-teal-500 text-[#0f172a] hover:text-white font-bold text-[11px] tracking-widest uppercase py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-teal-500/20">
-                                        Get Started <span className="text-lg leading-none transition-transform group-hover:translate-x-1">→</span>
-                                    </button>
-                                </Link>
-                            </motion.div>
-                        </div>
-                    </section>
-                </div>
-
-                {/* FAQ */}
-                <section className="faq-section">
-                    <div className="faq-inner">
-                        <motion.div initial={{opacity:0, x:-20}} whileInView={{opacity:1, x:0}} viewport={{once:true}} transition={{duration:0.6}}>
-                            <div className="chip">FAQ</div>
-                            <h2 className="s-title" style={{fontSize:'clamp(28px,3.5vw,38px)'}}>Questions?<br/>We've Got<br/>Answers.</h2>
-                            <p className="s-sub" style={{fontSize:'14px',marginTop:'14px'}}>Can't find what you need? Book a free 30-min call. No pressure, no pitch.</p>
-                            <div className="faq-contact" style={{marginTop:'28px'}}>
-                                <div className="faq-contact-title">Still have questions?</div>
-                                <div className="faq-contact-sub">Book a free 30-minute discovery call. We'll answer everything and give you an honest assessment, even if we're not the right fit.</div>
-                                <Link href="/contact"><button className="cta-main" style={{fontSize:'13.5px',padding:'11px 20px'}}>Book a Free Call →</button></Link>
-                            </div>
-                        </motion.div>
-                        <div className="faq-list">
-                            <FAQItem isOpen={openFaq === 0} onToggle={() => setOpenFaq(openFaq === 0 ? null : 0)} q="How long does a typical project take?" a="Most web projects take 4-12 weeks depending on scope. A simple landing page or MVP can be ready in 2-3 weeks. Enterprise platforms take 2-6 months. During discovery, we give you a precise timeline. We don't pad estimates." />
-                            <FAQItem isOpen={openFaq === 1} onToggle={() => setOpenFaq(openFaq === 1 ? null : 1)} q="What happens if we're not happy with the work?" a="We have a structured revision process built into every project. If something isn't right, we fix it, included. We also offer a satisfaction guarantee: if you're not happy after the first sprint, you can cancel with a full refund of any unused prepayment." />
-                            <FAQItem isOpen={openFaq === 2} onToggle={() => setOpenFaq(openFaq === 2 ? null : 2)} q="Do you sign NDAs?" a="Yes, absolutely. We sign NDAs before any detailed project discussion for all clients. Confidentiality is a baseline expectation, not an add-on. We also offer IP assignment agreements where all code belongs entirely to you." />
-                            <FAQItem isOpen={openFaq === 3} onToggle={() => setOpenFaq(openFaq === 3 ? null : 3)} q="We have an existing codebase, can you work with it?" a="Yes, and this is one of our strengths. We do thorough code audits before joining any existing project. We'll give you an honest technical assessment and a clear plan for extending or refactoring. No sugarcoating." />
-                            <FAQItem isOpen={openFaq === 4} onToggle={() => setOpenFaq(openFaq === 4 ? null : 4)} q="What's your timezone and communication style?" a="We're based in Dhaka (GMT+6) but work overlap hours with EU and US clients. You get daily Slack/email updates, weekly video demos, and a live Notion/Linear board showing every task in real-time. No chasing required." />
-                            <FAQItem isOpen={openFaq === 5} onToggle={() => setOpenFaq(openFaq === 5 ? null : 5)} q="Who owns the code after the project?" a="You do. 100%. On final payment, all IP, code, assets, and documentation transfer to you. We provide full Git repository access and thorough handover documentation so your team can continue independently." />
-                        </div>
-                    </div>
-                </section>
-
-                {/* FINAL CTA */}
-                <div className="final-cta-wrap">
-                    <section className="relative overflow-hidden py-32 px-6 bg-white">
-                        {/* Decorative blobs */}
-                        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full opacity-10 blur-[120px] pointer-events-none" style={{background:'#2dd4bf'}}></div>
-                        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full opacity-8 blur-[100px] pointer-events-none" style={{background:'#14b8a6'}}></div>
-
-                        <motion.div initial={{opacity:0, y:30}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.8}} className="relative z-10 max-w-3xl mx-auto text-center">
-                            {/* Status badge */}
-                            <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 text-teal-600 text-xs font-bold tracking-widest uppercase px-5 py-2.5 rounded-full mb-10">
-                                <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                                Currently Taking New Projects
-                            </div>
-
-                            {/* Heading */}
-                            <h2 className="text-5xl md:text-6xl lg:text-7xl font-black text-[#0f172a] leading-[1.05] tracking-tight mb-8">
-                                Ready to Build<br/>
-                                Something{' '}
-                                <span className="relative inline-block">
-                                    <span style={{background:'linear-gradient(90deg, #0d9488, #14b8a6)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent'}}>Great?</span>
-                                </span>
+                            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-forest">
+                                Practical software and intelligent systems built for real business operations.
                             </h2>
+                            <div className="mt-7">
+                                <Button href="/about" variant="secondary" size="md" arrow>
+                                    Learn About Us
+                                </Button>
+                            </div>
+                        </div>
 
-                            {/* Subtext */}
-                            <p className="text-slate-500 text-lg leading-relaxed mb-12 max-w-xl mx-auto">
-                                Book a free 30-minute call. We'll discuss your project, give honest feedback, and outline exactly how we'd approach it.
+                        <div className="lg:col-span-7 space-y-6">
+                            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed">
+                                Codiora Tech is a software development and AI engineering company based in Dhaka, Bangladesh. We partner with product founders, growing companies, and operational teams to architect custom web platforms, integrate applied AI capabilities, automate repetitive business workflows, and deploy dependable cloud infrastructure.
+                            </p>
+                            <p className="text-base text-ink-muted leading-relaxed">
+                                Rather than treating software delivery as a short-term handoff, we approach every engagement as a long-term engineering partnership—prioritizing clear requirements, readable code, sensible technology choices, and maintainable architecture from discovery through deployment.
                             </p>
 
-                            {/* CTA Buttons */}
-                            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-                                <Link href="/contact">
-                                    <button className="group flex items-center gap-3 bg-teal-400 hover:bg-teal-300 text-[#0f172a] font-black text-sm tracking-widest uppercase px-8 py-4 rounded-2xl transition-all duration-300 shadow-2xl shadow-teal-500/30 hover:shadow-teal-400/40 hover:-translate-y-0.5">
-                                        Book a Free Consultation
-                                        <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                                    </button>
-                                </Link>
-                                <Link href="/portfolio">
-                                    <button className="flex items-center gap-2 bg-white border border-slate-200 hover:border-teal-400 hover:bg-teal-50 text-[#0f172a] font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-2xl transition-all duration-300">
-                                        View Portfolio ↗
-                                    </button>
-                                </Link>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                                {[
+                                    {
+                                        title: 'Product Builders',
+                                        desc: 'Founders & teams launching new SaaS platforms and AI-powered web products.',
+                                    },
+                                    {
+                                        title: 'Operations Teams',
+                                        desc: 'Businesses replacing manual coordination with structured software and AI workflows.',
+                                    },
+                                    {
+                                        title: 'Engineering Leaders',
+                                        desc: 'Organizations modernizing legacy systems, APIs, and cloud delivery pipelines.',
+                                    },
+                                ].map((item) => (
+                                    <div
+                                        key={item.title}
+                                        className="bg-white border border-line rounded-2xl p-5"
+                                    >
+                                        <h3 className="font-heading text-sm font-bold text-forest mb-1.5">
+                                            {item.title}
+                                        </h3>
+                                        <p className="text-xs text-ink-muted leading-relaxed">
+                                            {item.desc}
+                                        </p>
+                                    </div>
+                                ))}
                             </div>
-
-                            {/* Trust pills */}
-                            <div className="flex flex-wrap justify-center gap-6 text-slate-500 text-xs font-semibold tracking-wide">
-                                <span className="flex items-center gap-2">
-                                    <span className="w-4 h-4 rounded-full bg-teal-100 border border-teal-200 text-teal-600 flex items-center justify-center text-[9px]">✓</span>
-                                    No commitment required
-                                </span>
-                                <span className="flex items-center gap-2">
-                                    <span className="w-4 h-4 rounded-full bg-teal-100 border border-teal-200 text-teal-600 flex items-center justify-center text-[9px]">✓</span>
-                                    Response within 24 hours
-                                </span>
-                                <span className="flex items-center gap-2">
-                                    <span className="w-4 h-4 rounded-full bg-teal-100 border border-teal-200 text-teal-600 flex items-center justify-center text-[9px]">✓</span>
-                                    Free project assessment
-                                </span>
-                            </div>
-                        </motion.div>
-                    </section>
+                        </div>
+                    </div>
                 </div>
+            </section>
 
-            </div>
+            {/* ================================================================
+                SECTION 4: SERVICES OVERVIEW (4 Flagship Bento/Editorial Cards)
+            ================================================================ */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-y border-line">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Services"
+                        title="Core software, AI, and cloud capabilities."
+                        description="Four focused engineering practices designed to take products from initial technical architecture to reliable production operations."
+                        action={
+                            <Button href="/services" variant="secondary" size="md" arrow>
+                                View All Services
+                            </Button>
+                        }
+                        className="mb-12"
+                    />
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        {coreServices.map((service, index) => (
+                            <ServiceCard
+                                key={service.slug}
+                                service={service}
+                                variant="bento"
+                                featured={index === 0}
+                            />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ================================================================
+                SECTION 5: FEATURED WORK
+            ================================================================ */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Selected Work"
+                        title="Engineering showcases and internal prototypes."
+                        description="Explore how we structure full-stack applications, RAG-grounded AI systems, and automated workflows. Each project clearly indicates its build status."
+                        action={
+                            <Button href="/portfolio" variant="lime" size="md" arrow>
+                                Explore All Work
+                            </Button>
+                        }
+                        className="mb-12"
+                    />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+                        {featuredProjects.map((project, idx) => (
+                            <ProjectCard
+                                key={project.slug}
+                                project={project}
+                                priority={idx < 2}
+                            />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ================================================================
+                SECTION 6: OUR APPROACH (7-Stage Lifecycle)
+            ================================================================ */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-y border-line">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Our Approach"
+                        title="A structured engineering lifecycle from idea to iteration."
+                        description="Every product moves through seven deliberate stages so technical decisions remain transparent, testable, and aligned with your goals."
+                        action={
+                            <Button href="/process" variant="secondary" size="md" arrow>
+                                Full Delivery Process
+                            </Button>
+                        }
+                        className="mb-12"
+                    />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        {APPROACH_STAGES.map((stage) => (
+                            <div
+                                key={stage.number}
+                                className="group bg-canvas border border-line rounded-3xl p-6 hover:bg-white hover:border-forest/25 hover:shadow-card transition-all duration-300 flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between mb-5">
+                                        <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-line font-heading text-xs font-bold text-forest group-hover:bg-lime-brand group-hover:border-lime-brand transition-colors">
+                                            {stage.number}
+                                        </span>
+                                        <span className="h-px flex-1 mx-3 bg-line" aria-hidden="true" />
+                                    </div>
+                                    <h3 className="font-heading text-xl font-bold text-forest mb-2">
+                                        {stage.title}
+                                    </h3>
+                                    <p className="text-sm text-ink-muted leading-relaxed">
+                                        {stage.description}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+
+                        {/* 8th Grid Tile: Direct Process Link Card */}
+                        <Link
+                            href="/process"
+                            className="group bg-forest text-white rounded-3xl p-6 border border-forest-soft hover:bg-forest-muted transition-colors flex flex-col justify-between"
+                        >
+                            <div>
+                                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-lime-brand text-[11px] font-semibold uppercase tracking-wider mb-5">
+                                    Lifecycle Detail
+                                </span>
+                                <h3 className="font-heading text-xl font-bold text-white mb-2">
+                                    See deliverables for every phase
+                                </h3>
+                                <p className="text-sm text-white/75 leading-relaxed">
+                                    Review how we handle scoping, architecture reviews, AI integration, QA, and handover.
+                                </p>
+                            </div>
+                            <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-lime-brand">
+                                <span>Explore Process</span>
+                                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                            </span>
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
+            {/* ================================================================
+                SECTION 7: WHY CODIORA TECH (Reference 1 Editorial Split + Accordion)
+            ================================================================ */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                        {/* Left Editorial Engineering Summary Card */}
+                        <div className="lg:col-span-5">
+                            <div className="bg-forest text-white rounded-3xl p-8 sm:p-10 border border-forest-soft shadow-card relative overflow-hidden">
+                                <div className="absolute inset-0 dark-grid-bg opacity-50 pointer-events-none" aria-hidden="true" />
+                                <div className="relative z-10">
+                                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-lime-brand text-xs font-semibold uppercase tracking-[0.14em] mb-6">
+                                        <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                                        Engineering Discipline
+                                    </span>
+
+                                    <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white leading-snug mb-4">
+                                        Built on clarity, clean code, and direct technical accountability.
+                                    </h3>
+
+                                    <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-8">
+                                        You collaborate directly with engineers who care about how your product performs six months and two years after launch—not just on demo day.
+                                    </p>
+
+                                    <ul className="space-y-3.5 border-t border-white/10 pt-6 text-sm text-white/85">
+                                        {[
+                                            'Full source code & repository ownership',
+                                            'Clean documentation & handover architecture',
+                                            'Security, accessibility & performance basics built in',
+                                            'Honest scoping without inflated claims',
+                                        ].map((point) => (
+                                            <li key={point} className="flex items-start gap-2.5">
+                                                <CheckCircle2
+                                                    className="w-4 h-4 text-lime-brand shrink-0 mt-0.5"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    <div className="mt-8">
+                                        <Button href="/why-us" variant="lime" size="md" arrow>
+                                            Why Work With Us
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right Interactive Accordion */}
+                        <div className="lg:col-span-7">
+                            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-3">
+                                <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
+                                <span>Why Codiora Tech</span>
+                            </div>
+                            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-forest mb-8">
+                                Engineered for reliability and long-term product value.
+                            </h2>
+
+                            <div className="divide-y divide-line border-y border-line bg-white rounded-3xl px-6 sm:px-8 shadow-soft">
+                                {DIFFERENTIATORS.map((item, idx) => {
+                                    const isOpen = openDiff === idx;
+                                    return (
+                                        <div key={item.title} className="py-1">
+                                            <button
+                                                type="button"
+                                                aria-expanded={isOpen}
+                                                onClick={() => setOpenDiff(isOpen ? -1 : idx)}
+                                                className="w-full py-4.5 py-4 flex items-center justify-between gap-4 text-left group"
+                                            >
+                                                <span className="font-heading text-base sm:text-lg font-bold text-forest group-hover:text-sage transition-colors">
+                                                    {item.title}
+                                                </span>
+                                                <span
+                                                    className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all ${
+                                                        isOpen
+                                                            ? 'bg-forest border-forest text-lime-brand rotate-180'
+                                                            : 'bg-canvas border-line text-forest'
+                                                    }`}
+                                                >
+                                                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                                                </span>
+                                            </button>
+
+                                            <AnimatePresence initial={false}>
+                                                {isOpen && (
+                                                    <motion.div
+                                                        initial={{ height: 0, opacity: 0 }}
+                                                        animate={{ height: 'auto', opacity: 1 }}
+                                                        exit={{ height: 0, opacity: 0 }}
+                                                        transition={{ duration: 0.22 }}
+                                                        className="overflow-hidden"
+                                                    >
+                                                        <p className="pb-5 text-sm sm:text-[15px] text-ink-muted leading-relaxed pr-8">
+                                                            {item.description}
+                                                        </p>
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ================================================================
+                SECTION 8: TECHNOLOGY EXPERTISE
+            ================================================================ */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Technology Stack"
+                        title="Modern tools chosen for clarity and durability."
+                        description="We work across established open-source frameworks, cloud platforms, and AI ecosystems—selecting the right stack for each project's constraints."
+                        action={
+                            <Button href="/expertise" variant="secondary" size="md" arrow>
+                                Explore Tech Stack
+                            </Button>
+                        }
+                        className="mb-12"
+                    />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {TECHNOLOGY_GROUPS.map((group, idx) => {
+                            const Icon = group.icon;
+                            const spanTwo = idx === 3; // Give AI & Automation balanced editorial breathing room on desktop
+                            return (
+                                <div
+                                    key={group.name}
+                                    className={`bg-canvas border border-line rounded-3xl p-6 sm:p-7 hover:bg-white hover:border-forest/20 hover:shadow-soft transition-all ${
+                                        spanTwo ? 'lg:col-span-2' : ''
+                                    }`}
+                                >
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <div className="w-10 h-10 rounded-2xl bg-white border border-line flex items-center justify-center text-forest">
+                                            <Icon className="w-5 h-5" aria-hidden="true" />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-heading text-lg font-bold text-forest">
+                                                {group.name}
+                                            </h3>
+                                        </div>
+                                    </div>
+
+                                    <p className="text-sm text-ink-muted leading-relaxed mb-5">
+                                        {group.summary}
+                                    </p>
+
+                                    <div className="flex flex-wrap gap-2">
+                                        {group.items.map((tech) => (
+                                            <TechBadge key={tech} variant="white">
+                                                {tech}
+                                            </TechBadge>
+                                        ))}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    <p className="mt-6 text-xs text-ink-muted">
+                        Technology names represent tools and frameworks our engineers build with; Codiora Tech operates as an independent engineering company.
+                    </p>
+                </div>
+            </section>
+
+            {/* ================================================================
+                SECTION 9: ENGAGEMENT CTA
+            ================================================================ */}
+            <CtaSection
+                eyebrow="Start a Project"
+                title="Have an idea worth building?"
+                description="Let's turn your next big idea into a reliable digital product."
+                primaryLabel="Let's Talk"
+                primaryHref="/contact"
+                secondaryLabel="Explore Our Work"
+                secondaryHref="/portfolio"
+            />
         </>
     );
 }

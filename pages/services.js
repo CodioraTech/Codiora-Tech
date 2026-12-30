@@ -1,137 +1,192 @@
-import ServiceCard from '@/components/ServiceCard';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '@/components/SEO';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PageHeader from '@/components/ui/PageHeader';
+import SectionHeader from '@/components/ui/SectionHeader';
+import ServiceCard from '@/components/ui/ServiceCard';
+import Button from '@/components/ui/Button';
+import CtaSection from '@/components/ui/CtaSection';
+import { getCoreServices, servicesData } from '@/lib/services';
+
+const SPECIALIZED_SLUGS = [
+    'enterprise-apps',
+    'web-architecture',
+    'web-scraping',
+    'devops-cloud',
+    'mobile-innovation',
+    'immersive-ui-ux',
+    'growth-marketing',
+];
 
 export default function Services() {
-    const services = [
-        {
-            title: "AI Automation & Intelligent Agents",
-            description: "Reduce support tickets by 80% and automate repetitive workflows with custom knowledge-base bots and autonomous AI agents.",
-            icon: "🧠",
-            image: "/images/services/ai.webp",
-            slug: "ai-automation"
-        },
-        {
-            title: "Full-Stack Enterprise Applications",
-            description: "Secure, multi-tenant SaaS platforms and real-time interactive analytics dashboards designed to scale without tech debt.",
-            icon: "💎",
-            image: "/images/services/web.webp",
-            slug: "enterprise-apps"
-        },
-        {
-            title: "Web Architecture",
-            description: "Scalable, high-performance web architectures tailored to your business, engineered for sub-second page loads.",
-            icon: "🌐",
-            image: "/images/services/web-architecture.webp",
-            slug: "web-architecture"
-        },
-        {
-            title: "Mobile Innovation",
-            description: "Native and cross-platform mobile solutions for iOS and Android delivering fluid 60 FPS performance.",
-            icon: "🚀",
-            image: "/images/services/mobile.webp",
-            slug: "mobile-innovation"
-        },
-        {
-            title: "Immersive UI/UX",
-            description: "User-centric interface design and design systems that drive engagement, retention, and high conversion.",
-            icon: "✨",
-            image: "/images/services/uiux.webp",
-            slug: "immersive-ui-ux"
-        },
-        {
-            title: "DevOps & Cloud",
-            description: "Reliable cloud infrastructure, automated CI/CD pipelines, and Kubernetes to keep your systems running smoothly 24/7.",
-            icon: "☁️",
-            image: "/images/services/devops.webp",
-            slug: "devops-cloud"
-        },
-        {
-            title: "Data Extraction & Web Scraping",
-            description: "Bypass anti-bots and Cloudflare to extract millions of B2B leads and competitor intelligence points directly to your database.",
-            icon: "📊",
-            image: "/images/services/marketing.webp",
-            slug: "web-scraping"
-        },
-        {
-            title: "Growth Marketing",
-            description: "Data-driven marketing, technical SEO, and conversion optimization strategies ensuring real, measurable ROI.",
-            icon: "📈",
-            image: "/images/services/growth-marketing.webp",
-            slug: "growth-marketing"
-        }
-    ];
+    const coreServices = getCoreServices();
+    const specializedServices = SPECIALIZED_SLUGS.map((slug) => servicesData[slug]).filter(Boolean);
 
     return (
         <>
             <SEO
-                title="Enterprise Technology & AI Services | Codiora Tech"
-                description="Explore Codiora Tech's custom AI agents, web scraping, and full-stack SaaS platform engineering built to drive ROI."
+                title="Services | Software Development, AI & Cloud | Codiora Tech"
+                description="Explore Codiora Tech's four core engineering practices: Software Development, AI Engineering, AI & Business Automation, and Cloud Engineering."
                 canonicalPath="/services"
+                breadcrumbs={[{ label: 'Services', href: '/services' }]}
             />
 
-            <section className="min-h-screen bg-[#f8fafc] pt-36 sm:pt-40 md:pt-44 pb-32 relative text-[#122a46] overflow-hidden selection:bg-teal-500/20">
-                {/* Background Ambient Glows */}
-                <div className="fixed inset-0 pointer-events-none">
-                    <div className="absolute top-[-10%] right-[-10%] w-[700px] h-[700px] bg-teal-500/10 rounded-full blur-[140px] animate-pulse-slow" />
-                    <div className="absolute bottom-[-10%] left-[-10%] w-[700px] h-[700px] bg-blue-900/10 rounded-full blur-[140px] animate-pulse-slow delay-1000" />
-                </div>
+            <PageHeader
+                eyebrow="Capabilities"
+                title="Software, AI, and cloud services built for clarity and scale."
+                description="We partner with businesses to design, build, and modernize digital products—combining full-stack software engineering, applied AI integration, operational automation, and resilient cloud infrastructure."
+                breadcrumbs={[{ label: 'Services', href: '/services' }]}
+                actions={
+                    <>
+                        <Button href="/contact" variant="primary" size="md" arrow>
+                            Start a Project
+                        </Button>
+                        <Button href="/process" variant="secondary" size="md">
+                            See Our Process
+                        </Button>
+                    </>
+                }
+            />
 
-                <div className="container mx-auto px-6 relative z-10">
-                    <div className="mb-6">
-                        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }]} />
-                    </div>
+            {/* Core 4 Flagship Services */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Core Practices"
+                        title="Four core disciplines, engineered end to end."
+                        description="Each practice can be engaged independently or combined into a unified product delivery roadmap."
+                        className="mb-12"
+                    />
 
-                    <div className="text-center mb-20 max-w-4xl mx-auto">
-                        <motion.h1
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 text-[#122a46] tracking-tight"
-                        >
-                            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500">Expertise</span>
-                        </motion.h1>
-                        <p className="text-lg md:text-xl text-slate-500 leading-relaxed font-light">
-                            We don't offer generic services. We provide tailored digital engineering to help you conquer your market.
-                        </p>
-                    </div>
-
-                    {/* Original Service Cards Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-                        {services.map((service, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.08 }}
-                            >
-                                <ServiceCard {...service} />
-                            </motion.div>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        {coreServices.map((service, index) => (
+                            <ServiceCard
+                                key={service.slug}
+                                service={service}
+                                variant="bento"
+                                featured={index === 0}
+                            />
                         ))}
                     </div>
-
-                    {/* Bottom CTA Card */}
-                    <motion.div
-                        whileHover={{ scale: 1.01 }}
-                        className="text-center bg-white border border-[#122a46]/10 p-12 md:p-16 rounded-3xl relative overflow-hidden shadow-xl"
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-r from-teal-500/5 to-cyan-500/5 pointer-events-none" />
-                        <div className="relative z-10 max-w-2xl mx-auto">
-                            <h2 className="text-3xl md:text-4xl font-black text-[#122a46] mb-4">Have a Wild Idea?</h2>
-                            <p className="text-slate-500 text-base md:text-lg mb-8 leading-relaxed font-light">
-                                The crazier, the better. We thrive on solving "impossible" problems. Let's engineer a solution that defies expectations.
-                            </p>
-                            <Link
-                                href="/contact"
-                                className="inline-block px-10 py-4 bg-[#122a46] text-white font-bold rounded-full hover:bg-teal-500 hover:text-slate-950 transition-all duration-300 shadow-lg"
-                            >
-                                Challenge Us
-                            </Link>
-                        </div>
-                    </motion.div>
                 </div>
             </section>
+
+            {/* Specialized Capabilities Directory (Preserving all existing tracks) */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-y border-line">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Specialized Tracks"
+                        title="Focused engineering capabilities across the product lifecycle."
+                        description="Targeted tracks supporting product teams with frontend architecture, data automation, mobile companion apps, UI/UX systems, and technical SEO."
+                        className="mb-12"
+                    />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {specializedServices.map((service) => (
+                            <Link
+                                key={service.slug}
+                                href={`/services/${service.slug}`}
+                                className="group bg-canvas border border-line rounded-3xl p-7 hover:bg-white hover:border-forest/25 hover:shadow-card transition-all duration-300 flex flex-col justify-between"
+                            >
+                                <div>
+                                    <h3 className="font-heading text-xl font-bold text-forest mb-2.5 group-hover:text-sage transition-colors">
+                                        {service.title}
+                                    </h3>
+                                    <p className="text-sm text-ink-muted leading-relaxed mb-5">
+                                        {service.summary}
+                                    </p>
+                                    <ul className="space-y-2 mb-6">
+                                        {(service.capabilities || []).slice(0, 3).map((cap) => (
+                                            <li
+                                                key={cap}
+                                                className="flex items-start gap-2 text-xs text-ink-secondary"
+                                            >
+                                                <CheckCircle2
+                                                    className="w-3.5 h-3.5 text-sage shrink-0 mt-0.5"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{cap}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-forest">
+                                    <span>View Capability</span>
+                                    <ArrowRight
+                                        className="w-4 h-4 text-ink-muted group-hover:text-forest group-hover:translate-x-1 transition-all"
+                                        aria-hidden="true"
+                                    />
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* How Engagements Start */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <div className="max-w-7xl mx-auto">
+                    <div className="bg-white border border-line rounded-3xl p-8 sm:p-12">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div className="lg:col-span-5">
+                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                    Not sure where to start?
+                                </span>
+                                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2 mb-3">
+                                    Begin with a structured technical scoping conversation.
+                                </h2>
+                                <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                                    Share your goals, existing stack, or workflow bottleneck. We help clarify architecture trade-offs, realistic milestones, and whether custom software, AI integration, or process automation makes the most practical sense.
+                                </p>
+                            </div>
+                            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                {[
+                                    {
+                                        step: '01',
+                                        title: 'Problem Review',
+                                        desc: 'Understand operational needs, constraints, and existing systems.',
+                                    },
+                                    {
+                                        step: '02',
+                                        title: 'Architecture Scope',
+                                        desc: 'Outline practical technical options, stack choices, and phases.',
+                                    },
+                                    {
+                                        step: '03',
+                                        title: 'Delivery Plan',
+                                        desc: 'Agree on milestones, communication cadence, and clear ownership.',
+                                    },
+                                ].map((item) => (
+                                    <div
+                                        key={item.step}
+                                        className="bg-canvas border border-line rounded-2xl p-5"
+                                    >
+                                        <span className="font-heading text-xs font-bold text-sage">
+                                            {item.step}
+                                        </span>
+                                        <h3 className="font-heading text-base font-bold text-forest mt-2 mb-1.5">
+                                            {item.title}
+                                        </h3>
+                                        <p className="text-xs text-ink-muted leading-relaxed">
+                                            {item.desc}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <CtaSection
+                title="Need a technical partner for your next initiative?"
+                description="Tell us what you are building and we will help map a clear, realistic engineering plan."
+                primaryLabel="Discuss Your Project"
+                primaryHref="/contact"
+                secondaryLabel="View Our Work"
+                secondaryHref="/portfolio"
+            />
         </>
     );
 }
