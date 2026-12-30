@@ -13,7 +13,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
                     {/* Brand Info + Verified Social Links */}
                     <div className="lg:col-span-3 space-y-5">
-                        <BrandLogo variant="dark" size="sm" />
+                        <BrandLogo variant="dark" size="md" />
 
                         <p className="text-sm text-white/70 leading-relaxed max-w-xs">
                             Software development and AI engineering partner in Dhaka helping businesses build dependable web platforms, intelligent AI systems, and scalable cloud infrastructure.

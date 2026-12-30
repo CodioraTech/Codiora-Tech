@@ -88,7 +88,7 @@ export default function Navbar() {
                     {/* Brand Logo */}
                     <BrandLogo
                         variant={isHeroOverlay ? 'dark' : 'light'}
-                        size={isHeroOverlay ? 'sm' : 'md'}
+                        size="md"
                         priority
                         onClick={() => {
                             setServicesOpen(false);
