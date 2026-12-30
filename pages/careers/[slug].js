@@ -17,6 +17,9 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
     const role = getCareerBySlug(params.slug);
+    if (!role) {
+        return { notFound: true };
+    }
     return {
         props: {
             role,

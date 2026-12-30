@@ -9,14 +9,6 @@ import { EmptyState } from '@/components/ui/States';
 import CtaSection from '@/components/ui/CtaSection';
 import { INSIGHT_CATEGORIES, insightsList } from '@/lib/insights';
 
-const ARTICLE_COVERS = {
-    'advanced-rag': '/images/editorial/blog-rag-ai.jpg',
-    'scaling-websockets': '/images/editorial/blog-cloud-systems.jpg',
-    'redux-vs-zustand': '/images/editorial/blog-modern-react.jpg',
-    'k8s-edge': '/images/editorial/blog-cloud-systems.jpg',
-    'async-culture': '/images/editorial/why-team.jpg',
-};
-
 export default function Insights() {
     const [activeCategory, setActiveCategory] = useState('All');
 
@@ -96,7 +88,7 @@ export default function Insights() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredArticles.map((article) => {
                                 const coverSrc =
-                                    ARTICLE_COVERS[article.slug] || '/images/editorial/blog-rag-ai.jpg';
+                                    article.image || '/images/editorial/blog-rag-ai.jpg';
 
                                 return (
                                     <Link

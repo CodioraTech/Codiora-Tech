@@ -17,6 +17,9 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
     const track = INTERNSHIP_TRACKS.find((t) => t.slug === params.slug) || null;
+    if (!track) {
+        return { notFound: true };
+    }
     return {
         props: {
             track,

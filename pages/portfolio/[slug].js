@@ -18,7 +18,10 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
     const project = portfolioBySlug[params.slug] || null;
-    const related = project ? getRelatedProjects(project.relatedSlugs) : [];
+    if (!project) {
+        return { notFound: true };
+    }
+    const related = getRelatedProjects(project.relatedSlugs);
     return {
         props: {
             project,

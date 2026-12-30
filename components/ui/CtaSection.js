@@ -1,66 +1,92 @@
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 
 /**
- * Centered atmospheric dark-forest rounded CTA card with a luminous top-horizon
- * sage glow, pure white pill primary CTA, and generous whitespace matching the
- * Graphy-inspired editorial reference tuned to Codiora Tech's palette.
+ * Full-width editorial olive-sage gradient CTA banner matching the Truvista
+ * reference: soft matte sage-to-sunlit-pale-green sweep, inline eyebrow,
+ * left-aligned white Manrope headline with inline left arrow, concise body
+ * paragraph, and crisp solid white pill CTA.
  */
 export default function CtaSection({
-    eyebrow = 'Start a Project',
-    title = 'Ready to turn your next idea into reliable software?',
-    description = 'Tell us what you are building. Our engineering team in Dhaka will review your goals and propose a clear, practical technical path forward.',
-    primaryLabel = 'Start a Project',
+    eyebrow = 'Work Showcase',
+    title = 'Ready to Take Your Business to the Next Level with Powerful IT Solutions?',
+    description = 'With years of hands-on experience in SaaS development, cloud architecture, and enterprise IT services, we empower businesses to adapt to changing technologies, scale operations seamlessly, and thrive in an increasingly competitive digital world.',
+    primaryLabel = 'Get a Free Consultation',
     primaryHref = '/contact',
-    secondaryLabel = 'Explore Our Work',
-    secondaryHref = '/portfolio',
+    secondaryLabel = '',
+    secondaryHref = '',
+    showArrow = true,
 }) {
+    const titleWords = typeof title === 'string' ? title.trim().split(/\s+/) : [];
+    const lastWord = titleWords.length > 0 ? titleWords.pop() : '';
+    const leadingTitle = titleWords.join(' ');
+
     return (
-        <section className="bg-white pt-10 sm:pt-14 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                <div className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] bg-[#0A110D] text-white px-6 py-16 sm:px-14 sm:py-24 shadow-elevated text-center">
-                    {/* Top-center luminous horizon glow matching reference in Codiora sage palette */}
-                    <div
-                        className="absolute inset-0 pointer-events-none"
-                        style={{
-                            background:
-                                'radial-gradient(ellipse 85% 58% at 50% -12%, rgba(235, 245, 228, 0.74) 0%, rgba(146, 171, 138, 0.34) 38%, rgba(10, 17, 13, 0) 74%)',
-                        }}
-                        aria-hidden="true"
-                    />
-                    <div
-                        className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[520px] h-40 rounded-full bg-[#B8E986]/10 blur-3xl pointer-events-none"
-                        aria-hidden="true"
-                    />
+        <section className="relative bg-white pt-6 sm:pt-8 pb-4 sm:pb-6">
+            <div
+                className="relative overflow-hidden w-full text-white py-16 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-10"
+                style={{
+                    background:
+                        'linear-gradient(112deg, #62735E 0%, #74856F 34%, #95A88E 63%, #C4D6B8 85%, #DDEBD2 100%)',
+                }}
+            >
+                {/* Soft sunlit pale-sage glow diffusing across the right & bottom-right */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background:
+                            'radial-gradient(circle at 86% 84%, rgba(236, 245, 228, 0.82) 0%, rgba(214, 229, 202, 0.36) 36%, rgba(214, 229, 202, 0) 68%)',
+                    }}
+                    aria-hidden="true"
+                />
+                {/* Subtle depth anchoring top-left behind white copy for crisp WCAG AA legibility */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background:
+                            'radial-gradient(ellipse 62% 88% at 18% 45%, rgba(62, 77, 60, 0.42) 0%, rgba(62, 77, 60, 0) 72%)',
+                    }}
+                    aria-hidden="true"
+                />
 
-                    <ScrollReveal y={24} duration={0.65} className="relative z-10 max-w-2xl mx-auto">
-                        {eyebrow && (
-                            <span className="inline-block text-xs sm:text-sm font-medium tracking-wide text-[#D5E8C7] mb-4">
-                                {eyebrow}
+                <div className="relative z-10 max-w-7xl mx-auto">
+                    <ScrollReveal y={22} duration={0.6} className="max-w-[820px]">
+                        <h2 className="font-heading text-[2rem] sm:text-[2.85rem] lg:text-[3.55rem] font-normal sm:font-medium tracking-[-0.025em] leading-[1.12] text-white">
+                            {eyebrow && (
+                                <span className="inline-block text-xs sm:text-[15px] font-normal text-white/95 tracking-normal align-middle mr-5 sm:mr-8">
+                                    {eyebrow}
+                                </span>
+                            )}
+                            {leadingTitle ? <span>{leadingTitle} </span> : null}
+                            <span className="whitespace-nowrap">
+                                {lastWord}
+                                {showArrow && (
+                                    <ArrowLeft
+                                        className="inline-block w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white stroke-[1.5] ml-3 sm:ml-4 align-middle"
+                                        aria-hidden="true"
+                                    />
+                                )}
                             </span>
-                        )}
-
-                        <h2 className="font-heading text-3xl sm:text-4xl lg:text-[3.1rem] font-medium tracking-[-0.03em] leading-[1.12] text-white">
-                            {title}
                         </h2>
 
                         {description && (
-                            <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed max-w-xl mx-auto">
+                            <p className="mt-6 sm:mt-7 text-sm sm:text-[15.5px] text-white/95 leading-[1.68] max-w-[590px] font-normal">
                                 {description}
                             </p>
                         )}
 
-                        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                        <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5">
                             <Link
                                 href={primaryHref}
-                                className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-white hover:bg-[#D5E8C7] text-[#0D1410] text-xs sm:text-sm font-semibold transition-colors shadow-soft"
+                                className="inline-flex items-center justify-center px-7 sm:px-8 py-3.5 rounded-full bg-white hover:bg-[#EAF4E2] text-[#0D1410] text-xs sm:text-sm font-semibold transition-colors shadow-soft"
                             >
                                 {primaryLabel}
                             </Link>
                             {secondaryLabel && secondaryHref && (
                                 <Link
                                     href={secondaryHref}
-                                    className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-sm text-xs sm:text-sm font-medium transition-colors"
+                                    className="inline-flex items-center justify-center px-7 sm:px-8 py-3.5 rounded-full bg-forest/20 hover:bg-forest/35 text-white border border-white/55 backdrop-blur-sm text-xs sm:text-sm font-medium transition-colors"
                                 >
                                     {secondaryLabel}
                                 </Link>

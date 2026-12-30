@@ -99,6 +99,44 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('a[href="/blog/advanced-rag"]')).toBeVisible();
     });
 
+    test('Every blog article has a working individual page with zero runtime errors', async ({ page }) => {
+        const slugs = [
+            'advanced-rag',
+            'scaling-websockets',
+            'redux-vs-zustand',
+            'k8s-edge',
+            'async-culture',
+        ];
+        const pageErrors = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+
+        for (const slug of slugs) {
+            const res = await page.goto(`/blog/${slug}`, { waitUntil: 'domcontentloaded' });
+            expect(res.status()).toBe(200);
+            await expect(page.locator('h1')).toHaveCount(1);
+            await expect(page.locator('article img').first()).toBeVisible();
+        }
+        expect(pageErrors).toEqual([]);
+    });
+
+    test('Missing routes render custom 404 page cleanly without runtime errors', async ({ page }) => {
+        const missingRoutes = [
+            '/nonexistent-page-check',
+            '/blog/nonexistent-post',
+            '/services/nonexistent-service',
+        ];
+        const pageErrors = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+
+        for (const route of missingRoutes) {
+            const res = await page.goto(route, { waitUntil: 'domcontentloaded' });
+            expect(res.status()).toBe(404);
+            await expect(page.locator('h1')).toContainText('We could not find that page.');
+            await expect(page.locator('a:has-text("Back to Home")')).toBeVisible();
+        }
+        expect(pageErrors).toEqual([]);
+    });
+
     test('Contact Form fields, validation, and honeypot mitigation', async ({ page }) => {
         await page.goto('/contact');
 
@@ -186,7 +224,16 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
     });
 
     test('Zero horizontal overflow across all key viewports (320px to 1920px)', async ({ page }) => {
-        const routesToCheck = ['/', '/services', '/services/ai-engineering', '/portfolio', '/about', '/contact'];
+        const routesToCheck = [
+            '/',
+            '/services',
+            '/services/ai-engineering',
+            '/portfolio',
+            '/process',
+            '/blog/advanced-rag',
+            '/about',
+            '/contact',
+        ];
 
         for (const width of RESPONSIVE_WIDTHS) {
             await page.setViewportSize({ width, height: 900 });

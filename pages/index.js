@@ -1052,16 +1052,14 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    9. FULL-WIDTH SOFT-SAGE ENGAGEMENT CTA (Flush Above Footer)
+                    9. FULL-WIDTH SOFT-SAGE ENGAGEMENT CTA (Matching Reference)
                 ============================================================ */}
                 <CtaSection
-                    eyebrow="Start a Project"
-                    title="Ready to Take Your Business to the Next Level with Smart AI?"
-                    description="Let's turn your next big idea into a reliable digital product, engineered cleanly across custom software, AI, automation, and cloud scale."
-                    primaryLabel="Get Free Consultation"
+                    eyebrow="Work Showcase"
+                    title="Ready to Take Your Business to the Next Level with Powerful IT Solutions?"
+                    description="With years of hands-on experience in SaaS development, cloud architecture, and enterprise IT services, we empower businesses to adapt to changing technologies, scale operations seamlessly, and thrive in an increasingly competitive digital world."
+                    primaryLabel="Get a Free Consultation"
                     primaryHref="/contact"
-                    secondaryLabel="Explore Our Work"
-                    secondaryHref="/portfolio"
                 />
             </div>
         </>

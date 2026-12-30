@@ -28,6 +28,9 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
     const service = servicesData[params.slug] || null;
     const subService = service?.subServices?.find((s) => s.id === params.subSlug) || null;
+    if (!service || !subService) {
+        return { notFound: true };
+    }
     return { props: { service, subService, slug: params.slug } };
 }
 

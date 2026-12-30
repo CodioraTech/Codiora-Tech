@@ -157,14 +157,14 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Oversized Subtle Architectural Brand Watermark Underneath Card */}
+            {/* Oversized Visible Architectural Brand Watermark Underneath Card */}
             <div
                 aria-hidden="true"
-                className="relative z-0 -mt-3 sm:-mt-6 pb-2 sm:pb-4 overflow-hidden select-none pointer-events-none"
+                className="relative z-0 -mt-2 sm:-mt-4 pt-2 sm:pt-3 pb-4 sm:pb-7 overflow-hidden select-none pointer-events-none"
             >
                 <div className="max-w-7xl mx-auto px-4 text-center">
-                    <span className="block font-heading font-bold tracking-[-0.055em] leading-[0.86] text-[22vw] sm:text-[18vw] lg:text-[15.5rem] bg-gradient-to-b from-[#17221B]/[0.09] via-[#17221B]/[0.04] to-transparent bg-clip-text text-transparent">
-                        codiora
+                    <span className="block font-heading font-bold tracking-[-0.045em] leading-[0.9] whitespace-nowrap text-[13vw] sm:text-[12vw] lg:text-[9.2rem] xl:text-[10.8rem] bg-gradient-to-b from-[#17221B]/[0.24] via-[#17221B]/[0.14] to-[#17221B]/[0.04] bg-clip-text text-transparent">
+                        Codiora Tech
                     </span>
                 </div>
             </div>
