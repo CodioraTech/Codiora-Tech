@@ -1,18 +1,20 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
     ArrowDown,
-    ArrowLeft,
     ArrowRight,
     Calendar,
     Check,
     CheckCircle2,
     ChevronDown,
+    ChevronLeft,
+    ChevronRight,
     Cloud,
     Code2,
     Cpu,
+    Layers,
     Plus,
     Rocket,
     ShieldCheck,
@@ -89,39 +91,35 @@ const WHY_ITEMS = [
 const ENGINEERING_STANDARDS = [
     {
         step: '01',
-        tag: 'Architecture & Maintainability',
         statement:
-            'Every platform starts with clean data models, modular interfaces, and readable codebases—so your internal engineers can extend the system cleanly long after launch.',
-        owner: 'Software Engineering Practice',
-        role: 'Full-Stack & SaaS Systems',
-        avatar: '/images/avatars/avatar-1.webp',
+            'Every platform starts with clean data models, modular architecture, and readable TypeScript or JavaScript—so your systems remain fast, maintainable, and ready to scale long after launch.',
+        owner: 'Software Engineering',
+        role: 'Full-Stack & SaaS Architecture',
+        iconKey: 'code',
     },
     {
         step: '02',
-        tag: 'Grounded AI & Automation',
         statement:
-            'We apply LLMs, RAG retrieval pipelines, and intelligent agents where they create genuine operational leverage—paired with validation, fallbacks, and human oversight.',
-        owner: 'Applied AI Practice',
-        role: 'LLM & Workflow Engineering',
-        avatar: '/images/avatars/avatar-2.webp',
+            'We integrate LLMs, RAG retrieval pipelines, and workflow agents where they genuinely remove bottlenecks—backed by strict schema validation, clear fallbacks, and transparent human oversight.',
+        owner: 'Applied AI & Automation',
+        role: 'Intelligent Systems & Workflows',
+        iconKey: 'cpu',
     },
     {
         step: '03',
-        tag: 'Direct Engineering Oversight',
         statement:
-            'You collaborate directly with the technical leads making architectural decisions—backed by written engineering specs, staging links, and transparent sprint delivery.',
-        owner: SITE_CONFIG.founder.name,
-        role: `${SITE_CONFIG.founder.role} · ${SITE_CONFIG.name}`,
-        avatar: SITE_CONFIG.founder.photo,
+            'Server-side input validation, rate limiting, reproducible Docker builds, security headers, and full source-code ownership are engineered as standard defaults across every production release.',
+        owner: 'Cloud & DevOps',
+        role: 'Infrastructure & Security Engineering',
+        iconKey: 'cloud',
     },
     {
         step: '04',
-        tag: 'Security & Full Code Ownership',
         statement:
-            'Server-side validation, reproducible Docker deployments, security headers, and full repository ownership are built-in engineering defaults—never paid add-ons.',
-        owner: 'Cloud & Delivery Practice',
-        role: 'Infrastructure & Reliability',
-        avatar: '/images/avatars/avatar-3.webp',
+            'We pair thoughtful UI architecture with WCAG-conscious accessibility, zero-overflow mobile layouts, and automated smoke checks so every release feels crisp across every screen size.',
+        owner: 'Product Design & QA',
+        role: 'Interface Systems & Verification',
+        iconKey: 'design',
     },
 ];
 
@@ -164,117 +162,40 @@ const INSIGHT_CARD_META = {
     },
 };
 
-function InsightMagneticPhoto({ src, alt, showRestingPill, onHoverChange }) {
-    const containerRef = useRef(null);
-    const prefersReducedMotion = useReducedMotion();
-    const [hovered, setHovered] = useState(false);
-
-    const rawX = useMotionValue(0);
-    const rawY = useMotionValue(0);
-    const smoothX = useSpring(rawX, { stiffness: 280, damping: 24, mass: 0.45 });
-    const smoothY = useSpring(rawY, { stiffness: 280, damping: 24, mass: 0.45 });
-
-    const updatePointer = (event) => {
-        const el = containerRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const padX = 64;
-        const padY = 30;
-        const clampedX = Math.max(padX, Math.min(rect.width - padX, event.clientX - rect.left));
-        const clampedY = Math.max(padY, Math.min(rect.height - padY, event.clientY - rect.top));
-        rawX.set(clampedX);
-        rawY.set(clampedY);
-    };
-
-    const handleMouseEnter = (event) => {
-        const el = containerRef.current;
-        if (el) {
-            const rect = el.getBoundingClientRect();
-            const clampedX = Math.max(64, Math.min(rect.width - 64, event.clientX - rect.left));
-            const clampedY = Math.max(30, Math.min(rect.height - 30, event.clientY - rect.top));
-            rawX.jump(clampedX);
-            rawY.jump(clampedY);
-        }
-        setHovered(true);
-        if (onHoverChange) onHoverChange(true);
-    };
-
-    const handleMouseMove = (event) => {
-        if (prefersReducedMotion) return;
-        updatePointer(event);
-    };
-
-    const handleMouseLeave = () => {
-        setHovered(false);
-        if (onHoverChange) onHoverChange(false);
-    };
+/**
+ * Shared animated metallic-sage rim highlight matching the glossy framed
+ * middle-card hover effect from the Truvista Services & Standards references.
+ */
+function AnimatedRimOverlay({ layoutId, active, reducedMotion }) {
+    if (!active) return null;
 
     return (
-        <div
-            ref={containerRef}
-            onMouseEnter={handleMouseEnter}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden border border-line bg-surface-muted shadow-soft"
+        <motion.div
+            layoutId={reducedMotion ? undefined : layoutId}
+            aria-hidden="true"
+            transition={
+                reducedMotion
+                    ? { duration: 0.15 }
+                    : { type: 'spring', stiffness: 310, damping: 28 }
+            }
+            className="pointer-events-none absolute -inset-[2px] rounded-[25px] p-[2px] bg-[linear-gradient(135deg,rgba(255,255,255,0.65)_0%,#C7D3C4_22%,#8F9F8B_50%,#EFF3EE_78%,#B7C4B4_100%)] shadow-[0_24px_46px_-24px_rgba(92,118,88,0.34)] z-0"
         >
-            <Image
-                src={src}
-                alt={alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-forest/15 group-hover:bg-forest/30 transition-colors duration-300" />
-
-            {/* Desktop cursor-following Read More pill */}
-            {!prefersReducedMotion && (
-                <motion.span
-                    aria-hidden="true"
-                    style={{
-                        x: smoothX,
-                        y: smoothY,
-                        translateX: '-50%',
-                        translateY: '-50%',
-                    }}
-                    initial={false}
-                    animate={{
-                        opacity: hovered ? 1 : 0,
-                        scale: hovered ? 1 : 0.82,
-                    }}
-                    transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="hidden sm:inline-flex pointer-events-none absolute left-0 top-0 z-20 items-center justify-center px-5 py-2 rounded-full bg-white text-forest text-xs font-semibold shadow-elevated whitespace-nowrap"
-                >
-                    Read More
-                </motion.span>
-            )}
-
-            {/* Static fallback for touch devices, reduced-motion, or resting featured card */}
-            <div
-                className={`absolute inset-0 z-10 flex items-center justify-center pointer-events-none transition-opacity duration-200 ${
-                    hovered && !prefersReducedMotion
-                        ? 'sm:opacity-0'
-                        : showRestingPill
-                        ? 'opacity-100'
-                        : 'opacity-100 sm:opacity-0'
-                }`}
-            >
-                <span className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white/95 text-forest text-xs font-semibold shadow-card">
-                    Read More
-                </span>
-            </div>
-        </div>
+            <div className="w-full h-full rounded-[23px] bg-gradient-to-b from-[#F5F9F2] via-[#F9FBF7] to-[#F4F8F1]" />
+        </motion.div>
     );
 }
 
 export default function Home() {
+    const prefersReducedMotion = useReducedMotion();
     const featuredServices = getCoreServices().slice(0, 3);
     const showcaseProjects = portfolioProjects.slice(0, 3);
     const recentInsights = insightsList.slice(0, 3);
 
     const [openWhy, setOpenWhy] = useState(0);
     const [activeServiceIdx, setActiveServiceIdx] = useState(1);
+    const [activeWorkIdx, setActiveWorkIdx] = useState(null);
+    const [activeStandardIdx, setActiveStandardIdx] = useState(1);
     const [standardsOffset, setStandardsOffset] = useState(0);
-    const [hoveredBlogSlug, setHoveredBlogSlug] = useState(null);
 
     const visibleStandards = [0, 1, 2].map(
         (slot) => ENGINEERING_STANDARDS[(standardsOffset + slot) % ENGINEERING_STANDARDS.length]
@@ -634,7 +555,10 @@ export default function Home() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                            onMouseLeave={() => setActiveServiceIdx(1)}
+                        >
                             {featuredServices.map((service, idx) => {
                                 const Icon = SERVICE_ICONS[service.iconKey] || Code2;
                                 const isHighlighted = activeServiceIdx === idx;
@@ -645,13 +569,20 @@ export default function Home() {
                                         key={service.slug}
                                         href={`/services/${service.slug}`}
                                         onMouseEnter={() => setActiveServiceIdx(idx)}
-                                        className={`group rounded-[24px] p-7 sm:p-9 lg:p-10 transition-all duration-300 flex flex-col justify-between min-h-[340px] sm:min-h-[410px] ${
+                                        onFocus={() => setActiveServiceIdx(idx)}
+                                        className={`group relative rounded-[24px] p-7 sm:p-9 lg:p-10 transition-transform duration-300 flex flex-col justify-between min-h-[340px] sm:min-h-[410px] ${
                                             isHighlighted
-                                                ? 'bg-[#F7FAF4] border-2 border-[#CED8CB] shadow-[0_18px_40px_-20px_rgba(23,34,27,0.14)]'
-                                                : 'bg-[#FAFAFA] border border-[#EFF1EE] hover:bg-[#F7FAF4] hover:border-[#CED8CB] hover:shadow-[0_18px_40px_-20px_rgba(23,34,27,0.12)]'
+                                                ? '-translate-y-1'
+                                                : 'bg-[#F9FAF8] border border-[#F0F2EF]'
                                         }`}
                                     >
-                                        <div>
+                                        <AnimatedRimOverlay
+                                            layoutId="service-card-rim"
+                                            active={isHighlighted}
+                                            reducedMotion={prefersReducedMotion}
+                                        />
+
+                                        <div className="relative z-10">
                                             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#9BB08E] text-white flex items-center justify-center mb-14 sm:mb-20 transition-transform duration-300 group-hover:scale-105">
                                                 <Icon className="w-6 h-6" aria-hidden="true" />
                                             </div>
@@ -673,7 +604,7 @@ export default function Home() {
                                             </p>
                                         </div>
 
-                                        <div className="mt-8 pt-2 inline-flex items-center gap-3.5 text-sm font-medium text-[#0D1410]">
+                                        <div className="relative z-10 mt-8 pt-2 inline-flex items-center gap-3.5 text-sm font-medium text-[#0D1410]">
                                             <span className="w-10 h-10 rounded-full bg-[#0A0F0C] text-white inline-flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:bg-sage">
                                                 <Plus className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                                             </span>
@@ -724,11 +655,13 @@ export default function Home() {
 
                         {/* Right/Bottom Editorial Heading + Hairline Accordion */}
                         <div className="lg:col-span-6 lg:pt-2">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410] mb-8 sm:mb-10">
-                                <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-7">
+                            <h2 className="font-heading text-[2.2rem] sm:text-[3rem] lg:text-[3.35rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410] mb-8 sm:mb-10">
+                                <span className="inline-block text-xs sm:text-[15px] font-normal text-ink-muted tracking-normal align-middle mr-6 sm:mr-10">
                                     Why Choose Us
                                 </span>
-                                Built on Trust, Driven by Results
+                                Built on Trust,
+                                <br />
+                                Driven by Results
                             </h2>
 
                             <div className="divide-y divide-line border-t border-b border-line">
@@ -740,13 +673,13 @@ export default function Home() {
                                                 type="button"
                                                 aria-expanded={isOpen}
                                                 onClick={() => setOpenWhy(isOpen ? -1 : idx)}
-                                                className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left group"
+                                                className="w-full py-5 flex items-center justify-between gap-4 text-left group"
                                             >
-                                                <span className="font-heading text-base sm:text-lg font-medium text-forest group-hover:text-sage transition-colors">
+                                                <span className="font-heading text-base sm:text-[1.125rem] font-medium text-[#0D1410] group-hover:text-sage transition-colors">
                                                     {item.title}
                                                 </span>
                                                 <ChevronDown
-                                                    className={`w-4 h-4 text-forest shrink-0 transition-transform duration-200 ${
+                                                    className={`w-4 h-4 text-[#0D1410] shrink-0 transition-transform duration-200 ${
                                                         isOpen ? 'rotate-180' : ''
                                                     }`}
                                                     aria-hidden="true"
@@ -762,7 +695,7 @@ export default function Home() {
                                                         transition={{ duration: 0.2 }}
                                                         className="overflow-hidden"
                                                     >
-                                                        <p className="pb-5 text-sm text-ink-muted leading-relaxed pr-4 sm:pr-6">
+                                                        <p className="pb-5 text-sm text-ink-muted leading-[1.65] pr-4 sm:pr-6">
                                                             {item.description}
                                                         </p>
                                                     </motion.div>
@@ -777,57 +710,76 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    6. WORK SHOWCASE — CENTERED 3-COLUMN GRID
+                    6. WORK SHOWCASE — EXACT IMAGE 2 FORMAT + HOVER RIM GLOW
                 ============================================================ */}
-                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
+                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                     <div className="max-w-7xl mx-auto">
-                        <div className="text-center max-w-2xl mx-auto mb-11 sm:mb-14">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
-                                <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-3.5 sm:mr-4">
+                        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                            <h2 className="font-heading text-[2.2rem] sm:text-[3rem] lg:text-[3.4rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
+                                <span className="inline-block text-xs sm:text-[15px] font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-6">
                                     Work Showcase
                                 </span>
-                                Case Studies &amp; Engineering Showcases
+                                Case Studies
+                                <br />
+                                &amp; Engineering Stories
                             </h2>
-                            <p className="mt-4 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                We build digital products designed for clarity and reliability. Explore selected internal prototypes and software showcases.
+                            <p className="mt-4 text-sm sm:text-[15px] text-ink-muted leading-relaxed max-w-md mx-auto">
+                                We build solutions that deliver real value. Here&apos;s a selection of our software and AI engineering showcases.
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-                            {showcaseProjects.map((project, idx) => (
-                                <Link
-                                    key={project.slug}
-                                    href={`/portfolio/${project.slug}`}
-                                    className="group block"
-                                >
-                                    <div className="relative aspect-[16/11] w-full rounded-[20px] overflow-hidden bg-surface-muted border border-line shadow-soft mb-4">
-                                        <Image
-                                            src={project.image}
-                                            alt={`${project.title} — ${project.category}`}
-                                            fill
-                                            priority={idx === 0}
-                                            sizes="(max-width: 768px) 100vw, 33vw"
-                                            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        <div
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                            onMouseLeave={() => setActiveWorkIdx(null)}
+                        >
+                            {showcaseProjects.map((project, idx) => {
+                                const isHovered = activeWorkIdx === idx;
+                                return (
+                                    <Link
+                                        key={project.slug}
+                                        href={`/portfolio/${project.slug}`}
+                                        onMouseEnter={() => setActiveWorkIdx(idx)}
+                                        onFocus={() => setActiveWorkIdx(idx)}
+                                        className={`group relative rounded-[24px] transition-transform duration-300 block ${
+                                            isHovered ? '-translate-y-1' : ''
+                                        }`}
+                                    >
+                                        <AnimatedRimOverlay
+                                            layoutId="work-card-rim"
+                                            active={isHovered}
+                                            reducedMotion={prefersReducedMotion}
                                         />
-                                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-white/95 text-forest border border-line shadow-sm">
-                                            {project.projectType}
-                                        </span>
-                                    </div>
 
-                                    <p className="text-xs text-ink-muted mb-1">
-                                        {project.category} · {SITE_CONFIG.name}
-                                    </p>
-                                    <h3 className="font-heading text-lg sm:text-xl font-medium text-forest group-hover:text-sage transition-colors">
-                                        {project.title}
-                                    </h3>
-                                </Link>
-                            ))}
+                                        <div className="relative z-10 rounded-[22px] overflow-hidden bg-[#F9FAF8] border border-[#EFF1EE]">
+                                            <div className="relative aspect-[16/10.5] w-full overflow-hidden bg-surface-muted">
+                                                <Image
+                                                    src={project.image}
+                                                    alt={`${project.title} — ${project.category}`}
+                                                    fill
+                                                    priority={idx === 0}
+                                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                                                />
+                                            </div>
+
+                                            <div className="px-5 sm:px-6 py-4 sm:py-5">
+                                                <p className="text-xs text-ink-muted mb-1">
+                                                    {SITE_CONFIG.name} · {project.projectType}
+                                                </p>
+                                                <h3 className="font-heading text-lg sm:text-[1.3rem] font-medium tracking-[-0.02em] text-[#0D1410] group-hover:text-sage transition-colors">
+                                                    {project.title}
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </Link>
+                                );
+                            })}
                         </div>
 
                         <div className="mt-10 sm:mt-12 text-center">
                             <Link
                                 href="/portfolio"
-                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
                                 View all
                             </Link>
@@ -836,101 +788,127 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    7. OUR STANDARDS CAROUSEL (Honest Practice Commitments)
+                    7. OUR STANDARDS — EXACT IMAGE 1 FORMAT + ANIMATED RIM GLOW
+                       (Founder card removed; pure verified practice standards)
                 ============================================================ */}
                 <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                     <div className="max-w-7xl mx-auto">
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-11 sm:mb-14">
-                            <div className="lg:col-span-7">
-                                <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
-                                    <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-7">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center mb-12 sm:mb-16">
+                            <div className="lg:col-span-6">
+                                <h2 className="font-heading text-[2.2rem] sm:text-[3rem] lg:text-[3.35rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
+                                    <span className="inline-block text-xs sm:text-[15px] font-normal text-ink-muted tracking-normal align-middle mr-6 sm:mr-10">
                                         Our Standards
                                     </span>
-                                    Standards That Speak Through Code
+                                    Standards That
+                                    <br />
+                                    Speak Volumes
                                 </h2>
                             </div>
-                            <div className="lg:col-span-5">
-                                <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                    How our engineering practices keep modern software delivery transparent, scalable, and aligned with business outcomes.
+                            <div className="lg:col-span-6 lg:flex lg:justify-end">
+                                <p className="text-sm sm:text-[15px] text-ink-muted leading-[1.65] max-w-md">
+                                    See how our engineering discipline keeps custom software, AI systems, and cloud infrastructure reliable from day one.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            {visibleStandards.map((card) => (
-                                <div
-                                    key={card.step}
-                                    className="rounded-[22px] bg-[#F4F5F2] border border-line p-6 sm:p-7 flex flex-col justify-between min-h-[250px] transition-colors hover:bg-white hover:border-forest/20 hover:shadow-soft"
-                                >
-                                    <div>
-                                        <div className="flex items-center justify-between gap-2 mb-5">
-                                            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sage">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-[#00B67A]" aria-hidden="true" />
-                                                {card.tag}
-                                            </span>
-                                            <span className="font-mono text-[11px] text-ink-muted">
-                                                {card.step} / 04
-                                            </span>
-                                        </div>
+                        <div
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                            onMouseLeave={() => setActiveStandardIdx(1)}
+                        >
+                            {visibleStandards.map((card, idx) => {
+                                const isHighlighted = activeStandardIdx === idx;
+                                const PracticeIcon =
+                                    card.iconKey === 'design'
+                                        ? Layers
+                                        : SERVICE_ICONS[card.iconKey] || Code2;
 
-                                        <p className="text-sm text-ink-secondary leading-relaxed">
-                                            &ldquo;{card.statement}&rdquo;
-                                        </p>
-                                    </div>
+                                return (
+                                    <div
+                                        key={card.step}
+                                        onMouseEnter={() => setActiveStandardIdx(idx)}
+                                        className={`relative rounded-[24px] p-7 sm:p-8 flex flex-col justify-between min-h-[290px] transition-transform duration-300 ${
+                                            isHighlighted
+                                                ? '-translate-y-1'
+                                                : 'bg-[#F9FAF8] border border-[#F0F2EF]'
+                                        }`}
+                                    >
+                                        <AnimatedRimOverlay
+                                            layoutId="standards-card-rim"
+                                            active={isHighlighted}
+                                            reducedMotion={prefersReducedMotion}
+                                        />
 
-                                    <div className="mt-7 pt-4 border-t border-line flex items-center gap-3">
-                                        <div className="relative w-10 h-10 rounded-full overflow-hidden border border-line bg-white shrink-0">
-                                            <Image
-                                                src={card.avatar}
-                                                alt={card.owner}
-                                                fill
-                                                sizes="40px"
-                                                className="object-cover object-top"
-                                            />
-                                        </div>
+                                        <div className="relative z-10">
+                                            {/* Clean 5-pillar soft-sage indicator row matching Image 1's visual cadence */}
+                                            <div className="flex items-center gap-1.5 mb-6" aria-hidden="true">
+                                                {[0, 1, 2, 3, 4].map((dot) => (
+                                                    <span
+                                                        key={dot}
+                                                        className={`w-4 h-4 rounded-[4px] flex items-center justify-center ${
+                                                            dot < 4
+                                                                ? 'bg-[#9BB08E] text-white'
+                                                                : 'border border-[#9BB08E] text-[#9BB08E]'
+                                                        }`}
+                                                    >
+                                                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                                                    </span>
+                                                ))}
+                                            </div>
 
-                                        <div className="min-w-0">
-                                            <p className="font-heading text-xs sm:text-sm font-semibold text-forest truncate">
-                                                {card.owner}
+                                            <p className="text-sm sm:text-[14.5px] text-[#455048] leading-[1.68]">
+                                                &ldquo;{card.statement}&rdquo;
                                             </p>
-                                            <p className="text-[11px] text-ink-muted truncate">
-                                                {card.role}
-                                            </p>
+                                        </div>
+
+                                        <div className="relative z-10 mt-8 flex items-center gap-3.5">
+                                            <div className="w-11 h-11 rounded-full bg-[#E5EFE0] border border-[#D4E3CC] text-forest flex items-center justify-center shrink-0">
+                                                <PracticeIcon className="w-5 h-5" aria-hidden="true" />
+                                            </div>
+
+                                            <div className="min-w-0">
+                                                <p className="font-heading text-sm font-semibold text-[#0D1410] truncate">
+                                                    {card.owner}
+                                                </p>
+                                                <p className="text-xs text-ink-muted truncate mt-0.5">
+                                                    {card.role}
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
 
-                        <div className="mt-7 flex items-center justify-end gap-2.5">
+                        {/* Carousel Controls Matching Image 1 */}
+                        <div className="mt-8 flex items-center justify-end gap-3">
                             <button
                                 type="button"
                                 onClick={handlePrevStandard}
                                 aria-label="Show previous engineering standard"
-                                className="w-10 h-10 rounded-full border border-line bg-white hover:bg-surface-muted text-forest flex items-center justify-center transition-colors"
+                                className="w-10 h-10 rounded-full bg-[#F4F5F3] hover:bg-[#E7ECE5] text-ink-muted hover:text-forest flex items-center justify-center transition-colors"
                             >
-                                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                             </button>
                             <button
                                 type="button"
                                 onClick={handleNextStandard}
                                 aria-label="Show next engineering standard"
-                                className="w-10 h-10 rounded-full bg-forest hover:bg-sage text-white flex items-center justify-center transition-colors shadow-soft"
+                                className="w-10 h-10 rounded-full bg-[#0A0F0C] hover:bg-sage text-white flex items-center justify-center transition-colors shadow-soft"
                             >
-                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                <ChevronRight className="w-4 h-4" aria-hidden="true" />
                             </button>
                         </div>
                     </div>
                 </section>
 
                 {/* ============================================================
-                    8. BLOG — INSIGHTS & UPDATES (Clean Copy + Cursor-Following Pill)
+                    8. BLOG — INSIGHTS & UPDATES (Clean Copy & Photos, No Read More Pill)
                 ============================================================ */}
                 <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[3rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
-                                <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-3.5 sm:mr-4">
+                            <h2 className="font-heading text-[2.2rem] sm:text-[3rem] lg:text-[3.35rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
+                                <span className="inline-block text-xs sm:text-[15px] font-normal text-ink-muted tracking-normal align-middle mr-3.5 sm:mr-5">
                                     Blog
                                 </span>
                                 Insights &amp; Updates
@@ -941,7 +919,7 @@ export default function Home() {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            {recentInsights.map((article, idx) => {
+                            {recentInsights.map((article) => {
                                 const meta = INSIGHT_CARD_META[article.slug] || {
                                     thumb: '/images/editorial/blog-rag-ai.jpg',
                                     shortTitle: article.title,
@@ -971,20 +949,15 @@ export default function Home() {
                                             </p>
                                         </div>
 
-                                        <InsightMagneticPhoto
-                                            src={meta.thumb}
-                                            alt={article.title}
-                                            showRestingPill={hoveredBlogSlug === null && idx === 0}
-                                            onHoverChange={(isOver) =>
-                                                setHoveredBlogSlug((prev) =>
-                                                    isOver
-                                                        ? article.slug
-                                                        : prev === article.slug
-                                                        ? null
-                                                        : prev
-                                                )
-                                            }
-                                        />
+                                        <div className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden border border-line bg-surface-muted shadow-soft">
+                                            <Image
+                                                src={meta.thumb}
+                                                alt={article.title}
+                                                fill
+                                                sizes="(max-width: 768px) 100vw, 33vw"
+                                                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                            />
+                                        </div>
                                     </Link>
                                 );
                             })}
