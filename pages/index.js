@@ -7,11 +7,14 @@ import {
     ArrowLeft,
     ArrowRight,
     Calendar,
+    Check,
+    CheckCircle2,
     ChevronDown,
     Cloud,
     Code2,
     Cpu,
     Plus,
+    Rocket,
     ShieldCheck,
     Workflow,
 } from 'lucide-react';
@@ -29,6 +32,12 @@ const SERVICE_ICONS = {
     cloud: Cloud,
 };
 
+const HERO_AVATARS = [
+    { src: '/images/avatars/avatar-1.webp', alt: 'Codiora Tech software engineer' },
+    { src: '/images/avatars/avatar-2.webp', alt: 'Codiora Tech AI engineer' },
+    { src: '/images/avatars/avatar-3.webp', alt: 'Codiora Tech cloud architect' },
+];
+
 const STACK_STRIP = [
     'Next.js',
     'React',
@@ -42,15 +51,15 @@ const STACK_STRIP = [
 const HIGHLIGHTS = [
     {
         value: '04',
-        label: 'Core engineering practices',
+        label: 'Core Engineering Practices',
     },
     {
         value: '08',
-        label: 'Structured delivery stages',
+        label: 'Structured Delivery Stages',
     },
     {
         value: '100%',
-        label: 'Client source code ownership',
+        label: 'Client Source Code Ownership',
     },
 ];
 
@@ -58,22 +67,22 @@ const WHY_ITEMS = [
     {
         title: 'Tailored Solutions',
         description:
-            'We do not force businesses into one-size-fits-all templates. Every software platform, API, and AI workflow is architected around your real operational requirements.',
+            'We do not believe in one-size-fits-all templates. Every software platform, API, and AI workflow is customized around your unique business goals, workflows, and technical challenges.',
     },
     {
         title: 'Scalable & Future-Ready',
         description:
-            'Built on proven open-source foundations—React, Next.js, Node.js, Python, PostgreSQL, and Docker—so your system evolves cleanly without vendor lock-in.',
+            'Built on proven open-source foundations—React, Next.js, Node.js, Python, PostgreSQL, and Docker—so your digital systems evolve cleanly without vendor lock-in.',
     },
     {
-        title: 'Practical AI Integration',
+        title: 'Client-Centric Approach',
         description:
-            'We advise honestly on when standard deterministic software, RAG-grounded LLMs, or custom ML best fits the problem—paired with clear human oversight.',
+            'Direct collaboration with the engineers architecting your software, backed by written technical specs, transparent milestones, and live staging walkthroughs.',
     },
     {
-        title: 'Security & Accessibility First',
+        title: 'Security & Compliance First',
         description:
-            'Input validation, rate limiting, environment secret hygiene, responsive ergonomics, and WCAG-conscious accessibility are built in from day one.',
+            'Strict input validation, rate limiting, secret hygiene, responsive ergonomics, and WCAG-conscious accessibility are engineered in from day one.',
     },
 ];
 
@@ -82,151 +91,45 @@ const ENGINEERING_STANDARDS = [
         step: '01',
         tag: 'Architecture & Maintainability',
         statement:
-            'Every system starts with clear data models, modular interfaces, and readable codebases—so your internal engineers can extend the product cleanly long after launch.',
+            'Every platform starts with clean data models, modular interfaces, and readable codebases—so your internal engineers can extend the system cleanly long after launch.',
         owner: 'Software Engineering Practice',
         role: 'Full-Stack & SaaS Systems',
-        iconKey: 'code',
+        avatar: '/images/avatars/avatar-1.webp',
     },
     {
         step: '02',
-        tag: 'Founder-Led Technical Oversight',
+        tag: 'Grounded AI & Automation',
         statement:
-            'You collaborate directly with the engineers making architectural decisions—backed by written technical specs, staging links, and clear milestone reviews.',
-        owner: SITE_CONFIG.founder.name,
-        role: `${SITE_CONFIG.founder.role} · ${SITE_CONFIG.name}`,
-        iconKey: 'shield',
-        useFounderPhoto: true,
+            'We apply LLMs, RAG retrieval pipelines, and intelligent agents where they create genuine operational leverage—paired with validation, fallbacks, and human oversight.',
+        owner: 'Applied AI Practice',
+        role: 'LLM & Workflow Engineering',
+        avatar: '/images/avatars/avatar-2.webp',
     },
     {
         step: '03',
-        tag: 'Grounded AI & Human Oversight',
+        tag: 'Direct Engineering Oversight',
         statement:
-            'We apply LLMs, retrieval pipelines, and workflow agents only where they solve real bottlenecks—paired with schema validation, fallbacks, and transparent boundaries.',
-        owner: 'AI Engineering Practice',
-        role: 'Applied AI & Automation',
-        iconKey: 'cpu',
+            'You collaborate directly with the technical leads making architectural decisions—backed by written engineering specs, staging links, and transparent sprint delivery.',
+        owner: SITE_CONFIG.founder.name,
+        role: `${SITE_CONFIG.founder.role} · ${SITE_CONFIG.name}`,
+        avatar: SITE_CONFIG.founder.photo,
     },
     {
         step: '04',
         tag: 'Security & Full Code Ownership',
         statement:
-            'Strict server-side validation, environment secret hygiene, reproducible containers, and complete repository ownership are standard defaults—never paid add-ons.',
+            'Server-side validation, reproducible Docker deployments, security headers, and full repository ownership are built-in engineering defaults—never paid add-ons.',
         owner: 'Cloud & Delivery Practice',
         role: 'Infrastructure & Reliability',
-        iconKey: 'cloud',
+        avatar: '/images/avatars/avatar-3.webp',
     },
 ];
 
-function InsightEditorialThumb({ article, featured = false }) {
-    const isDark = article.accent === 'forest';
-    const isSage = article.accent === 'sage';
-
-    return (
-        <div
-            className={`relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border transition-all duration-300 ${
-                isDark
-                    ? 'bg-gradient-to-br from-[#17221B] via-[#26382C] to-[#4E6552] border-forest/20'
-                    : isSage
-                    ? 'bg-gradient-to-br from-[#536854] via-[#6F886C] to-[#B7CFA6] border-[#C5D8B7]'
-                    : 'bg-gradient-to-br from-[#2B3B31] via-[#4A5E50] to-[#879E7B] border-line'
-            }`}
-        >
-            {/* Clean architectural diagram artwork unique to each verified article */}
-            <svg
-                viewBox="0 0 400 250"
-                fill="none"
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full opacity-75 transition-transform duration-500 ease-out group-hover:scale-105"
-            >
-                <defs>
-                    <pattern
-                        id={`home-insight-grid-${article.slug}`}
-                        width="28"
-                        height="28"
-                        patternUnits="userSpaceOnUse"
-                    >
-                        <path
-                            d="M 28 0 L 0 0 0 28"
-                            fill="none"
-                            stroke="rgba(255,255,255,0.12)"
-                            strokeWidth="0.8"
-                        />
-                    </pattern>
-                </defs>
-                <rect width="400" height="250" fill={`url(#home-insight-grid-${article.slug})`} />
-
-                {article.slug === 'advanced-rag' && (
-                    <>
-                        <rect x="42" y="64" width="84" height="44" rx="10" stroke="rgba(255,255,255,0.55)" strokeWidth="1.4" />
-                        <rect x="158" y="64" width="84" height="44" rx="10" stroke="rgba(205,230,181,0.9)" strokeWidth="1.6" />
-                        <rect x="274" y="64" width="84" height="44" rx="10" stroke="rgba(255,255,255,0.55)" strokeWidth="1.4" />
-                        <path d="M126 86H158M242 86H274" stroke="#CDE6B5" strokeWidth="1.6" />
-                        <rect x="116" y="146" width="168" height="46" rx="12" stroke="rgba(255,255,255,0.45)" strokeWidth="1.3" strokeDasharray="4 4" />
-                        <path d="M200 108V146" stroke="#CDE6B5" strokeWidth="1.5" />
-                        <circle cx="158" cy="86" r="3.5" fill="#CDE6B5" />
-                        <circle cx="242" cy="86" r="3.5" fill="#CDE6B5" />
-                        <circle cx="200" cy="146" r="4" fill="#CDE6B5" />
-                    </>
-                )}
-
-                {article.slug === 'scaling-websockets' && (
-                    <>
-                        <circle cx="200" cy="125" r="68" stroke="rgba(255,255,255,0.28)" strokeWidth="1.3" />
-                        <circle cx="200" cy="125" r="38" stroke="rgba(205,230,181,0.75)" strokeWidth="1.5" strokeDasharray="5 5" />
-                        <line x1="78" y1="125" x2="322" y2="125" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" />
-                        <line x1="200" y1="36" x2="200" y2="214" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" />
-                        <circle cx="200" cy="125" r="6" fill="#CDE6B5" />
-                        <circle cx="132" cy="125" r="4" fill="#FFFFFF" />
-                        <circle cx="268" cy="125" r="4" fill="#FFFFFF" />
-                        <circle cx="200" cy="57" r="4" fill="#FFFFFF" />
-                        <circle cx="200" cy="193" r="4" fill="#FFFFFF" />
-                    </>
-                )}
-
-                {article.slug !== 'advanced-rag' && article.slug !== 'scaling-websockets' && (
-                    <>
-                        <rect x="64" y="48" width="272" height="154" rx="16" stroke="rgba(255,255,255,0.45)" strokeWidth="1.4" />
-                        <line x1="64" y1="84" x2="336" y2="84" stroke="rgba(255,255,255,0.25)" strokeWidth="1.1" />
-                        <circle cx="88" cy="66" r="4" fill="#CDE6B5" />
-                        <circle cx="104" cy="66" r="4" fill="rgba(255,255,255,0.45)" />
-                        <rect x="92" y="106" width="96" height="72" rx="10" stroke="rgba(205,230,181,0.8)" strokeWidth="1.4" />
-                        <rect x="208" y="106" width="100" height="30" rx="8" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
-                        <rect x="208" y="148" width="100" height="30" rx="8" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
-                    </>
-                )}
-            </svg>
-
-            {/* Category + Read time metadata top corners */}
-            <div className="relative z-10 h-full p-4 flex flex-col justify-between">
-                <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-forest/45 border border-white/20 backdrop-blur-sm text-[10px] font-semibold text-white">
-                        {article.category}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-forest/45 border border-white/20 backdrop-blur-sm text-[10px] font-medium text-white/90">
-                        {article.readTime}
-                    </span>
-                </div>
-
-                {/* Centered Read More floating pill matching Truvista blog card */}
-                <div className="flex justify-center">
-                    <span
-                        className={`inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 shadow-soft ${
-                            featured
-                                ? 'bg-white text-forest group-hover:bg-[#CDE6B5]'
-                                : 'bg-white/90 text-forest opacity-90 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 group-hover:bg-[#CDE6B5]'
-                        }`}
-                    >
-                        Read More
-                    </span>
-                </div>
-
-                <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/75">
-                    Codiora Tech · Engineering Note
-                </div>
-            </div>
-        </div>
-    );
-}
+const INSIGHT_THUMBNAILS = {
+    'advanced-rag': '/images/editorial/blog-rag-ai.jpg',
+    'scaling-websockets': '/images/editorial/blog-cloud-systems.jpg',
+    'redux-vs-zustand': '/images/editorial/blog-modern-react.jpg',
+};
 
 export default function Home() {
     const coreServices = getCoreServices();
@@ -255,94 +158,99 @@ export default function Home() {
         <>
             <SEO
                 title="Codiora Tech | Software Development & AI Engineering"
-                description="Codiora Tech helps businesses turn complex ideas into custom software platforms, intelligent AI solutions, business automation, and scalable cloud systems."
+                description="From custom software to intelligent AI systems, Codiora Tech delivers scalable software development, AI engineering, business automation, and cloud infrastructure."
                 canonicalPath="/"
             />
 
             <div className="bg-white text-forest">
                 {/* ============================================================
-                    1. FRAMED SOFT-SAGE EDITORIAL HERO (Desktop + Mobile Match)
-                       Integrated transparent Navbar floats inside the top edge.
+                    1. FRAMED SOFT-SAGE EDITORIAL HERO (Exact Reference Match)
                 ============================================================ */}
                 <section className="bg-white sm:pt-3 sm:px-4 lg:px-6 pb-3">
                     <div className="max-w-[1380px] mx-auto">
-                        <div className="relative overflow-hidden rounded-b-[28px] sm:rounded-[32px] min-h-[580px] sm:min-h-[640px] lg:min-h-[690px] flex flex-col justify-between pt-24 sm:pt-28 pb-9 sm:pb-12 lg:pb-14 px-5 sm:px-10 lg:px-14 text-white bg-gradient-to-br from-[#506451] via-[#71886C] to-[#BBD2AC] shadow-card">
-                            {/* Subtle organic light diffusion matching reference */}
+                        <div className="relative overflow-hidden rounded-b-[28px] sm:rounded-[32px] min-h-[590px] sm:min-h-[650px] lg:min-h-[710px] flex flex-col justify-between pt-24 sm:pt-28 pb-9 sm:pb-12 lg:pb-16 px-5 sm:px-10 lg:px-14 text-white bg-gradient-to-br from-[#61735F] via-[#7E9279] to-[#C6DAC0] shadow-card">
+                            {/* Soft sunlit atmospheric diffusion matching reference */}
                             <div
-                                className="absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#DCF0C8]/45 blur-3xl pointer-events-none"
+                                className="absolute -bottom-24 -right-20 w-[480px] h-[480px] rounded-full bg-[#E3F2D6]/55 blur-3xl pointer-events-none"
                                 aria-hidden="true"
                             />
                             <div
-                                className="absolute -top-24 -left-24 w-[380px] h-[380px] rounded-full bg-[#1E2E22]/50 blur-3xl pointer-events-none"
+                                className="absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#3C4E3C]/50 blur-3xl pointer-events-none"
                                 aria-hidden="true"
                             />
 
-                            {/* Upper Row: Right-aligned editorial intro + twin pill CTAs */}
-                            <div className="relative z-10 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pt-3 sm:pt-6">
-                                <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-forest/30 border border-white/20 backdrop-blur-sm text-xs font-medium text-white/95 whitespace-nowrap">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-lime-brand shrink-0" aria-hidden="true" />
-                                    <span>Software &amp; AI Engineering · Dhaka</span>
-                                </div>
-
-                                <div className="max-w-sm lg:pt-2">
-                                    <p className="text-sm sm:text-[15px] text-white/95 leading-relaxed font-normal">
-                                        Codiora Tech helps businesses turn complex ideas into powerful software, intelligent AI solutions, and scalable digital experiences.
+                            {/* Upper Row: Clean airy left space + Right-aligned pitch & twin pills */}
+                            <div className="relative z-10 flex justify-start lg:justify-end pt-4 sm:pt-8 lg:pr-10">
+                                <div className="max-w-[360px]">
+                                    <p className="text-sm sm:text-[15px] text-white/95 leading-[1.6] font-normal">
+                                        From custom software to intelligent AI integration, our engineering team delivers reliable digital solutions that evolve with your business needs.
                                     </p>
 
-                                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                                    <div className="mt-6 flex flex-wrap items-center gap-3">
                                         <Link
                                             href="/contact"
-                                            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#CDE6B5] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors shadow-soft"
+                                            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors shadow-soft"
                                         >
-                                            Start a Project
+                                            Get Started
                                         </Link>
                                         <Link
-                                            href="/portfolio"
-                                            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest/20 hover:bg-forest/35 text-white border border-white/35 backdrop-blur-sm text-xs sm:text-sm font-medium transition-colors"
+                                            href="/services"
+                                            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-forest/15 hover:bg-forest/30 text-white border border-white/60 backdrop-blur-sm text-xs sm:text-sm font-medium transition-colors"
                                         >
-                                            Explore Our Work
+                                            Learn More
                                         </Link>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Lower Row: Mobile scroll button right-aligned above H1; Desktop H1 left + scroll circle right */}
+                            {/* Lower Row: Monumental Headline + Inline Arrow + Portrait Avatars + Scroll Circle */}
                             <div className="relative z-10 mt-10 sm:mt-16 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-                                {/* Mobile right-aligned scroll circle matching mobile Truvista layout */}
+                                {/* Mobile right-aligned scroll circle */}
                                 <div className="flex justify-end sm:hidden">
                                     <a
                                         href="#about-overview"
                                         aria-label="Scroll to About Codiora Tech"
-                                        className="w-14 h-14 rounded-full border border-white/55 bg-forest/20 hover:bg-forest/35 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300"
+                                        className="w-14 h-14 rounded-full border-2 border-white/80 bg-white/15 hover:bg-white/25 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300"
                                     >
-                                        <ArrowDown className="w-5 h-5 stroke-[1.5]" aria-hidden="true" />
+                                        <ArrowDown className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
                                     </a>
                                 </div>
 
-                                <div className="max-w-2xl">
-                                    <h1 className="font-heading text-[2.15rem] sm:text-5xl lg:text-[3.75rem] font-medium tracking-[-0.03em] leading-[1.08] text-white">
-                                        We build digital products
-                                        <br className="hidden sm:inline" /> for a more intelligent
-                                        <span className="mt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                                <div className="max-w-3xl">
+                                    <h1 className="font-heading text-[2.3rem] sm:text-[3.35rem] lg:text-[4.35rem] font-medium tracking-[-0.03em] leading-[1.06] text-white">
+                                        Drive Growth with
+                                        <br />
+                                        Scalable, Smart AI
+                                        <span className="mt-2 sm:mt-3 flex flex-wrap items-center gap-3 sm:gap-4">
                                             <ArrowRight
-                                                className="w-7 h-7 sm:w-11 sm:h-11 text-white/95 stroke-[1.75]"
+                                                className="w-8 h-8 sm:w-11 sm:h-11 lg:w-14 lg:h-14 text-white stroke-[1.75] shrink-0"
                                                 aria-hidden="true"
                                             />
-                                            <span>world.</span>
-                                            <span className="inline-flex items-center -space-x-2 ml-0.5">
-                                                {[Code2, Cpu, Workflow, Cloud].map((Icon, idx) => (
+                                            <span>Solutions</span>
+                                            {/* Real circular team avatars + black "+" circle matching Image 1 */}
+                                            <span className="inline-flex items-center -space-x-2.5 ml-1">
+                                                {HERO_AVATARS.map((avatar) => (
                                                     <span
-                                                        key={idx}
-                                                        className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border-2 border-[#7C9376] ${
-                                                            idx === 3
-                                                                ? 'bg-forest text-lime-brand'
-                                                                : 'bg-white/95 text-forest'
-                                                        }`}
-                                                        aria-hidden="true"
+                                                        key={avatar.src}
+                                                        className="relative w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full overflow-hidden border-2 border-white bg-surface-muted shadow-soft shrink-0"
                                                     >
-                                                        <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                                        <Image
+                                                            src={avatar.src}
+                                                            alt={avatar.alt}
+                                                            fill
+                                                            priority
+                                                            sizes="48px"
+                                                            className="object-cover object-top"
+                                                        />
                                                     </span>
                                                 ))}
+                                                <Link
+                                                    href="/contact"
+                                                    aria-label="Start a project with Codiora Tech"
+                                                    className="relative w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-[#0E1410] hover:bg-forest-muted text-white border-2 border-white flex items-center justify-center shadow-soft transition-transform hover:scale-105 shrink-0"
+                                                >
+                                                    <Plus className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2]" aria-hidden="true" />
+                                                </Link>
                                             </span>
                                         </span>
                                     </h1>
@@ -351,10 +259,10 @@ export default function Home() {
                                 <a
                                     href="#about-overview"
                                     aria-label="Scroll to About Codiora Tech"
-                                    className="hidden sm:flex w-16 h-16 lg:w-20 lg:h-20 rounded-full border border-white/55 bg-forest/20 hover:bg-forest/35 backdrop-blur-sm items-center justify-center text-white transition-all duration-300 shrink-0 group"
+                                    className="hidden sm:flex sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full border-2 border-white/80 bg-white/15 hover:bg-white/25 backdrop-blur-sm items-center justify-center text-white transition-all duration-300 shrink-0 group lg:mr-6"
                                 >
                                     <ArrowDown
-                                        className="w-5 h-5 lg:w-6 lg:h-6 stroke-[1.5] transition-transform duration-300 group-hover:translate-y-1"
+                                        className="w-6 h-6 lg:w-7 lg:h-7 stroke-[1.75] transition-transform duration-300 group-hover:translate-y-1"
                                         aria-hidden="true"
                                     />
                                 </a>
@@ -364,7 +272,7 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    2. CORE TECHNOLOGY STRIP (Clean Horizontal Bar)
+                    2. CORE TECHNOLOGY STRIP
                 ============================================================ */}
                 <section
                     aria-label="Core engineering technologies"
@@ -383,135 +291,182 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    3. ABOUT US — ASYMMETRIC SPLIT + 3 DISPLAY PILLARS
+                    3. ABOUT US — EXACT LAYERED PORTRAIT UI + MONUMENTAL NUMBERS
                 ============================================================ */}
                 <section id="about-overview" className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
-                    <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-                        {/* Left Copy */}
+                    <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+                        {/* Left Editorial Copy matching Image 2 */}
                         <div className="lg:col-span-6">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-forest">
-                                <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-7">
+                            <h2 className="font-heading text-[2.15rem] sm:text-[2.95rem] lg:text-[3.35rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
+                                <span className="inline-block text-xs sm:text-[15px] font-normal text-ink-muted tracking-normal align-middle mr-6 sm:mr-14">
                                     About Us
                                 </span>
-                                Driven by Engineering. Built for Real Business.
+                                Driven by Innovation. Powered by People.
                             </h2>
 
-                            <p className="mt-5 text-sm sm:text-base text-ink-muted leading-relaxed max-w-lg">
-                                Codiora Tech is a software development and AI engineering company based in Dhaka, Bangladesh. We help startups, product teams, and growing businesses turn complex requirements into dependable web platforms, grounded AI systems, and scalable cloud infrastructure.
+                            <p className="mt-6 text-sm sm:text-[15px] text-ink-muted leading-[1.7] max-w-lg">
+                                Combining hands-on expertise in custom software, applied AI, and scalable cloud architecture, we empower ambitious businesses to adapt to changing technologies, automate operations, and build resilient digital products.
                             </p>
 
-                            <div className="mt-7">
+                            <div className="mt-8">
                                 <Link
                                     href="/about"
-                                    className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#CDE6B5] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                    className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
                                 >
                                     Learn More
                                 </Link>
                             </div>
                         </div>
 
-                        {/* Right Framed Founder & Capability Composition */}
+                        {/* Right Portrait Card with Exact Layered Floating UI (Image 2 Match) */}
                         <div className="lg:col-span-6">
-                            <div className="relative rounded-[24px] sm:rounded-[26px] bg-[#DFECD6] border border-[#D1E2C5] p-5 sm:p-7 overflow-hidden grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
-                                <div
-                                    className="absolute -top-16 -right-12 w-72 h-72 rounded-full bg-white/45 blur-3xl pointer-events-none"
-                                    aria-hidden="true"
-                                />
+                            <div className="relative max-w-[500px] mx-auto lg:ml-auto lg:mr-0 sm:pl-16 pt-2">
+                                {/* Main Seamless Sage-Backdrop Studio Portrait Card */}
+                                <div className="relative aspect-[1/1.02] w-full rounded-[28px] overflow-hidden bg-[#CFE5C0] shadow-soft">
+                                    <Image
+                                        src="/images/editorial/about-portrait.jpg"
+                                        alt="Software architecture specialist representing Codiora Tech's engineering team"
+                                        fill
+                                        priority
+                                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 55vw, 440px"
+                                        className="object-cover object-top"
+                                    />
 
-                                {/* Prominent Framed Portrait (Top on mobile, Right on desktop) */}
-                                <div className="relative z-10 order-1 sm:order-2 sm:col-span-7">
-                                    <div className="relative aspect-[4/4.4] sm:aspect-[4/4.6] w-full rounded-[20px] sm:rounded-[22px] overflow-hidden bg-surface-muted border-2 border-white/85 shadow-card">
-                                        <Image
-                                            src={SITE_CONFIG.founder.photo}
-                                            alt={`${SITE_CONFIG.founder.name}, ${SITE_CONFIG.founder.role} of ${SITE_CONFIG.name}`}
-                                            fill
-                                            priority
-                                            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 55vw, 340px"
-                                            className="object-cover object-top"
-                                        />
-                                        <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/95 backdrop-blur-sm border border-line px-3.5 py-2.5 shadow-soft">
-                                            <p className="font-heading text-xs sm:text-sm font-bold text-forest leading-tight">
-                                                {SITE_CONFIG.founder.name}
-                                            </p>
-                                            <p className="text-[11px] text-ink-muted mt-0.5">
-                                                {SITE_CONFIG.founder.role} · {SITE_CONFIG.name}
-                                            </p>
-                                        </div>
+                                    {/* 3 Overlapping Angled White Capability Pills over Lower Chest (Exact Image 2 Detail) */}
+                                    <div
+                                        className="absolute inset-x-3 bottom-5 sm:bottom-7 z-20 flex flex-col items-center pointer-events-none select-none"
+                                        aria-hidden="true"
+                                    >
+                                        <span className="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white text-[#17221B] text-[11px] sm:text-xs font-medium shadow-card border border-line/70 -rotate-1 z-30">
+                                            AI Engineering
+                                        </span>
+                                        <span className="mt-0.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white text-[#17221B] text-[11px] sm:text-xs font-medium shadow-card border border-line/70 -rotate-3 z-20">
+                                            Software Architecture
+                                        </span>
+                                        <span className="mt-0.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white text-[#17221B] text-[11px] sm:text-xs font-medium shadow-card border border-line/70 rotate-3 z-10">
+                                            Cloud &amp; Automation
+                                        </span>
                                     </div>
                                 </div>
 
-                                {/* Floating Engineering-Led Badges (Bottom on mobile, Left on desktop) */}
-                                <div className="relative z-10 order-2 sm:order-1 sm:col-span-5 flex flex-col justify-between h-full gap-4 py-1">
-                                    <div className="space-y-3">
-                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-forest text-xs font-medium shadow-soft border border-line">
-                                            <ShieldCheck className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
-                                            Engineering-Led
+                                {/* Top-Left Floating "Growth" Pill Overlapping Card Border */}
+                                <div className="absolute top-6 left-3 sm:left-8 z-30 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-forest text-xs font-medium shadow-elevated border border-line/80">
+                                    <Rocket className="w-3.5 h-3.5 text-forest" aria-hidden="true" />
+                                    <span>Growth</span>
+                                </div>
+
+                                {/* Tilted Floating Card Overlapping Left Edge of Portrait (Desktop & Tablet) */}
+                                <div className="hidden sm:block absolute top-[26%] left-0 z-30 w-[196px] -rotate-2 rounded-[20px] bg-white/95 backdrop-blur-md border border-line p-4 shadow-elevated">
+                                    {/* 5 Crisp Emerald Capability Check Tiles matching Image 2's Top Bar */}
+                                    <div className="grid grid-cols-5 gap-1 mb-3.5" aria-hidden="true">
+                                        {[0, 1, 2, 3, 4].map((tile) => (
+                                            <span
+                                                key={tile}
+                                                className="h-6 rounded-[4px] bg-[#00B67A] text-white flex items-center justify-center"
+                                            >
+                                                <Check className="w-3.5 h-3.5 stroke-[3]" />
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    {/* Overlapping Team Avatars + Black "+" Circle */}
+                                    <div className="flex items-center -space-x-2 mb-3.5">
+                                        {HERO_AVATARS.map((avatar) => (
+                                            <span
+                                                key={`card-${avatar.src}`}
+                                                className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-white bg-surface-muted shrink-0"
+                                            >
+                                                <Image
+                                                    src={avatar.src}
+                                                    alt=""
+                                                    fill
+                                                    sizes="32px"
+                                                    className="object-cover object-top"
+                                                />
+                                            </span>
+                                        ))}
+                                        <span
+                                            className="relative w-8 h-8 rounded-full bg-[#0E1410] text-white border-2 border-white flex items-center justify-center shrink-0"
+                                            aria-hidden="true"
+                                        >
+                                            <Plus className="w-3.5 h-3.5" />
                                         </span>
+                                    </div>
 
-                                        <div className="bg-white/95 backdrop-blur-sm border border-line rounded-2xl p-4 shadow-soft">
-                                            <div className="flex items-center -space-x-1.5 mb-2.5">
-                                                {[Code2, Cpu, Workflow, Cloud].map((Icon, idx) => (
-                                                    <span
-                                                        key={idx}
-                                                        className={`w-7 h-7 rounded-full flex items-center justify-center border-2 border-white ${
-                                                            idx === 3
-                                                                ? 'bg-forest text-lime-brand'
-                                                                : 'bg-[#E3EEDB] text-forest'
-                                                        }`}
-                                                        aria-hidden="true"
-                                                    >
-                                                        <Icon className="w-3.5 h-3.5" />
-                                                    </span>
-                                                ))}
-                                            </div>
-                                            <p className="text-xs font-semibold text-forest">
-                                                Direct Engineering Access
-                                            </p>
-                                            <p className="text-[11px] text-ink-muted mt-0.5 leading-snug">
-                                                Work directly with the engineers designing and shipping your platform from Dhaka.
-                                            </p>
+                                    {/* Clean Verified Engineering Footer */}
+                                    <div className="pt-2.5 border-t border-line flex items-center justify-between gap-2 text-[11px]">
+                                        <div className="flex items-center gap-1.5 min-w-0">
+                                            <ShieldCheck className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
+                                            <span className="font-bold text-forest">100%</span>
+                                            <span className="text-ink-muted truncate">Code Owned</span>
                                         </div>
+                                        <CheckCircle2 className="w-3.5 h-3.5 text-[#00B67A] shrink-0" aria-hidden="true" />
                                     </div>
+                                </div>
 
-                                    <div className="flex flex-wrap sm:flex-col items-start gap-2">
-                                        {['Software Architecture', 'Applied AI & RAG', 'Cloud Infrastructure'].map(
-                                            (pill, idx) => (
-                                                <span
-                                                    key={pill}
-                                                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium shadow-soft border ${
-                                                        idx === 1
-                                                            ? 'bg-forest text-white border-forest sm:translate-x-2'
-                                                            : 'bg-white text-forest border-line'
-                                                    }`}
-                                                >
-                                                    {pill}
-                                                </span>
-                                            )
-                                        )}
+                                {/* Compact Mobile Floating Card (Zero overflow on 320px–639px) */}
+                                <div className="sm:hidden absolute top-16 left-3 z-30 rounded-2xl bg-white/95 backdrop-blur-md border border-line px-3 py-2.5 shadow-elevated max-w-[152px]">
+                                    <div className="grid grid-cols-5 gap-1 mb-2" aria-hidden="true">
+                                        {[0, 1, 2, 3, 4].map((tile) => (
+                                            <span
+                                                key={`mob-${tile}`}
+                                                className="h-4 rounded-[3px] bg-[#00B67A] text-white flex items-center justify-center"
+                                            >
+                                                <Check className="w-2.5 h-2.5 stroke-[3]" />
+                                            </span>
+                                        ))}
                                     </div>
+                                    <div className="flex items-center -space-x-1.5 mb-2">
+                                        {HERO_AVATARS.map((avatar) => (
+                                            <span
+                                                key={`mob-av-${avatar.src}`}
+                                                className="relative w-6 h-6 rounded-full overflow-hidden border border-white bg-surface-muted shrink-0"
+                                            >
+                                                <Image
+                                                    src={avatar.src}
+                                                    alt=""
+                                                    fill
+                                                    sizes="24px"
+                                                    className="object-cover object-top"
+                                                />
+                                            </span>
+                                        ))}
+                                        <span
+                                            className="relative w-6 h-6 rounded-full bg-[#0E1410] text-white border border-white flex items-center justify-center shrink-0"
+                                            aria-hidden="true"
+                                        >
+                                            <Plus className="w-3 h-3" />
+                                        </span>
+                                    </div>
+                                    <p className="text-[10px] font-semibold text-forest flex items-center gap-1">
+                                        <CheckCircle2 className="w-3 h-3 text-[#00B67A] shrink-0" aria-hidden="true" />
+                                        <span>100% Code Owned</span>
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* 3-Column Display Pillars (Vertical divide-y on mobile, Horizontal divide-x on desktop) */}
-                    <div className="max-w-7xl mx-auto mt-14 sm:mt-20 pt-10 sm:pt-14 border-t border-line">
+                    {/* Monumental 3-Column Display Numbers (Matching Image 2's Bold Scale!) */}
+                    <div className="max-w-7xl mx-auto mt-16 sm:mt-24 pt-12 sm:pt-16 border-t border-line">
                         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
                             {HIGHLIGHTS.map((item, idx) => (
                                 <div
                                     key={item.label}
-                                    className={`py-5 md:py-2 ${
+                                    className={`py-7 md:py-4 ${
                                         idx === 0
-                                            ? 'md:pr-10'
+                                            ? 'md:pr-12'
                                             : idx === 1
-                                            ? 'md:px-10'
-                                            : 'md:pl-10'
+                                            ? 'md:px-12'
+                                            : 'md:pl-12'
                                     }`}
                                 >
-                                    <div className="font-heading text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-forest">
+                                    <div className="font-heading text-[4rem] sm:text-[5rem] lg:text-[5.75rem] xl:text-[6.5rem] font-medium tracking-[-0.04em] leading-[0.95] text-[#0B120E]">
                                         {item.value}
                                     </div>
-                                    <p className="mt-2 text-xs sm:text-sm text-ink-muted">{item.label}</p>
+                                    <p className="mt-4 text-sm sm:text-base text-ink-muted font-normal">
+                                        {item.label}
+                                    </p>
                                 </div>
                             ))}
                         </div>
@@ -525,7 +480,7 @@ export default function Home() {
                     <div className="max-w-7xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-11 sm:mb-14">
                             <div className="lg:col-span-7">
-                                <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-forest">
+                                <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
                                     <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-7">
                                         Services
                                     </span>
@@ -583,7 +538,7 @@ export default function Home() {
                         <div className="mt-9 sm:mt-10">
                             <Link
                                 href="/services"
-                                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#CDE6B5] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
                             >
                                 View all
                             </Link>
@@ -592,55 +547,26 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    5. WHY CHOOSE US — VISUAL PANEL + HAIRLINE ACCORDION
+                    5. WHY CHOOSE US — EDITORIAL TEAM PHOTO + HAIRLINE ACCORDION
                 ============================================================ */}
                 <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                     <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-                        {/* Left/Top Visual Panel + Soft Lime Button */}
+                        {/* Left/Top Real Team Collaboration Photo + Soft-Sage Button */}
                         <div className="lg:col-span-6">
-                            <div className="rounded-[24px] overflow-hidden border border-line bg-forest text-white p-6 sm:p-9 relative shadow-card">
-                                <div className="absolute inset-0 dark-grid-bg opacity-55 pointer-events-none" aria-hidden="true" />
-                                <div className="relative z-10 space-y-5 sm:space-y-6">
-                                    <div className="flex items-center justify-between text-xs">
-                                        <span className="inline-flex items-center gap-2 text-lime-brand font-semibold uppercase tracking-[0.14em]">
-                                            <span className="w-2 h-2 rounded-full bg-lime-brand" aria-hidden="true" />
-                                            Engineering Lifecycle
-                                        </span>
-                                        <span className="text-white/60 font-mono">Codiora Tech</span>
-                                    </div>
-
-                                    <h3 className="font-heading text-xl sm:text-3xl font-medium text-white leading-snug">
-                                        Clear architecture, direct communication, and reliable delivery.
-                                    </h3>
-
-                                    <div className="grid grid-cols-2 gap-3 pt-1">
-                                        {[
-                                            { step: '01', name: 'Discover & Plan', note: 'Clear scope & data models' },
-                                            { step: '02', name: 'Design & Build', note: 'Modular web & API code' },
-                                            { step: '03', name: 'AI & Automation', note: 'Grounded & guardrailed' },
-                                            { step: '04', name: 'QA & Deploy', note: 'Tested & maintainable' },
-                                        ].map((item) => (
-                                            <div
-                                                key={item.step}
-                                                className="rounded-2xl bg-white/[0.07] border border-white/12 p-3.5 sm:p-4"
-                                            >
-                                                <span className="font-mono text-[11px] text-lime-brand">
-                                                    {item.step}
-                                                </span>
-                                                <p className="font-heading text-xs sm:text-sm font-semibold text-white mt-1">
-                                                    {item.name}
-                                                </p>
-                                                <p className="text-[11px] sm:text-xs text-white/65 mt-0.5">{item.note}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
+                            <div className="relative aspect-[4/3.1] w-full rounded-[24px] overflow-hidden border border-line bg-surface-muted shadow-soft">
+                                <Image
+                                    src="/images/editorial/why-team.jpg"
+                                    alt="Codiora Tech engineers collaborating on software architecture and AI systems"
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                    className="object-cover"
+                                />
                             </div>
 
-                            <div className="mt-5 sm:mt-6">
+                            <div className="mt-6">
                                 <Link
                                     href="/process"
-                                    className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#CDE6B5] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                    className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
                                 >
                                     Our Process
                                 </Link>
@@ -649,11 +575,11 @@ export default function Home() {
 
                         {/* Right/Bottom Editorial Heading + Hairline Accordion */}
                         <div className="lg:col-span-6 lg:pt-2">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-[-0.025em] leading-[1.12] text-forest mb-8 sm:mb-10">
+                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410] mb-8 sm:mb-10">
                                 <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-7">
                                     Why Choose Us
                                 </span>
-                                Built on Trust, Driven by Engineering
+                                Built on Trust, Driven by Results
                             </h2>
 
                             <div className="divide-y divide-line border-t border-b border-line">
@@ -707,14 +633,14 @@ export default function Home() {
                 <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-11 sm:mb-14">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-forest">
+                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
                                 <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-3.5 sm:mr-4">
                                     Work Showcase
                                 </span>
                                 Case Studies &amp; Engineering Showcases
                             </h2>
                             <p className="mt-4 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                Selected internal prototypes and software showcases illustrating how we build full-stack web apps, RAG assistants, and automation systems.
+                                We build digital products designed for clarity and reliability. Explore selected internal prototypes and software showcases.
                             </p>
                         </div>
 
@@ -752,7 +678,7 @@ export default function Home() {
                         <div className="mt-10 sm:mt-12 text-center">
                             <Link
                                 href="/portfolio"
-                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#CDE6B5] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
                             >
                                 View all
                             </Link>
@@ -761,89 +687,72 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    7. ENGINEERING STANDARDS CAROUSEL (Exact Truvista Row Rhythm)
-                       Zero fabricated client reviews or star ratings — 100% honest
-                       Codiora Tech engineering commitments with prev/next arrows.
+                    7. OUR STANDARDS CAROUSEL (Honest Practice Commitments)
                 ============================================================ */}
                 <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                     <div className="max-w-7xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-11 sm:mb-14">
                             <div className="lg:col-span-7">
-                                <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-forest">
+                                <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
                                     <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-4 sm:mr-7">
                                         Our Standards
                                     </span>
-                                    Commitments That Speak Through Code
+                                    Standards That Speak Through Code
                                 </h2>
                             </div>
                             <div className="lg:col-span-5">
                                 <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                    How our engineering practices keep software delivery transparent, maintainable, and aligned with real business needs.
+                                    How our engineering practices keep modern software delivery transparent, scalable, and aligned with business outcomes.
                                 </p>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            {visibleStandards.map((card) => {
-                                const Icon =
-                                    card.iconKey === 'shield'
-                                        ? ShieldCheck
-                                        : SERVICE_ICONS[card.iconKey] || Code2;
+                            {visibleStandards.map((card) => (
+                                <div
+                                    key={card.step}
+                                    className="rounded-[22px] bg-[#F4F5F2] border border-line p-6 sm:p-7 flex flex-col justify-between min-h-[250px] transition-colors hover:bg-white hover:border-forest/20 hover:shadow-soft"
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between gap-2 mb-5">
+                                            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sage">
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#00B67A]" aria-hidden="true" />
+                                                {card.tag}
+                                            </span>
+                                            <span className="font-mono text-[11px] text-ink-muted">
+                                                {card.step} / 04
+                                            </span>
+                                        </div>
 
-                                return (
-                                    <div
-                                        key={card.step}
-                                        className="rounded-[22px] bg-[#F4F5F2] border border-line p-6 sm:p-7 flex flex-col justify-between min-h-[250px] transition-colors hover:bg-white hover:border-forest/20 hover:shadow-soft"
-                                    >
-                                        <div>
-                                            {/* Clean numbered indicator row */}
-                                            <div className="flex items-center justify-between gap-2 mb-5">
-                                                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sage">
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-sage" aria-hidden="true" />
-                                                    {card.tag}
-                                                </span>
-                                                <span className="font-mono text-[11px] text-ink-muted">
-                                                    {card.step} / 04
-                                                </span>
-                                            </div>
+                                        <p className="text-sm text-ink-secondary leading-relaxed">
+                                            &ldquo;{card.statement}&rdquo;
+                                        </p>
+                                    </div>
 
-                                            <p className="text-sm text-ink-secondary leading-relaxed">
-                                                &ldquo;{card.statement}&rdquo;
+                                    <div className="mt-7 pt-4 border-t border-line flex items-center gap-3">
+                                        <div className="relative w-10 h-10 rounded-full overflow-hidden border border-line bg-white shrink-0">
+                                            <Image
+                                                src={card.avatar}
+                                                alt={card.owner}
+                                                fill
+                                                sizes="40px"
+                                                className="object-cover object-top"
+                                            />
+                                        </div>
+
+                                        <div className="min-w-0">
+                                            <p className="font-heading text-xs sm:text-sm font-semibold text-forest truncate">
+                                                {card.owner}
+                                            </p>
+                                            <p className="text-[11px] text-ink-muted truncate">
+                                                {card.role}
                                             </p>
                                         </div>
-
-                                        <div className="mt-7 pt-4 border-t border-line flex items-center gap-3">
-                                            {card.useFounderPhoto ? (
-                                                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-line bg-white shrink-0">
-                                                    <Image
-                                                        src={SITE_CONFIG.founder.photo}
-                                                        alt={SITE_CONFIG.founder.name}
-                                                        fill
-                                                        sizes="40px"
-                                                        className="object-cover object-top"
-                                                    />
-                                                </div>
-                                            ) : (
-                                                <div className="w-10 h-10 rounded-full bg-[#E3EEDB] border border-[#CFE0C3] text-forest flex items-center justify-center shrink-0">
-                                                    <Icon className="w-4 h-4" aria-hidden="true" />
-                                                </div>
-                                            )}
-
-                                            <div className="min-w-0">
-                                                <p className="font-heading text-xs sm:text-sm font-semibold text-forest truncate">
-                                                    {card.owner}
-                                                </p>
-                                                <p className="text-[11px] text-ink-muted truncate">
-                                                    {card.role}
-                                                </p>
-                                            </div>
-                                        </div>
                                     </div>
-                                );
-                            })}
+                                </div>
+                            ))}
                         </div>
 
-                        {/* Circular Prev / Next Carousel Arrows matching Truvista reference */}
                         <div className="mt-7 flex items-center justify-end gap-2.5">
                             <button
                                 type="button"
@@ -866,55 +775,81 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    8. BLOG — INSIGHTS & UPDATES (Verified Articles from lib/insights.js)
+                    8. BLOG — INSIGHTS & UPDATES (Real Photography + Real Articles)
                 ============================================================ */}
                 <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-11 sm:mb-14">
-                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-forest">
+                            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-medium tracking-[-0.025em] leading-[1.12] text-[#0D1410]">
                                 <span className="inline-block text-xs sm:text-sm font-normal text-ink-muted tracking-normal align-middle mr-3.5 sm:mr-4">
                                     Blog
                                 </span>
                                 Insights &amp; Updates
                             </h2>
                             <p className="mt-4 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                                Explore engineering articles, architecture notes, and practical software guides written by the Codiora Tech team.
+                                Explore engineering articles, architecture notes, and practical perspectives to help your digital products scale cleanly.
                             </p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-                            {recentInsights.map((article, idx) => (
-                                <Link
-                                    key={article.slug}
-                                    href={`/blog/${article.slug}`}
-                                    className="group flex flex-col justify-between"
-                                >
-                                    <div className="mb-4">
-                                        <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted mb-2.5">
-                                            <Calendar className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
-                                            <time dateTime={article.datePublished}>
-                                                {article.dateLabel}
-                                            </time>
+                            {recentInsights.map((article, idx) => {
+                                const thumbSrc =
+                                    INSIGHT_THUMBNAILS[article.slug] ||
+                                    '/images/editorial/blog-rag-ai.jpg';
+
+                                return (
+                                    <Link
+                                        key={article.slug}
+                                        href={`/blog/${article.slug}`}
+                                        className="group flex flex-col justify-between"
+                                    >
+                                        <div className="mb-4">
+                                            <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted mb-2.5">
+                                                <Calendar className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
+                                                <time dateTime={article.datePublished}>
+                                                    {article.dateLabel}
+                                                </time>
+                                            </div>
+
+                                            <h3 className="font-heading text-lg sm:text-xl font-medium tracking-[-0.015em] leading-snug text-forest group-hover:text-sage transition-colors line-clamp-2 mb-2">
+                                                {article.title}
+                                            </h3>
+
+                                            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
+                                                {article.excerpt}
+                                            </p>
                                         </div>
 
-                                        <h3 className="font-heading text-lg sm:text-xl font-medium tracking-[-0.015em] leading-snug text-forest group-hover:text-sage transition-colors line-clamp-2 mb-2">
-                                            {article.title}
-                                        </h3>
-
-                                        <p className="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
-                                            {article.excerpt}
-                                        </p>
-                                    </div>
-
-                                    <InsightEditorialThumb article={article} featured={idx === 0} />
-                                </Link>
-                            ))}
+                                        <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-line bg-surface-muted shadow-soft">
+                                            <Image
+                                                src={thumbSrc}
+                                                alt={article.title}
+                                                fill
+                                                sizes="(max-width: 768px) 100vw, 33vw"
+                                                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                            />
+                                            <div className="absolute inset-0 bg-forest/20 group-hover:bg-forest/35 transition-colors" />
+                                            <div className="absolute inset-0 flex items-center justify-center">
+                                                <span
+                                                    className={`inline-flex items-center justify-center px-5 py-2 rounded-full text-xs font-semibold transition-all duration-300 shadow-card ${
+                                                        idx === 0
+                                                            ? 'bg-white text-forest group-hover:bg-[#D5E8C7]'
+                                                            : 'bg-white/95 text-forest opacity-95 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 group-hover:bg-[#D5E8C7]'
+                                                    }`}
+                                                >
+                                                    Read More
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </Link>
+                                );
+                            })}
                         </div>
 
                         <div className="mt-10 sm:mt-12 text-center">
                             <Link
                                 href="/blog"
-                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#CDE6B5] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
                             >
                                 View all
                             </Link>
@@ -927,8 +862,8 @@ export default function Home() {
                 ============================================================ */}
                 <CtaSection
                     eyebrow="Start a Project"
-                    title="Have an idea worth building?"
-                    description="Let's turn your next big idea into a reliable digital product—engineered cleanly for software, AI, automation, and cloud scale."
+                    title="Ready to Take Your Business to the Next Level with Smart AI?"
+                    description="Let's turn your next big idea into a reliable digital product—engineered cleanly across custom software, AI, automation, and cloud scale."
                     primaryLabel="Get Free Consultation"
                     primaryHref="/contact"
                     secondaryLabel="Explore Our Work"
