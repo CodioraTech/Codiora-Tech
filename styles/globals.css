@@ -122,3 +122,33 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
+
+/* Smooth GPU-accelerated horizontal marquee for capability strip */
+@keyframes editorial-marquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.editorial-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: editorial-marquee 34s linear infinite;
+    will-change: transform;
+}
+
+.editorial-marquee-group:hover .editorial-marquee-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .editorial-marquee-track {
+        animation: none !important;
+        flex-wrap: wrap;
+        width: auto;
+        justify-content: center;
+    }
+}

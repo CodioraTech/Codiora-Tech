@@ -20,6 +20,7 @@ import {
     Workflow,
 } from 'lucide-react';
 import SEO from '@/components/SEO';
+import TrustCapabilityStrip from '@/components/home/TrustCapabilityStrip';
 import CtaSection from '@/components/ui/CtaSection';
 import {
     AnimatedCounter,
@@ -46,16 +47,6 @@ const HERO_AVATARS = [
     { src: '/images/avatars/avatar-1.webp', alt: 'Codiora Tech software engineer' },
     { src: '/images/avatars/avatar-2.webp', alt: 'Codiora Tech AI engineer' },
     { src: '/images/avatars/avatar-3.webp', alt: 'Codiora Tech cloud architect' },
-];
-
-const STACK_STRIP = [
-    'Next.js',
-    'React',
-    'TypeScript',
-    'Node.js',
-    'Python',
-    'PostgreSQL',
-    'Docker',
 ];
 
 const HIGHLIGHTS = [
@@ -316,25 +307,9 @@ export default function Home() {
                 </section>
 
                 {/* ============================================================
-                    2. CORE TECHNOLOGY STRIP
+                    2. CAPABILITY MARQUEE + CLIENT TRUST GUARANTEE STRIP
                 ============================================================ */}
-                <section
-                    aria-label="Core engineering technologies"
-                    className="py-7 sm:py-10 px-5 sm:px-6 lg:px-8 border-b border-line bg-white"
-                >
-                    <StaggerContainer
-                        stagger={0.05}
-                        className="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-x-6 sm:gap-x-8 gap-y-3"
-                    >
-                        {STACK_STRIP.map((tech) => (
-                            <StaggerItem key={tech} y={12}>
-                                <span className="font-heading text-sm sm:text-lg lg:text-xl font-bold tracking-[-0.02em] text-forest/75 hover:text-forest transition-colors select-none">
-                                    {tech}
-                                </span>
-                            </StaggerItem>
-                        ))}
-                    </StaggerContainer>
-                </section>
+                <TrustCapabilityStrip />
 
                 {/* ============================================================
                     3. ABOUT US — LAYERED PORTRAIT PARALLAX + ANIMATED COUNTERS
