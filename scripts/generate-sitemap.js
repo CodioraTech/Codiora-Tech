@@ -34,6 +34,7 @@ async function generate() {
         { loc: '/skills', priority: '0.8', changefreq: 'monthly' },
         { loc: '/partner-program', priority: '0.7', changefreq: 'monthly' },
         { loc: '/privacy-policy', priority: '0.5', changefreq: 'yearly' },
+        { loc: '/nda', priority: '0.7', changefreq: 'monthly' },
         { loc: '/terms-conditions', priority: '0.5', changefreq: 'yearly' },
         { loc: '/refund-policy', priority: '0.5', changefreq: 'yearly' },
         { loc: '/sitemap', priority: '0.6', changefreq: 'monthly' },

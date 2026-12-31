@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { CheckCircle2, Compass, Eye, ShieldCheck, Target, Users } from 'lucide-react';
+import Image from 'next/image';
+import { CheckCircle2, Compass, Eye, MapPin, ShieldCheck, Target, Users } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
@@ -75,8 +76,70 @@ export default function About() {
                 }
             />
 
+            {/* Team & Engineering Studio Visual Section */}
+            <section className="py-14 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Who We Are"
+                        title="Real engineers collaborating side by side to ship dependable products."
+                        description="From initial architecture reviews to staging walkthroughs, our team in Dhaka works closely with founders and product leaders to turn complex requirements into clean software."
+                        className="mb-10 sm:mb-12"
+                    />
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <ScrollReveal y={22} className="lg:col-span-7">
+                            <div className="relative aspect-[16/9.5] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card">
+                                <Image
+                                    src="/images/why/about-us.webp"
+                                    alt="Codiora Tech engineers collaborating at our Dhaka workspace"
+                                    fill
+                                    priority
+                                    sizes="(max-width: 1024px) 100vw, 60vw"
+                                    className="object-cover object-center"
+                                />
+                                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-forest/65 via-forest/20 to-transparent pointer-events-none" />
+                                <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-sm border border-line text-xs font-semibold text-forest shadow-soft">
+                                    <MapPin className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
+                                    <span>Dhaka Engineering Studio · Direct Team Collaboration</span>
+                                </div>
+                            </div>
+                        </ScrollReveal>
+
+                        <ScrollReveal y={22} delay={0.08} className="lg:col-span-5 space-y-5">
+                            <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-6 sm:p-7">
+                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                    How We Operate
+                                </span>
+                                <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410] mt-2 mb-3">
+                                    Engineering clarity without agency layers.
+                                </h3>
+                                <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                                    When you partner with Codiora Tech, you work directly with the software architects, AI engineers, and interface designers responsible for shipping your product. Every milestone is backed by written specs, live staging builds, and transparent handover.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="bg-[#EEF4E9] border border-[#D4E3CC] rounded-[20px] p-5">
+                                    <p className="font-heading text-2xl font-medium text-[#0D1410]">100%</p>
+                                    <p className="text-xs text-forest/80 mt-1">Source Code &amp; IP Ownership</p>
+                                </div>
+                                <div className="bg-[#F9FAF8] border border-line rounded-[20px] p-5">
+                                    <p className="font-heading text-2xl font-medium text-[#0D1410]">NDA</p>
+                                    <p className="text-xs text-ink-muted mt-1">
+                                        Mutual protection{' '}
+                                        <Link href="/nda" className="font-semibold text-forest underline underline-offset-2">
+                                            details
+                                        </Link>
+                                    </p>
+                                </div>
+                            </div>
+                        </ScrollReveal>
+                    </div>
+                </div>
+            </section>
+
             {/* Company Introduction & Engineering Philosophy */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Philosophy"

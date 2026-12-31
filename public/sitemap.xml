@@ -145,6 +145,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://codioratech.com/nda</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://codioratech.com/terms-conditions</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>

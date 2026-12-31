@@ -706,11 +706,11 @@ export default function Home() {
                         <ScrollReveal y={26} scale={0.98} className="lg:col-span-6">
                             <div className="relative aspect-[4/3.1] w-full rounded-[24px] overflow-hidden border border-line bg-surface-muted shadow-soft">
                                 <Image
-                                    src="/images/editorial/why-team.jpg"
-                                    alt="Codiora Tech engineers collaborating on software architecture and AI systems"
+                                    src="/images/why/why.webp"
+                                    alt="Codiora Tech client partnership and collaborative engineering consultation"
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 50vw"
-                                    className="object-cover"
+                                    className="object-cover object-top"
                                 />
                             </div>
 

@@ -1,18 +1,30 @@
+import { Quote } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export default function FounderMessage() {
-    const { founder } = SITE_CONFIG;
+    const { founder, location } = SITE_CONFIG;
 
     return (
-        <div className="bg-white border border-line rounded-3xl p-8 sm:p-12 shadow-soft">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                <div className="md:col-span-4 flex flex-col items-center md:items-start">
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border border-line bg-surface-muted shadow-soft mb-4">
+        <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#F3F8EF] via-[#F9FBF7] to-[#E6F0DF] border border-[#D4E2CB] p-8 sm:p-11 lg:p-14 shadow-card">
+            {/* Subtle architectural ambient glow & decorative quote watermark */}
+            <div
+                className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#CDE6B5]/45 blur-3xl pointer-events-none"
+                aria-hidden="true"
+            />
+            <Quote
+                className="hidden sm:block absolute top-8 right-10 w-20 h-20 text-forest/[0.06] pointer-events-none"
+                aria-hidden="true"
+            />
+
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
+                {/* Left: Portrait & Identity (Exact format, elevated framing) */}
+                <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
+                    <div className="relative w-36 h-40 sm:w-40 sm:h-44 rounded-[24px] overflow-hidden ring-4 ring-white border border-[#D4E2CB] bg-surface-muted shadow-elevated mb-5">
                         <img
                             src={founder.photo}
                             alt={`${founder.name}, ${founder.role} at Codiora Tech`}
-                            width={128}
-                            height={128}
+                            width={160}
+                            height={176}
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-cover object-top"
@@ -21,21 +33,30 @@ export default function FounderMessage() {
                             }}
                         />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-forest">
+
+                    <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410]">
                         {founder.name}
                     </h3>
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-sage mt-1">
+                    <span className="mt-2 inline-flex items-center px-3 py-1 rounded-full bg-forest text-lime-brand text-[11px] font-semibold uppercase tracking-[0.12em]">
                         {founder.role} · {SITE_CONFIG.name}
-                    </p>
+                    </span>
                 </div>
 
-                <div className="md:col-span-8">
-                    <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-3">
-                        Founder&apos;s Note
+                {/* Right: Founder's Note Quote (Exact copy, refined editorial typography) */}
+                <div className="md:col-span-8 md:border-l md:border-[#D4E2CB] md:pl-9 lg:pl-11">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-4">
+                        <span className="w-2 h-2 rounded-full bg-forest" aria-hidden="true" />
+                        <span>Founder&apos;s Note</span>
                     </span>
-                    <blockquote className="font-heading text-xl sm:text-2xl font-semibold text-forest leading-snug tracking-[-0.015em]">
+
+                    <blockquote className="font-heading text-xl sm:text-2xl lg:text-[1.72rem] font-medium text-[#0D1410] leading-[1.35] tracking-[-0.02em]">
                         &ldquo;{founder.quote}&rdquo;
                     </blockquote>
+
+                    <div className="mt-6 pt-5 border-t border-[#D4E2CB]/80 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+                        <span className="font-medium text-forest">{SITE_CONFIG.name}</span>
+                        <span>{location.short}</span>
+                    </div>
                 </div>
             </div>
         </div>

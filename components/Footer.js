@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import BrandLogo from '@/components/ui/BrandLogo';
 import { FOOTER_COLUMNS, SITE_CONFIG } from '@/lib/siteConfig';
 
@@ -7,8 +7,8 @@ const RESOURCE_LINKS = [
     { label: 'Our Work', href: '/portfolio' },
     { label: 'Insights', href: '/blog' },
     { label: 'Development Process', href: '/process' },
+    { label: 'NDA & Confidentiality', href: '/nda' },
     { label: 'FAQ', href: '/faq' },
-    { label: 'Sitemap', href: '/sitemap' },
 ];
 
 const COMPANY_LINKS = [
@@ -139,8 +139,32 @@ export default function Footer() {
                         </div>
                     </div>
 
+                    {/* Dedicated NDA & Confidentiality Section Inside Footer Card */}
+                    <div className="my-7 rounded-2xl bg-[#F5F9F2] border border-[#D8E5CE] px-5 py-4 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div className="flex items-start sm:items-center gap-3.5">
+                            <span className="w-10 h-10 rounded-xl bg-forest text-lime-brand flex items-center justify-center shrink-0">
+                                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                            </span>
+                            <div>
+                                <p className="font-heading text-sm font-semibold text-[#0D1410]">
+                                    Protected by Mutual NDA (A to Z Confidentiality)
+                                </p>
+                                <p className="text-xs text-ink-muted leading-relaxed mt-0.5">
+                                    Every inquiry, codebase, and AI dataset can be covered under a signed Mutual NDA before discovery, with 100% client IP ownership.
+                                </p>
+                            </div>
+                        </div>
+                        <Link
+                            href="/nda"
+                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-forest hover:text-white border border-line hover:border-forest text-xs font-semibold text-forest transition-colors shrink-0 self-start md:self-center shadow-sm"
+                        >
+                            <span>Read Full NDA Guide</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                    </div>
+
                     {/* Bottom Utility Row Matching Reference */}
-                    <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+                    <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
                         <p>&copy; {year} {SITE_CONFIG.name}. All rights reserved.</p>
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                             {FOOTER_COLUMNS.legal.map((item) => (

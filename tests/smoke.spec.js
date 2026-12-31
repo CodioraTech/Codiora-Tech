@@ -17,6 +17,7 @@ const KEY_PAGES = [
     { path: '/blog', titleExpected: 'Insights' },
     { path: '/faq', titleExpected: 'Frequently Asked Questions' },
     { path: '/privacy-policy', titleExpected: 'Privacy Policy' },
+    { path: '/nda', titleExpected: 'NDA & Confidentiality' },
     { path: '/terms-conditions', titleExpected: 'Terms of Service' },
 ];
 
@@ -173,8 +174,13 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('#contact_project_type')).toBeVisible();
         await expect(page.locator('#contact_budget')).toBeVisible();
         await expect(page.locator('#contact_message')).toBeVisible();
+        await expect(page.locator('#contact_nda_request')).toBeVisible();
         await expect(page.locator('button[type="submit"]')).toBeVisible();
         await expect(page.locator('input[name="website_check"]')).toHaveCount(1);
+
+        // Verify /contact?nda=true pre-checks the Mutual NDA checkbox
+        await page.goto('/contact?nda=true');
+        await expect(page.locator('#contact_nda_request')).toBeChecked();
 
         // Submitting empty form must surface validation error and NOT fake success
         await page.waitForTimeout(1600);
@@ -260,6 +266,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             '/blog/advanced-rag',
             '/about',
             '/contact',
+            '/nda',
         ];
 
         for (const width of RESPONSIVE_WIDTHS) {
