@@ -117,24 +117,44 @@ function isAllowedOrigin(req) {
         return false;
     }
 
-    const hostHeader = String(req.headers.host || '').split(':')[0].toLowerCase();
     const originHost = originUrl.hostname.toLowerCase();
+    const isHttps = originUrl.protocol === 'https:';
+    const hostHeader = String(req.headers.host || '').split(':')[0].trim().toLowerCase();
+    const forwardedHost = String(req.headers['x-forwarded-host'] || '')
+        .split(',')[0]
+        .split(':')[0]
+        .trim()
+        .toLowerCase();
 
+    // Explicit canonical domains
     if (originHost === 'codioratech.com' || originHost === 'www.codioratech.com') {
-        return originUrl.protocol === 'https:';
+        return isHttps;
     }
 
-    if (process.env.VERCEL_URL && originHost === process.env.VERCEL_URL.toLowerCase()) {
-        return originUrl.protocol === 'https:';
+    // Official Vercel deployment/alias environment hosts
+    const vercelHosts = [
+        process.env.VERCEL_URL,
+        process.env.VERCEL_BRANCH_URL,
+        process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    ]
+        .filter(Boolean)
+        .map((h) => String(h).trim().toLowerCase());
+
+    if (vercelHosts.includes(originHost)) {
+        return isHttps;
     }
 
-    if (process.env.NODE_ENV !== 'production') {
-        if (originHost === 'localhost' || originHost === '127.0.0.1' || originHost === hostHeader) {
-            return true;
-        }
+    // Strict same-origin match against Host or trusted edge X-Forwarded-Host
+    // (still blocks any third-party Origin like https://evil.example)
+    if (isHttps && ((hostHeader && originHost === hostHeader) || (forwardedHost && originHost === forwardedHost))) {
+        return true;
     }
 
-    if (hostHeader && (hostHeader === 'localhost' || hostHeader === '127.0.0.1') && originHost === hostHeader) {
+    // Allow local HTTP testing on localhost / 127.0.0.1
+    if (
+        (originHost === 'localhost' || originHost === '127.0.0.1') &&
+        (process.env.NODE_ENV !== 'production' || originHost === hostHeader)
+    ) {
         return true;
     }
 

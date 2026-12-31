@@ -420,6 +420,18 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         });
         expect(crossSiteRes.status()).toBe(403);
 
+        const sameOriginForwardedRes = await request.post('/api/chat', {
+            headers: {
+                'Content-Type': 'text/plain',
+                Origin: 'https://codiora-tech.vercel.app',
+                'X-Forwarded-Host': 'codiora-tech.vercel.app',
+                'Sec-Fetch-Site': 'same-origin',
+            },
+            data: 'hello',
+        });
+        // Must pass origin check (415 content-type, NOT 403 cross-origin)
+        expect(sameOriginForwardedRes.status()).toBe(415);
+
         const extraFieldRes = await request.post('/api/chat', {
             headers: { 'Content-Type': 'application/json' },
             data: { messages: [{ sender: 'user', text: 'hello' }], role: 'admin' },
