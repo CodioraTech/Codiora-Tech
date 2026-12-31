@@ -93,6 +93,30 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('h1')).toContainText('MediBot AI');
     });
 
+    test('All newly added portfolio showcases render HTTP 200 with zero runtime errors', async ({ page }) => {
+        const newSlugs = [
+            'fots-furniture',
+            'keyly-real-estate',
+            'naturae-skincare',
+            'goexplore-resorts',
+            'instavision-ai',
+            'globe-trekker',
+            'travel-discovery-app',
+            'caremade-telehealth',
+            'freud-ai-wellness',
+        ];
+        const pageErrors = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+
+        for (const slug of newSlugs) {
+            const res = await page.goto(`/portfolio/${slug}`, { waitUntil: 'domcontentloaded' });
+            expect(res.status()).toBe(200);
+            await expect(page.locator('h1')).toHaveCount(1);
+            await expect(page.locator('main img').first()).toBeVisible();
+        }
+        expect(pageErrors).toEqual([]);
+    });
+
     test('Insights filtering handles populated and empty categories cleanly', async ({ page }) => {
         await page.goto('/blog');
         await page.locator('button[role="tab"]:has-text("AI Agents")').click();

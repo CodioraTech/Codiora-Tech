@@ -11,15 +11,17 @@ export default function ProjectCard({ project, priority = false }) {
             href={`/portfolio/${project.slug}`}
             className="group flex flex-col bg-white border border-line rounded-3xl overflow-hidden shadow-soft hover:border-forest/25 hover:shadow-card transition-all duration-300"
         >
-            {/* Consistent 16:10 Visual Frame */}
-            <div className="relative aspect-[16/10] w-full bg-surface-muted overflow-hidden border-b border-line">
+            {/* Consistent 4:3 Visual Frame */}
+            <div className="relative aspect-[4/3] w-full bg-surface-muted overflow-hidden border-b border-line">
                 <Image
                     src={project.image}
                     alt={`${project.title}: ${project.category}`}
                     fill
                     priority={priority}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className={`object-cover ${
+                        project.imagePosition === 'center' ? 'object-center' : 'object-top'
+                    } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest/45 via-transparent to-transparent pointer-events-none" />
 

@@ -80,14 +80,16 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
             <section className="py-14 sm:py-20 px-5 sm:px-6 lg:px-8 bg-canvas">
                 <div className="max-w-6xl mx-auto space-y-14">
                     {/* Screenshot Showcase */}
-                    <div className="relative aspect-[16/9] w-full rounded-[2rem] overflow-hidden border border-line bg-surface-muted shadow-card">
+                    <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full rounded-[2rem] overflow-hidden border border-line bg-surface-muted shadow-card">
                         <Image
                             src={project.image}
                             alt={`${project.title}: ${project.tagline}`}
                             fill
                             priority
                             sizes="(max-width: 1200px) 100vw, 1152px"
-                            className="object-cover object-top"
+                            className={`object-cover ${
+                                project.imagePosition === 'center' ? 'object-center' : 'object-top'
+                            }`}
                         />
                     </div>
 
@@ -153,6 +155,43 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
                             </div>
                         </div>
                     </div>
+
+                    {/* Additional Interface Views Gallery */}
+                    {project.gallery && project.gallery.length > 0 && (
+                        <div className="space-y-6">
+                            <div>
+                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                    Interface Walkthrough
+                                </span>
+                                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2">
+                                    Additional Screens &amp; Layout Detail
+                                </h2>
+                            </div>
+                            <div className="grid grid-cols-1 gap-6">
+                                {project.gallery.map((shot) => (
+                                    <figure
+                                        key={shot.src}
+                                        className="bg-white border border-line rounded-[2rem] overflow-hidden shadow-soft"
+                                    >
+                                        <div className="relative aspect-[4/3] w-full bg-surface-muted">
+                                            <Image
+                                                src={shot.src}
+                                                alt={shot.alt}
+                                                fill
+                                                sizes="(max-width: 1200px) 100vw, 1152px"
+                                                className="object-cover object-top"
+                                            />
+                                        </div>
+                                        {shot.caption && (
+                                            <figcaption className="px-6 py-4 text-xs sm:text-sm text-ink-muted border-t border-line">
+                                                {shot.caption}
+                                            </figcaption>
+                                        )}
+                                    </figure>
+                                ))}
+                            </div>
+                        </div>
+                    )}
 
                     {/* Key Features */}
                     <div className="bg-white border border-line rounded-3xl p-7 sm:p-10 shadow-soft">

@@ -31,7 +31,7 @@ import {
     StaggerItem,
 } from '@/components/ui/MotionPrimitives';
 import { getCoreServices } from '@/lib/services';
-import { portfolioProjects } from '@/lib/portfolio';
+import { getFeaturedProjects } from '@/lib/portfolio';
 import { insightsList } from '@/lib/insights';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
@@ -204,7 +204,7 @@ export default function Home() {
     const heroRef = useRef(null);
     const aboutRef = useRef(null);
     const featuredServices = getCoreServices().slice(0, 3);
-    const showcaseProjects = portfolioProjects.slice(0, 3);
+    const showcaseProjects = getFeaturedProjects().slice(0, 3);
     const recentInsights = insightsList.slice(0, 3);
 
     const [openWhy, setOpenWhy] = useState(0);
