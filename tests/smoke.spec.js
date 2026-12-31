@@ -12,6 +12,8 @@ const KEY_PAGES = [
     { path: '/portfolio', titleExpected: 'Our Work' },
     { path: '/portfolio/neonmarket', titleExpected: 'NeonMarket' },
     { path: '/process', titleExpected: 'Development Process' },
+    { path: '/why-us', titleExpected: 'Why Codiora Tech' },
+    { path: '/careers', titleExpected: 'Careers' },
     { path: '/internship', titleExpected: 'Engineering Internship Program' },
     { path: '/internship/ai-data-science', titleExpected: 'AI & Data Science' },
     { path: '/blog', titleExpected: 'Insights' },
@@ -19,6 +21,8 @@ const KEY_PAGES = [
     { path: '/privacy-policy', titleExpected: 'Privacy Policy' },
     { path: '/nda', titleExpected: 'NDA & Confidentiality' },
     { path: '/terms-conditions', titleExpected: 'Terms of Service' },
+    { path: '/refund-policy', titleExpected: 'Refund Policy' },
+    { path: '/sitemap', titleExpected: 'Sitemap' },
 ];
 
 const RESPONSIVE_WIDTHS = [320, 375, 430, 768, 1024, 1280, 1440, 1920];

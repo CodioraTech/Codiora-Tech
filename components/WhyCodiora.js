@@ -1,5 +1,6 @@
 import { CheckCircle2, Code2, Cpu, Layers, MessageSquare, ShieldCheck, TrendingUp } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
+import { StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const PILLARS = [
     {
@@ -25,7 +26,7 @@ const PILLARS = [
     {
         icon: MessageSquare,
         title: 'Transparent Collaboration',
-        desc: 'Work directly with the engineers writing your code, supported by written technical notes and staging previews.',
+        desc: 'Work directly with the engineers writing your code, supported by written technical notes and live staging previews.',
     },
     {
         icon: TrendingUp,
@@ -36,43 +37,42 @@ const PILLARS = [
 
 export default function WhyCodiora() {
     return (
-        <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+        <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
             <div className="max-w-7xl mx-auto">
                 <SectionHeader
                     eyebrow="Engineering Differentiators"
-                    title="What sets our approach apart."
-                    description="Clear engineering standards designed for businesses that value dependable software over exaggerated marketing promises."
-                    className="mb-12"
+                    title="Six fundamentals that set our engineering apart."
+                    description="Clear technical standards designed for businesses that value dependable software over exaggerated marketing claims."
+                    className="mb-12 sm:mb-14"
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <StaggerContainer stagger={0.07} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {PILLARS.map((item) => {
                         const Icon = item.icon;
                         return (
-                            <div
-                                key={item.title}
-                                className="bg-white border border-line rounded-3xl p-7 shadow-soft hover:border-forest/25 hover:shadow-card transition-all"
-                            >
-                                <div className="w-11 h-11 rounded-2xl bg-lime-soft border border-lime-border text-forest flex items-center justify-center mb-5">
-                                    <Icon className="w-5 h-5" aria-hidden="true" />
+                            <StaggerItem key={item.title} y={20}>
+                                <div className="h-full bg-white border border-line rounded-[24px] p-7 sm:p-8 shadow-soft hover:border-forest/25 hover:shadow-card transition-all">
+                                    <div className="w-12 h-12 rounded-full bg-[#9BB08E] text-white flex items-center justify-center mb-6">
+                                        <Icon className="w-5 h-5" aria-hidden="true" />
+                                    </div>
+                                    <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-2.5">
+                                        {item.title}
+                                    </h3>
+                                    <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
                                 </div>
-                                <h3 className="font-heading text-xl font-bold text-forest mb-2.5">
-                                    {item.title}
-                                </h3>
-                                <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
-                            </div>
+                            </StaggerItem>
                         );
                     })}
-                </div>
+                </StaggerContainer>
 
-                <div className="mt-12 bg-white border border-line rounded-3xl p-7 sm:p-9">
-                    <h3 className="font-heading text-xl font-bold text-forest mb-5">
+                <div className="mt-10 bg-white border border-line rounded-[24px] p-7 sm:p-9 shadow-soft">
+                    <h3 className="font-heading text-lg sm:text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-5">
                         Included in every standard build
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {[
                             'Full Git repository & source ownership',
-                            'Responsive desktop & mobile testing',
+                            'Responsive desktop & mobile verification',
                             'Environment & deployment documentation',
                             'Mutual NDA available before discovery',
                         ].map((item) => (

@@ -6,7 +6,7 @@ const RESOURCE_LINKS = [
     { label: 'Our Work', href: '/portfolio' },
     { label: 'Insights', href: '/blog' },
     { label: 'Development Process', href: '/process' },
-    { label: 'NDA & Confidentiality', href: '/nda' },
+    { label: 'NDA', href: '/nda' },
     { label: 'FAQ', href: '/faq' },
 ];
 

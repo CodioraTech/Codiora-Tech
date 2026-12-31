@@ -68,7 +68,7 @@ export default function CareerDetail({ role, slug }) {
                 meta={
                     <>
                         <TechBadge variant={isOpen ? 'lime' : 'light'}>
-                            {isOpen ? 'Actively Hiring' : 'Talent Pool'}
+                            {isOpen ? 'Actively Hiring' : 'Closed'}
                         </TechBadge>
                         <TechBadge variant="white">{role.level}</TechBadge>
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
@@ -165,13 +165,13 @@ export default function CareerDetail({ role, slug }) {
                             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
                                 How to Apply
                             </span>
-                            <h2 className="font-heading text-xl font-bold text-forest mt-1.5">
-                                {isOpen ? 'Apply via Email' : 'Join Our Talent Pool'}
+                            <h2 className="font-heading text-xl font-medium text-[#0D1410] mt-1.5">
+                                {isOpen ? 'Apply via Email' : 'Position Currently Closed'}
                             </h2>
                             <p className="text-sm text-ink-muted mt-2 leading-relaxed">
                                 {isOpen
                                     ? 'Send your resume, GitHub or portfolio links, and a brief note explaining relevant work you have built.'
-                                    : 'This role is currently in talent-pool status. Share your profile and we will reach out when openings match.'}
+                                    : 'This position is currently closed. You may still send your resume and portfolio to stay on file for future hiring cycles.'}
                             </p>
                         </div>
 
@@ -183,7 +183,7 @@ export default function CareerDetail({ role, slug }) {
 
                         <div className="space-y-3">
                             <Button href={mailtoHref} variant="primary" size="md" external arrow className="w-full">
-                                Apply for {role.title.split(' ')[0]} Role
+                                {isOpen ? `Apply for ${role.title.split(' ')[0]} Role` : 'Send Profile for Future Openings'}
                             </Button>
 
                             <div className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-canvas border border-line text-xs">
