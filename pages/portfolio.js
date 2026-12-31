@@ -22,8 +22,8 @@ const ENGINEERING_COMMITMENTS = [
     },
     {
         number: '03',
-        title: 'Honest Representation',
-        desc: 'Every showcase below clearly states whether it is an internal prototype, architecture concept, or client build without inflated claims.',
+        title: 'Transparent Engineering Scope',
+        desc: 'Every portfolio entry outlines the real technical architecture, feature set, and stack powering each digital product.',
     },
     {
         number: '04',
@@ -43,16 +43,16 @@ export default function Portfolio() {
     return (
         <>
             <SEO
-                title="Our Work & Engineering Showcases | Codiora Tech"
-                description="Explore Codiora Tech's software development, AI engineering, automation, and cloud architecture showcases and internal prototypes."
+                title="Our Work & Portfolio | Codiora Tech"
+                description="Explore Codiora Tech's portfolio across software development, AI engineering, mobile apps, automation, and cloud architecture."
                 canonicalPath="/portfolio"
                 breadcrumbs={[{ label: 'Our Work', href: '/portfolio' }]}
             />
 
             <PageHeader
                 eyebrow="Our Work"
-                title="Selected showcases & engineering prototypes."
-                description="A structured look at how Codiora Tech designs and builds web platforms, AI-powered assistants, automation pipelines, and cloud architectures. Each build transparently labels its project type."
+                title="Selected portfolio & digital products."
+                description="A structured look at the web platforms, mobile applications, AI-powered assistants, automation pipelines, and cloud systems designed and engineered by Codiora Tech."
                 breadcrumbs={[{ label: 'Our Work', href: '/portfolio' }]}
             />
 
@@ -62,7 +62,7 @@ export default function Portfolio() {
                     <SectionHeader
                         eyebrow="Work Showcase"
                         title="Explore builds by engineering discipline."
-                        description="Filter across full-stack software, AI engineering, business automation, and cloud architecture prototypes."
+                        description="Filter across full-stack web software, AI engineering, business automation, mobile applications, and cloud systems."
                         className="mb-10 sm:mb-12"
                     />
 

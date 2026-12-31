@@ -144,13 +144,13 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
 
                             <div className="bg-sage-subtle border border-sage-light rounded-3xl p-6">
                                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-sage mb-1.5">
-                                    Project Classification
+                                    Product Domain
                                 </p>
                                 <p className="font-heading text-base font-bold text-forest mb-2">
                                     {project.projectType}
                                 </p>
                                 <p className="text-xs text-ink-muted leading-relaxed">
-                                    Published to demonstrate architecture patterns and interface quality without fabricated client metrics or unverified business outcomes.
+                                    Designed and engineered by Codiora Tech with modular architecture, responsive interfaces, and production-ready engineering standards.
                                 </p>
                             </div>
                         </div>
