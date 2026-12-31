@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -6,11 +6,13 @@ import {
     Award,
     Calendar,
     Check,
+    Clock,
     Cloud,
     Code2,
     Copy,
     Cpu,
     Layers,
+    Lock,
     Mail,
     Rocket,
     Server,
@@ -26,37 +28,10 @@ import {
     StaggerContainer,
     StaggerItem,
 } from '@/components/ui/MotionPrimitives';
+import { COHORT_INTAKES, evaluateCohortSchedule } from '@/lib/internshipSchedule';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
-export const COHORT_INTAKES = [
-    {
-        id: 'january',
-        badge: 'Intake 01',
-        tag: 'Winter / Spring Batch',
-        month: 'January',
-        cohort: 'Spring Cohort',
-        dates: 'January to April (16 Weeks)',
-        focus: 'Next.js Core Architecture, Cloud Microservices, High-Performance Frontends',
-    },
-    {
-        id: 'may',
-        badge: 'Intake 02',
-        tag: 'Summer Batch',
-        month: 'May',
-        cohort: 'Summer Cohort',
-        dates: 'May to August (16 Weeks)',
-        focus: 'Enterprise AI Agents, LLM RAG Pipelines, Vector DBs & Python Backends',
-    },
-    {
-        id: 'september',
-        badge: 'Intake 03',
-        tag: 'Autumn / Fall Batch',
-        month: 'September',
-        cohort: 'Fall Cohort',
-        dates: 'September to December (16 Weeks)',
-        focus: 'Distributed Systems, High-Throughput APIs, Kubernetes & Cloud DevOps',
-    },
-];
+export { COHORT_INTAKES };
 
 export const INTERNSHIP_TRACKS = [
     {
@@ -202,8 +177,8 @@ const PROGRAM_PERKS = [
 const HIRING_STEPS = [
     {
         step: '01',
-        title: 'Continuous Application',
-        desc: 'Apply anytime 365 days a year. Send your Resume, GitHub, and live projects directly to our engineering hiring team.',
+        title: 'Window Application',
+        desc: 'Apply during our scheduled annual intake windows: Nov 15 to Dec 25, Mar 20 to Apr 25, or Jul 20 to Aug 25.',
     },
     {
         step: '02',
@@ -218,7 +193,7 @@ const HIRING_STEPS = [
     {
         step: '04',
         title: 'Cohort Onboarding',
-        desc: 'Receive your formal offer and get matched to the upcoming intake cycle: January, May, or September.',
+        desc: 'Receive your formal offer and onboard with your batch at the start of the January, May, or September cohort.',
     },
 ];
 
@@ -240,13 +215,34 @@ function AnimatedRim({ layoutId, active, reducedMotion }) {
     );
 }
 
-export default function Internship() {
+export async function getStaticProps() {
+    return {
+        props: {
+            initialSchedule: evaluateCohortSchedule(new Date()),
+        },
+    };
+}
+
+export default function Internship({ initialSchedule }) {
     const prefersReducedMotion = useReducedMotion();
-    const [activeIntakeIdx, setActiveIntakeIdx] = useState(1);
+    const [schedule, setSchedule] = useState(
+        () => initialSchedule || evaluateCohortSchedule(new Date())
+    );
+    const [activeIntakeIdx, setActiveIntakeIdx] = useState(
+        () => (initialSchedule ? initialSchedule.highlightedIndex : 1)
+    );
     const [activeTrackIdx, setActiveTrackIdx] = useState(null);
     const [copied, setCopied] = useState(false);
 
+    // Re-evaluate automatically on client so annual windows open/close without rebuilding
+    useEffect(() => {
+        const live = evaluateCohortSchedule(new Date());
+        setSchedule(live);
+        setActiveIntakeIdx(live.highlightedIndex);
+    }, []);
+
     const careersEmail = SITE_CONFIG.contact.careersEmail;
+    const { cohorts, openCohort, nextCohort, anyOpen } = schedule;
 
     const handleCopyEmail = () => {
         if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -256,21 +252,23 @@ export default function Internship() {
         }
     };
 
-    const generalApplyHref = `mailto:${careersEmail}?subject=${encodeURIComponent(
-        'Engineering Internship Application - Codiora Tech'
-    )}`;
+    const activeApplyHref = openCohort
+        ? `mailto:${careersEmail}?subject=${encodeURIComponent(
+              `Internship Application (${openCohort.month} Cohort) - Codiora Tech`
+          )}`
+        : null;
 
     return (
         <>
             <SEO
                 title="Engineering Internship Program | Codiora Tech"
-                description="Launch your engineering career at Codiora Tech. Paid internship program with 3 annual intakes in January, May, and September across 5 engineering tracks."
+                description="Launch your engineering career at Codiora Tech. Paid internship program with 3 scheduled annual intakes in January, May, and September across 5 engineering tracks."
                 canonicalPath="/internship"
                 breadcrumbs={[{ label: 'Internship', href: '/internship' }]}
             />
 
             {/* ============================================================
-                1. FRAMED SOFT-SAGE HERO + ROLLING ADMISSIONS PANEL
+                1. FRAMED SOFT-SAGE HERO + SCHEDULED ADMISSIONS PANEL
             ============================================================ */}
             <section className="bg-white pt-24 sm:pt-28 pb-8 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-7xl mx-auto">
@@ -292,11 +290,19 @@ export default function Internship() {
                                 {/* Left Hero Editorial Copy & Key Metrics */}
                                 <ScrollReveal y={18} duration={0.55} className="lg:col-span-7">
                                     <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-line text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-forest mb-6 shadow-sm">
-                                        <span className="relative flex h-2 w-2" aria-hidden="true">
-                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75" />
-                                            <span className="relative inline-flex rounded-full h-2 w-2 bg-forest" />
+                                        {anyOpen ? (
+                                            <span className="relative flex h-2 w-2" aria-hidden="true">
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75" />
+                                                <span className="relative inline-flex rounded-full h-2 w-2 bg-forest" />
+                                            </span>
+                                        ) : (
+                                            <span className="w-2 h-2 rounded-full bg-ink-muted" aria-hidden="true" />
+                                        )}
+                                        <span>
+                                            {anyOpen
+                                                ? `${openCohort.month} Cohort Open · ${openCohort.windowLabel}`
+                                                : `Applications Closed · Next Window: ${nextCohort.windowLabel}`}
                                         </span>
-                                        <span>Applications Always Open · 3 Annual Intakes</span>
                                     </div>
 
                                     <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.75rem] font-medium tracking-[-0.035em] leading-[1.05] text-[#0D1410]">
@@ -323,58 +329,90 @@ export default function Internship() {
                                     </div>
                                 </ScrollReveal>
 
-                                {/* Right Floating Rolling Admissions Card */}
+                                {/* Right Floating Automated Schedule Card */}
                                 <ScrollReveal y={22} delay={0.08} className="lg:col-span-5">
                                     <div className="bg-white border border-line rounded-[24px] p-6 sm:p-7 shadow-card">
                                         <div className="flex items-center justify-between gap-3 mb-4">
                                             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                                                Status
+                                                Admissions Status
                                             </span>
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E3EEDB] text-forest text-[11px] font-semibold uppercase tracking-wider">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
-                                                Always Open
-                                            </span>
+                                            {anyOpen ? (
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E3EEDB] text-forest text-[11px] font-semibold uppercase tracking-wider">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
+                                                    {openCohort.month} Open
+                                                </span>
+                                            ) : (
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F6F3] border border-line text-ink-muted text-[11px] font-semibold uppercase tracking-wider">
+                                                    <Clock className="w-3 h-3" aria-hidden="true" />
+                                                    Currently Closed
+                                                </span>
+                                            )}
                                         </div>
 
                                         <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
-                                            Rolling Admissions
+                                            Scheduled Cohort Windows
                                         </h2>
                                         <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
-                                            Applications are reviewed continuously. Apply now to secure placement in our next cohort intake.
+                                            {anyOpen
+                                                ? `Applications for the ${openCohort.month} Cohort are open now (${openCohort.windowLabel}). Submit your profile before the window closes.`
+                                                : `All intake windows are currently closed. Next scheduled window opens ${nextCohort.openStartLabel} (${nextCohort.windowLabel}) for the ${nextCohort.month} Cohort.`}
                                         </p>
 
                                         <div className="mt-5 pt-5 border-t border-line">
                                             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-3">
-                                                Next Upcoming Intakes
+                                                Annual Application Windows
                                             </p>
                                             <div className="space-y-2.5">
-                                                {COHORT_INTAKES.map((intake) => (
+                                                {cohorts.map((intake) => (
                                                     <div
                                                         key={intake.id}
-                                                        className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#F9FAF8] border border-line/80 text-xs sm:text-sm"
+                                                        className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#F9FAF8] border border-line/80 text-xs"
                                                     >
-                                                        <span className="inline-flex items-center gap-2 font-medium text-[#0D1410]">
+                                                        <div className="flex items-center gap-2 min-w-0">
                                                             <Calendar
                                                                 className="w-3.5 h-3.5 text-sage shrink-0"
                                                                 aria-hidden="true"
                                                             />
-                                                            <span>{intake.cohort}</span>
-                                                        </span>
-                                                        <span className="font-heading font-semibold text-forest">
-                                                            {intake.month}
+                                                            <div className="min-w-0">
+                                                                <span className="font-semibold text-[#0D1410] block leading-tight">
+                                                                    {intake.month} Cohort
+                                                                </span>
+                                                                <span className="text-[11px] text-ink-muted">
+                                                                    {intake.windowLabel}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <span
+                                                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0 ${
+                                                                intake.isOpen
+                                                                    ? 'bg-[#E3EEDB] text-forest'
+                                                                    : 'bg-white border border-line text-ink-muted'
+                                                            }`}
+                                                        >
+                                                            {intake.isOpen ? 'Open' : 'Closed'}
                                                         </span>
                                                     </div>
                                                 ))}
                                             </div>
                                         </div>
 
-                                        <a
-                                            href="#apply-now"
-                                            className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-forest hover:bg-sage text-white text-sm font-semibold transition-colors shadow-soft"
-                                        >
-                                            <span>Apply for Internship</span>
-                                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                                        </a>
+                                        {anyOpen ? (
+                                            <a
+                                                href="#apply-now"
+                                                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-forest hover:bg-sage text-white text-sm font-semibold transition-colors shadow-soft"
+                                            >
+                                                <span>Apply for {openCohort.month} Cohort</span>
+                                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                            </a>
+                                        ) : (
+                                            <a
+                                                href="#cohort-schedule"
+                                                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#F4F6F3] hover:bg-[#E7ECE5] border border-line text-forest text-sm font-semibold transition-colors"
+                                            >
+                                                <Clock className="w-4 h-4 text-sage" aria-hidden="true" />
+                                                <span>Next Window: {nextCohort.openStartLabel}</span>
+                                            </a>
+                                        )}
                                     </div>
                                 </ScrollReveal>
                             </div>
@@ -384,23 +422,26 @@ export default function Internship() {
             </section>
 
             {/* ============================================================
-                2. ANNUAL COHORT SCHEDULE — 3 COHORT INTAKES EVERY YEAR
+                2. ANNUAL COHORT SCHEDULE — AUTO-SCHEDULED WINDOWS
             ============================================================ */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
+            <section
+                id="cohort-schedule"
+                className="scroll-mt-24 py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white"
+            >
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Annual Cohort Schedule"
                         title="3 Cohort Intakes Every Year"
-                        description="We recruit new engineering batches 3 times annually. You can submit your application at any time; qualified candidates are placed in the next available intake."
+                        description="Applications open automatically during each cohort's scheduled window (Asia/Dhaka time): Nov 15 to Dec 25 for January, Mar 20 to Apr 25 for May, and Jul 20 to Aug 25 for September."
                         className="mb-12 sm:mb-14"
                     />
 
                     <StaggerContainer
                         stagger={0.1}
                         className="grid grid-cols-1 md:grid-cols-3 gap-6"
-                        onMouseLeave={() => setActiveIntakeIdx(1)}
+                        onMouseLeave={() => setActiveIntakeIdx(schedule.highlightedIndex)}
                     >
-                        {COHORT_INTAKES.map((intake, idx) => {
+                        {cohorts.map((intake, idx) => {
                             const isHighlighted = activeIntakeIdx === idx;
                             const intakeMailHref = `mailto:${careersEmail}?subject=${encodeURIComponent(
                                 `Internship Application (${intake.month} Cohort) - Codiora Tech`
@@ -424,7 +465,9 @@ export default function Internship() {
 
                                         <div className="relative z-10">
                                             <div className="flex items-center justify-between gap-2 mb-6">
-                                                <TechBadge variant="lime">{intake.badge}</TechBadge>
+                                                <TechBadge variant={intake.isOpen ? 'lime' : 'light'}>
+                                                    {intake.badge}
+                                                </TechBadge>
                                                 <span className="text-xs font-medium text-ink-muted">
                                                     {intake.tag}
                                                 </span>
@@ -440,7 +483,12 @@ export default function Internship() {
                                                 {intake.cohort} · {intake.dates}
                                             </p>
 
-                                            <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-white/90 border border-line/80">
+                                            <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-line/90 text-xs font-medium text-forest">
+                                                <Calendar className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
+                                                <span>Window: {intake.windowLabel}</span>
+                                            </div>
+
+                                            <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-white/90 border border-line/80">
                                                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-forest mb-1.5">
                                                     Key Curriculum Focus
                                                 </p>
@@ -451,17 +499,31 @@ export default function Internship() {
                                         </div>
 
                                         <div className="relative z-10 mt-6 pt-5 border-t border-line flex items-center justify-between gap-3">
-                                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-forest">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-sage" aria-hidden="true" />
-                                                Applications Open
-                                            </span>
-                                            <a
-                                                href={intakeMailHref}
-                                                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-forest hover:text-sage transition-colors"
-                                            >
-                                                <span>Apply for {intake.month}</span>
-                                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                            </a>
+                                            {intake.isOpen ? (
+                                                <>
+                                                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
+                                                        Applications Open
+                                                    </span>
+                                                    <a
+                                                        href={intakeMailHref}
+                                                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-forest hover:text-sage transition-colors"
+                                                    >
+                                                        <span>Apply for {intake.month}</span>
+                                                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                                    </a>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                                                        <Lock className="w-3.5 h-3.5 text-ink-muted" aria-hidden="true" />
+                                                        Applications Closed
+                                                    </span>
+                                                    <span className="text-xs font-semibold text-ink-muted">
+                                                        Opens {intake.openStartLabel}
+                                                    </span>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
                                 </StaggerItem>
@@ -479,7 +541,7 @@ export default function Internship() {
                     <SectionHeader
                         eyebrow="Specialized Tracks"
                         title="Choose Your Engineering Track"
-                        description="Pick the track that aligns with your technical ambition. All tracks run concurrently across our January, May, and September cohorts."
+                        description="Explore each track curriculum to prepare your portfolio ahead of the next scheduled cohort window. All tracks run across January, May, and September cohorts."
                         className="mb-12 sm:mb-14"
                     />
 
@@ -515,10 +577,17 @@ export default function Internship() {
                                                 <div className="w-12 h-12 rounded-full bg-[#9BB08E] text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                                                     <Icon className="w-5 h-5" aria-hidden="true" />
                                                 </div>
-                                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF4E9] border border-[#D4E3CC] text-[11px] font-semibold uppercase tracking-wider text-forest">
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
-                                                    Always Open
-                                                </span>
+                                                {anyOpen ? (
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF4E9] border border-[#D4E3CC] text-[11px] font-semibold uppercase tracking-wider text-forest">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
+                                                        {openCohort.month} Open
+                                                    </span>
+                                                ) : (
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F6F3] border border-line text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                                                        <Clock className="w-3 h-3" aria-hidden="true" />
+                                                        Opens {nextCohort.openStartLabel}
+                                                    </span>
+                                                )}
                                             </div>
 
                                             <h3 className="font-heading text-xl sm:text-[1.45rem] font-medium tracking-[-0.02em] text-[#0D1410] mb-3 group-hover:text-sage transition-colors">
@@ -543,7 +612,9 @@ export default function Internship() {
                                                 3 Intakes / Year
                                             </span>
                                             <span className="inline-flex items-center gap-1.5 font-semibold text-forest group-hover:text-sage transition-colors">
-                                                <span>View Curriculum &amp; Apply</span>
+                                                <span>
+                                                    {anyOpen ? 'View Curriculum & Apply' : 'View Curriculum'}
+                                                </span>
                                                 <ArrowRight
                                                     className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
                                                     aria-hidden="true"
@@ -645,7 +716,7 @@ export default function Internship() {
             </section>
 
             {/* ============================================================
-                6. DIRECT APPLICATION CTA — READY TO BUILD SOFTWARE THAT MATTERS
+                6. DIRECT APPLICATION CTA (AUTOMATICALLY OPENS / CLOSES)
             ============================================================ */}
             <section
                 id="apply-now"
@@ -678,49 +749,81 @@ export default function Internship() {
                     <div className="relative z-10 max-w-7xl mx-auto">
                         <ScrollReveal y={20} className="max-w-3xl">
                             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/35 backdrop-blur-sm text-xs font-semibold uppercase tracking-[0.12em] text-white mb-6">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#B8E986]" aria-hidden="true" />
-                                Accepting Applications 365 Days a Year
+                                <span
+                                    className={`w-1.5 h-1.5 rounded-full ${
+                                        anyOpen ? 'bg-[#B8E986]' : 'bg-white/70'
+                                    }`}
+                                    aria-hidden="true"
+                                />
+                                {anyOpen
+                                    ? `${openCohort.month} Cohort Window Open (${openCohort.windowLabel})`
+                                    : `Applications Closed · Next Window Opens ${nextCohort.openStartLabel}`}
                             </span>
 
                             <h2 className="font-heading text-3xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-[-0.03em] leading-[1.1] text-white">
-                                Ready to Build Software That Actually Matters?
+                                {anyOpen
+                                    ? 'Ready to Build Software That Actually Matters?'
+                                    : `Prepare for the Upcoming ${nextCohort.month} Cohort`}
                             </h2>
 
                             <p className="mt-5 text-sm sm:text-base text-white/95 leading-relaxed max-w-xl">
-                                We recruit interns 3 times a year in <strong>January</strong>, <strong>May</strong>, and <strong>September</strong>. Send us your resume, GitHub profile, and a note about what you want to master.
+                                {anyOpen
+                                    ? `Applications are open for the ${openCohort.month} Cohort (${openCohort.windowLabel}). Send us your resume, GitHub profile, and a short note about what you want to build.`
+                                    : `All three intake windows open automatically each year: January (Nov 15 to Dec 25), May (Mar 20 to Apr 25), and September (Jul 20 to Aug 25). The next window opens on ${nextCohort.openStartLabel} for our ${nextCohort.month} Cohort.`}
                             </p>
 
                             <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5">
-                                <a
-                                    href={generalApplyHref}
-                                    className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full bg-white hover:bg-[#EAF4E2] text-[#0D1410] text-xs sm:text-sm font-semibold transition-colors shadow-soft"
-                                >
-                                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                                    <span>Apply via Email Now</span>
-                                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                                </a>
+                                {anyOpen && activeApplyHref ? (
+                                    <>
+                                        <a
+                                            href={activeApplyHref}
+                                            className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full bg-white hover:bg-[#EAF4E2] text-[#0D1410] text-xs sm:text-sm font-semibold transition-colors shadow-soft"
+                                        >
+                                            <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                            <span>Apply for {openCohort.month} Cohort</span>
+                                            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                        </a>
 
-                                <button
-                                    type="button"
-                                    onClick={handleCopyEmail}
-                                    className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-forest/35 hover:bg-forest/55 text-white border border-white/55 backdrop-blur-sm text-xs sm:text-sm font-semibold transition-colors"
-                                >
-                                    {copied ? (
-                                        <>
-                                            <Check className="w-4 h-4 text-[#B8E986] shrink-0" aria-hidden="true" />
-                                            <span>Copied {careersEmail}</span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
-                                            <span>Copy {careersEmail}</span>
-                                        </>
-                                    )}
-                                </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleCopyEmail}
+                                            className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-forest/35 hover:bg-forest/55 text-white border border-white/55 backdrop-blur-sm text-xs sm:text-sm font-semibold transition-colors"
+                                        >
+                                            {copied ? (
+                                                <>
+                                                    <Check className="w-4 h-4 text-[#B8E986] shrink-0" aria-hidden="true" />
+                                                    <span>Copied {careersEmail}</span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                                    <span>Copy {careersEmail}</span>
+                                                </>
+                                            )}
+                                        </button>
+                                    </>
+                                ) : (
+                                    <>
+                                        <span
+                                            className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full bg-white/20 text-white border border-white/35 text-xs sm:text-sm font-semibold cursor-not-allowed"
+                                        >
+                                            <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                            <span>Applications Closed Until {nextCohort.openStartLabel}</span>
+                                        </span>
+
+                                        <Link
+                                            href="/codecamp"
+                                            className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full bg-white hover:bg-[#EAF4E2] text-[#0D1410] text-xs sm:text-sm font-semibold transition-colors shadow-soft"
+                                        >
+                                            <span>Prepare with CodeCamp</span>
+                                            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                        </Link>
+                                    </>
+                                )}
                             </div>
 
                             <p className="mt-7 text-xs font-medium text-white/90 tracking-wide">
-                                3 Annual Cohorts: Jan, May, Sep · 100% Paid Program
+                                Annual Windows: Jan (Nov 15 to Dec 25) · May (Mar 20 to Apr 25) · Sep (Jul 20 to Aug 25)
                             </p>
                         </ScrollReveal>
                     </div>

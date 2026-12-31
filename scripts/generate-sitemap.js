@@ -5,7 +5,7 @@ async function generate() {
     const { servicesData } = await import('../lib/services.js');
     const { portfolioProjects } = await import('../lib/portfolio.js');
     const { insightsList } = await import('../lib/insights.js');
-    const { getAllCareerSlugs } = await import('../lib/careers.js');
+    const { getOpenCareerSlugs } = await import('../lib/careers.js');
 
     const today = new Date().toISOString().split('T')[0];
 
@@ -31,6 +31,7 @@ async function generate() {
         { loc: '/pricing', priority: '0.8', changefreq: 'monthly' },
         { loc: '/leadership', priority: '0.7', changefreq: 'monthly' },
         { loc: '/why-us', priority: '0.8', changefreq: 'monthly' },
+        { loc: '/standards', priority: '0.8', changefreq: 'monthly' },
         { loc: '/skills', priority: '0.8', changefreq: 'monthly' },
         { loc: '/partner-program', priority: '0.7', changefreq: 'monthly' },
         { loc: '/privacy-policy', priority: '0.5', changefreq: 'yearly' },
@@ -70,7 +71,7 @@ async function generate() {
         changefreq: 'monthly',
     }));
 
-    const careerRoutes = getAllCareerSlugs().map((slug) => ({
+    const careerRoutes = getOpenCareerSlugs().map((slug) => ({
         loc: `/careers/${slug}`,
         priority: '0.7',
         changefreq: 'monthly',

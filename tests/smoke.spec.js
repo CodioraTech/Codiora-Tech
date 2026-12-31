@@ -13,6 +13,16 @@ const KEY_PAGES = [
     { path: '/portfolio/neonmarket', titleExpected: 'NeonMarket' },
     { path: '/process', titleExpected: 'Development Process' },
     { path: '/why-us', titleExpected: 'Why Codiora Tech' },
+    { path: '/standards', titleExpected: 'Engineering Standards' },
+    { path: '/partners', titleExpected: 'Partnerships' },
+    { path: '/partner-program', titleExpected: 'Partner Program' },
+    { path: '/platform', titleExpected: 'Platform & Architecture' },
+    { path: '/expertise', titleExpected: 'Technology Expertise' },
+    { path: '/history', titleExpected: 'Our Story' },
+    { path: '/team', titleExpected: 'Our Team' },
+    { path: '/culture', titleExpected: 'Engineering Culture' },
+    { path: '/testimonials', titleExpected: 'Client Feedback' },
+    { path: '/codecamp', titleExpected: 'CodeCamp' },
     { path: '/careers', titleExpected: 'Careers' },
     { path: '/internship', titleExpected: 'Engineering Internship Program' },
     { path: '/internship/ai-data-science', titleExpected: 'AI & Data Science' },
@@ -150,11 +160,13 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         expect(pageErrors).toEqual([]);
     });
 
-    test('Missing routes render custom 404 page cleanly without runtime errors', async ({ page }) => {
+    test('Missing routes and closed career detail routes render custom 404 cleanly', async ({ page }) => {
         const missingRoutes = [
             '/nonexistent-page-check',
             '/blog/nonexistent-post',
             '/services/nonexistent-service',
+            '/careers/ai-integrated-full-stack-engineer',
+            '/careers/senior-full-stack-engineer',
         ];
         const pageErrors = [];
         page.on('pageerror', (err) => pageErrors.push(err.message));
@@ -166,6 +178,74 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             await expect(page.locator('a:has-text("Back to Home")')).toBeVisible();
         }
         expect(pageErrors).toEqual([]);
+    });
+
+    test('Careers page locks closed role cards and hides career email when no roles are open', async ({ page }) => {
+        await page.goto('/careers', { waitUntil: 'domcontentloaded' });
+
+        // Closed roles must not link to detail pages
+        await expect(page.locator('main a[href^="/careers/"]')).toHaveCount(0);
+        await expect(page.locator('text=Applications Closed').first()).toBeVisible();
+
+        // Career email must be completely hidden when zero jobs are open
+        const mainText = await page.locator('main').innerText();
+        expect(mainText).not.toContain('career@codioratech.com');
+        await expect(page.locator('main a[href*="career@codioratech.com"]')).toHaveCount(0);
+    });
+
+    test('Internship page enforces automatic annual cohort windows cleanly', async ({ page }) => {
+        await page.goto('/internship', { waitUntil: 'domcontentloaded' });
+
+        const mainText = await page.locator('main').innerText();
+        expect(mainText).toContain('Nov 15 to Dec 25');
+        expect(mainText).toContain('Mar 20 to Apr 25');
+        expect(mainText).toContain('Jul 20 to Aug 25');
+
+        // On dates outside Nov 15-Dec 25, January Cohort must show Applications Closed and no apply link
+        await expect(page.locator('a:has-text("Apply for January")')).toHaveCount(0);
+    });
+
+    test('Homepage Our Standards shows 5 stars and View all navigates to /standards', async ({ page }) => {
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+        const starGroups = page.locator('[aria-label="5 out of 5 engineering standard"]');
+        await expect(starGroups).toHaveCount(3);
+        await expect(starGroups.first().locator('svg')).toHaveCount(5);
+
+        const viewStandards = page.locator('main a[href="/standards"]');
+        await expect(viewStandards).toBeVisible();
+        await viewStandards.click();
+        await expect(page).toHaveURL(/\/standards$/);
+        await expect(page.locator('h1')).toContainText('Standards that speak volumes');
+    });
+
+    test('Expanded FAQ supports category filtering and instant search', async ({ page }) => {
+        await page.goto('/faq', { waitUntil: 'domcontentloaded' });
+        const searchInput = page.locator('input[type="search"]');
+        await expect(searchInput).toBeVisible();
+        await searchInput.fill('NDA');
+        await expect(page.locator('text=Do you sign a Mutual NDA')).toBeVisible();
+    });
+
+    test('Complete 4-column Footer exposes all pages while keeping clean legal bar and brand column', async ({ page }) => {
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        const footer = page.locator('footer');
+
+        await expect(footer.locator('a[href="/standards"]')).toBeVisible();
+        await expect(footer.locator('a[href="/nda"]')).toHaveText('NDA');
+        await expect(footer.locator('a[href="/partners"]')).toBeVisible();
+        await expect(footer.locator('a[href="/platform"]')).toBeVisible();
+        await expect(footer.locator('a[href="/expertise"]')).toBeVisible();
+        await expect(footer.locator('a[href="/history"]')).toBeVisible();
+        await expect(footer.locator('a[href="/team"]')).toBeVisible();
+        await expect(footer.locator('a[href="/culture"]')).toBeVisible();
+        await expect(footer.locator('a[href="/testimonials"]')).toBeVisible();
+        await expect(footer.locator('a[href="/codecamp"]')).toBeVisible();
+        await expect(footer.locator('a[href="/partner-program"]')).toBeVisible();
+        await expect(footer.locator('a[href="/internship"]')).toBeVisible();
+        await expect(footer.locator('a[href="/faq"]')).toBeVisible();
+        await expect(footer.locator('a[href*="wa.me"]')).toHaveCount(0);
+        await expect(footer).toContainText('2027 Codiora Tech. All rights reserved.');
     });
 
     test('Contact Form fields, validation, and honeypot mitigation', async ({ page }) => {

@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Calendar, Check, CheckCircle2, Copy, Mail } from 'lucide-react';
+import { ArrowLeft, Calendar, Check, CheckCircle2, Clock, Copy, Lock, Mail } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import TechBadge from '@/components/ui/TechBadge';
 import Button from '@/components/ui/Button';
-import { COHORT_INTAKES, INTERNSHIP_TRACKS } from '../internship';
+import { INTERNSHIP_TRACKS } from '../internship';
+import { evaluateCohortSchedule } from '@/lib/internshipSchedule';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export async function getStaticPaths() {
@@ -24,23 +25,35 @@ export async function getStaticProps({ params }) {
         props: {
             track,
             slug: params.slug,
+            initialSchedule: evaluateCohortSchedule(new Date()),
         },
     };
 }
 
-export default function InternshipDetail({ track, slug }) {
+export default function InternshipDetail({ track, slug, initialSchedule }) {
+    const [schedule, setSchedule] = useState(
+        () => initialSchedule || evaluateCohortSchedule(new Date())
+    );
     const [copied, setCopied] = useState(false);
 
+    useEffect(() => {
+        setSchedule(evaluateCohortSchedule(new Date()));
+    }, []);
+
     if (!track) return null;
+
+    const { cohorts, openCohort, nextCohort, anyOpen } = schedule;
 
     const breadcrumbs = [
         { label: 'Internship', href: '/internship' },
         { label: track.title, href: `/internship/${slug}` },
     ];
 
-    const mailtoHref = `mailto:${SITE_CONFIG.contact.careersEmail}?subject=${encodeURIComponent(
-        `Internship Application: ${track.title} - Codiora Tech`
-    )}`;
+    const mailtoHref = openCohort
+        ? `mailto:${SITE_CONFIG.contact.careersEmail}?subject=${encodeURIComponent(
+              `Internship Application: ${track.title} (${openCohort.month} Cohort) - Codiora Tech`
+          )}`
+        : null;
 
     const handleCopy = () => {
         if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -68,7 +81,11 @@ export default function InternshipDetail({ track, slug }) {
                     <>
                         <TechBadge variant="lime">{track.duration} · Paid Stipend</TechBadge>
                         <TechBadge variant="white">{track.location}</TechBadge>
-                        <TechBadge variant="white">3 Annual Intakes</TechBadge>
+                        <TechBadge variant="white">
+                            {anyOpen
+                                ? `${openCohort.month} Cohort Open`
+                                : `Next Window: ${nextCohort.openStartLabel}`}
+                        </TechBadge>
                     </>
                 }
                 actions={
@@ -152,61 +169,97 @@ export default function InternshipDetail({ track, slug }) {
 
                     <aside className="lg:col-span-4 lg:sticky lg:top-28 bg-white border border-line rounded-[24px] p-7 shadow-card space-y-5">
                         <div>
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E3EEDB] text-forest text-[11px] font-semibold uppercase tracking-wider mb-3">
-                                <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
-                                Always Open
-                            </span>
+                            {anyOpen ? (
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E3EEDB] text-forest text-[11px] font-semibold uppercase tracking-wider mb-3">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-forest" aria-hidden="true" />
+                                    {openCohort.month} Cohort Open
+                                </span>
+                            ) : (
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F6F3] border border-line text-ink-muted text-[11px] font-semibold uppercase tracking-wider mb-3">
+                                    <Clock className="w-3 h-3" aria-hidden="true" />
+                                    Applications Closed
+                                </span>
+                            )}
                             <h2 className="font-heading text-xl font-medium text-[#0D1410]">
-                                Apply for {track.title}
+                                {anyOpen ? `Apply for ${track.title}` : `${track.title} Admissions`}
                             </h2>
                             <p className="text-sm text-ink-muted leading-relaxed mt-2">
-                                Send your resume, GitHub or project links, and a brief note on what you want to build to{' '}
-                                <span className="font-semibold text-forest">
-                                    {SITE_CONFIG.contact.careersEmail}
-                                </span>
-                                .
+                                {anyOpen
+                                    ? `Applications are open for the ${openCohort.month} Cohort (${openCohort.windowLabel}). Send your resume, GitHub links, and a brief note to ${SITE_CONFIG.contact.careersEmail}.`
+                                    : `Applications for this track are currently closed. The next cohort window opens on ${nextCohort.openStartLabel} (${nextCohort.windowLabel}) for the ${nextCohort.month} Cohort.`}
                             </p>
                         </div>
 
                         <div className="space-y-2 pt-3 border-t border-line">
                             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage">
-                                Annual Cohorts
+                                Scheduled Intake Windows
                             </p>
-                            {COHORT_INTAKES.map((intake) => (
+                            {cohorts.map((intake) => (
                                 <div
                                     key={intake.id}
-                                    className="flex items-center justify-between text-xs px-3.5 py-2 rounded-xl bg-[#F9FAF8] border border-line/80"
+                                    className="flex items-center justify-between gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-[#F9FAF8] border border-line/80"
                                 >
-                                    <span className="inline-flex items-center gap-1.5 text-ink-secondary">
-                                        <Calendar className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
-                                        {intake.cohort}
+                                    <div className="flex items-center gap-1.5 min-w-0">
+                                        <Calendar className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
+                                        <div className="min-w-0">
+                                            <span className="font-semibold text-[#0D1410] block">
+                                                {intake.month} Cohort
+                                            </span>
+                                            <span className="text-[11px] text-ink-muted">
+                                                {intake.windowLabel}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span
+                                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0 ${
+                                            intake.isOpen
+                                                ? 'bg-[#E3EEDB] text-forest'
+                                                : 'bg-white border border-line text-ink-muted'
+                                        }`}
+                                    >
+                                        {intake.isOpen ? 'Open' : 'Closed'}
                                     </span>
-                                    <span className="font-semibold text-forest">{intake.month}</span>
                                 </div>
                             ))}
                         </div>
 
                         <div className="space-y-3 pt-2">
-                            <Button href={mailtoHref} variant="primary" size="md" external arrow className="w-full">
-                                <span className="inline-flex items-center gap-2">
-                                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                                    <span>Apply via Email</span>
-                                </span>
-                            </Button>
-                            <button
-                                type="button"
-                                onClick={handleCopy}
-                                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#F9FAF8] border border-line hover:border-forest/30 text-xs font-semibold text-forest transition-colors"
-                            >
-                                {copied ? (
-                                    <Check className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
-                                ) : (
-                                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                                )}
-                                <span>
-                                    {copied ? 'Email Copied' : `Copy ${SITE_CONFIG.contact.careersEmail}`}
-                                </span>
-                            </button>
+                            {anyOpen && mailtoHref ? (
+                                <>
+                                    <Button href={mailtoHref} variant="primary" size="md" external arrow className="w-full">
+                                        <span className="inline-flex items-center gap-2">
+                                            <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                            <span>Apply via Email</span>
+                                        </span>
+                                    </Button>
+                                    <button
+                                        type="button"
+                                        onClick={handleCopy}
+                                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#F9FAF8] border border-line hover:border-forest/30 text-xs font-semibold text-forest transition-colors"
+                                    >
+                                        {copied ? (
+                                            <Check className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
+                                        ) : (
+                                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                                        )}
+                                        <span>
+                                            {copied ? 'Email Copied' : `Copy ${SITE_CONFIG.contact.careersEmail}`}
+                                        </span>
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <div
+                                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#F4F6F3] border border-line text-xs font-semibold text-ink-muted cursor-not-allowed"
+                                    >
+                                        <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                        <span>Applications Closed · Opens {nextCohort.openStartLabel}</span>
+                                    </div>
+                                    <Button href="/codecamp" variant="secondary" size="sm" arrow className="w-full">
+                                        Prepare with CodeCamp
+                                    </Button>
+                                </>
+                            )}
                         </div>
                     </aside>
                 </div>

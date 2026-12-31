@@ -5,11 +5,11 @@ import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import TechBadge from '@/components/ui/TechBadge';
 import Button from '@/components/ui/Button';
-import { getAllCareerSlugs, getCareerBySlug } from '@/lib/careers';
+import { getCareerBySlug, getOpenCareerSlugs } from '@/lib/careers';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export async function getStaticPaths() {
-    const paths = getAllCareerSlugs().map((slug) => ({
+    const paths = getOpenCareerSlugs().map((slug) => ({
         params: { slug },
     }));
     return { paths, fallback: false };
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
     const role = getCareerBySlug(params.slug);
-    if (!role) {
+    if (!role || role.status !== 'open') {
         return { notFound: true };
     }
     return {
@@ -28,12 +28,11 @@ export async function getStaticProps({ params }) {
     };
 }
 
-export default function CareerDetail({ role, slug }) {
+export default function CareerDetail({ role }) {
     const [copied, setCopied] = useState(false);
 
-    if (!role) return null;
+    if (!role || role.status !== 'open') return null;
 
-    const isOpen = role.status === 'open';
     const mailtoHref = `mailto:${SITE_CONFIG.contact.careersEmail}?subject=${encodeURIComponent(
         `Application: ${role.title} - Codiora Tech`
     )}`;
@@ -67,9 +66,7 @@ export default function CareerDetail({ role, slug }) {
                 breadcrumbs={breadcrumbs}
                 meta={
                     <>
-                        <TechBadge variant={isOpen ? 'lime' : 'light'}>
-                            {isOpen ? 'Actively Hiring' : 'Closed'}
-                        </TechBadge>
+                        <TechBadge variant="lime">Actively Hiring</TechBadge>
                         <TechBadge variant="white">{role.level}</TechBadge>
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
                             <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -92,12 +89,12 @@ export default function CareerDetail({ role, slug }) {
                 }
             />
 
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     {/* Role Details */}
-                    <div className="lg:col-span-8 space-y-8">
-                        <div className="bg-white border border-line rounded-3xl p-7 sm:p-9 shadow-soft">
-                            <h2 className="font-heading text-2xl font-bold text-forest mb-5">
+                    <div className="lg:col-span-8 space-y-7">
+                        <div className="bg-white border border-line rounded-[24px] p-7 sm:p-9 shadow-soft">
+                            <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-[#0D1410] mb-5">
                                 Responsibilities
                             </h2>
                             <ul className="space-y-3.5">
@@ -116,8 +113,8 @@ export default function CareerDetail({ role, slug }) {
                             </ul>
                         </div>
 
-                        <div className="bg-white border border-line rounded-3xl p-7 sm:p-9 shadow-soft">
-                            <h2 className="font-heading text-2xl font-bold text-forest mb-5">
+                        <div className="bg-white border border-line rounded-[24px] p-7 sm:p-9 shadow-soft">
+                            <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-[#0D1410] mb-5">
                                 Qualifications
                             </h2>
                             <ul className="space-y-3.5">
@@ -137,8 +134,8 @@ export default function CareerDetail({ role, slug }) {
                         </div>
 
                         {role.bonusSkills && role.bonusSkills.length > 0 && (
-                            <div className="bg-white border border-line rounded-3xl p-7 sm:p-9 shadow-soft">
-                                <h2 className="font-heading text-xl font-bold text-forest mb-4">
+                            <div className="bg-white border border-line rounded-[24px] p-7 sm:p-9 shadow-soft">
+                                <h2 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-4">
                                     Helpful Bonus Experience
                                 </h2>
                                 <ul className="space-y-2.5">
@@ -160,22 +157,20 @@ export default function CareerDetail({ role, slug }) {
                     </div>
 
                     {/* Application Card */}
-                    <aside className="lg:col-span-4 lg:sticky lg:top-28 bg-white border border-line rounded-3xl p-7 shadow-card space-y-6">
+                    <aside className="lg:col-span-4 lg:sticky lg:top-28 bg-white border border-line rounded-[24px] p-7 shadow-card space-y-6">
                         <div>
                             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
                                 How to Apply
                             </span>
                             <h2 className="font-heading text-xl font-medium text-[#0D1410] mt-1.5">
-                                {isOpen ? 'Apply via Email' : 'Position Currently Closed'}
+                                Apply via Email
                             </h2>
                             <p className="text-sm text-ink-muted mt-2 leading-relaxed">
-                                {isOpen
-                                    ? 'Send your resume, GitHub or portfolio links, and a brief note explaining relevant work you have built.'
-                                    : 'This position is currently closed. You may still send your resume and portfolio to stay on file for future hiring cycles.'}
+                                Send your resume, GitHub or portfolio links, and a brief note explaining relevant work you have built.
                             </p>
                         </div>
 
-                        <ol className="space-y-2.5 text-xs text-ink-secondary bg-canvas border border-line rounded-2xl p-4">
+                        <ol className="space-y-2.5 text-xs text-ink-secondary bg-[#F9FAF8] border border-line rounded-2xl p-4">
                             <li>1. Attach your CV / Resume (PDF).</li>
                             <li>2. Include live portfolio, GitHub, or case study links.</li>
                             <li>3. Add a brief paragraph on what you enjoy building.</li>
@@ -183,10 +178,10 @@ export default function CareerDetail({ role, slug }) {
 
                         <div className="space-y-3">
                             <Button href={mailtoHref} variant="primary" size="md" external arrow className="w-full">
-                                {isOpen ? `Apply for ${role.title.split(' ')[0]} Role` : 'Send Profile for Future Openings'}
+                                Apply for {role.title.split(' ')[0]} Role
                             </Button>
 
-                            <div className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-canvas border border-line text-xs">
+                            <div className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-[#F9FAF8] border border-line text-xs">
                                 <span className="inline-flex items-center gap-2 font-semibold text-forest truncate">
                                     <Mail className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
                                     <span className="truncate">{SITE_CONFIG.contact.careersEmail}</span>

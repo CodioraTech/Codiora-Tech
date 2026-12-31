@@ -91,14 +91,14 @@ export default function PartnerApply() {
                 compact
             />
 
-            <section className="py-16 px-5 sm:px-6 lg:px-8 bg-canvas">
-                <div className="max-w-3xl mx-auto bg-white border border-line rounded-3xl p-7 sm:p-10 shadow-card">
+            <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
+                <div className="max-w-3xl mx-auto bg-white border border-line rounded-[26px] p-7 sm:p-10 shadow-card">
                     {status === 'success' ? (
                         <div role="status" className="py-10 text-center space-y-4">
                             <div className="w-14 h-14 rounded-full bg-lime-soft border border-lime-border text-forest flex items-center justify-center mx-auto">
                                 <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
                             </div>
-                            <h2 className="font-heading text-2xl font-bold text-forest">
+                            <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                 Partner Inquiry Submitted
                             </h2>
                             <p className="text-sm text-ink-muted max-w-md mx-auto">

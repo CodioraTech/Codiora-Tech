@@ -9,8 +9,6 @@ import {
     Check,
     CheckCircle2,
     ChevronDown,
-    ChevronLeft,
-    ChevronRight,
     Cloud,
     Code2,
     Cpu,
@@ -18,6 +16,7 @@ import {
     Plus,
     Rocket,
     ShieldCheck,
+    Star,
     Workflow,
 } from 'lucide-react';
 import SEO from '@/components/SEO';
@@ -33,6 +32,7 @@ import {
 import { getCoreServices } from '@/lib/services';
 import { portfolioBySlug } from '@/lib/portfolio';
 import { insightsList } from '@/lib/insights';
+import { ENGINEERING_STANDARDS } from '@/lib/standards';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const SERVICE_ICONS = {
@@ -99,41 +99,6 @@ const WHY_ITEMS = [
         title: 'Security & Compliance First',
         description:
             'Strict input validation, rate limiting, secret hygiene, responsive ergonomics, and WCAG-conscious accessibility are engineered in from day one.',
-    },
-];
-
-const ENGINEERING_STANDARDS = [
-    {
-        step: '01',
-        statement:
-            'Every platform starts with clean data models, modular architecture, and readable TypeScript or JavaScript, so your systems remain fast, maintainable, and ready to scale long after launch.',
-        owner: 'Software Engineering',
-        role: 'Full-Stack & SaaS Architecture',
-        iconKey: 'code',
-    },
-    {
-        step: '02',
-        statement:
-            'We integrate LLMs, RAG retrieval pipelines, and workflow agents where they genuinely remove bottlenecks, backed by strict schema validation, clear fallbacks, and transparent human oversight.',
-        owner: 'Applied AI & Automation',
-        role: 'Intelligent Systems & Workflows',
-        iconKey: 'cpu',
-    },
-    {
-        step: '03',
-        statement:
-            'Server-side input validation, rate limiting, reproducible Docker builds, security headers, and full source-code ownership are engineered as standard defaults across every production release.',
-        owner: 'Cloud & DevOps',
-        role: 'Infrastructure & Security Engineering',
-        iconKey: 'cloud',
-    },
-    {
-        step: '04',
-        statement:
-            'We pair thoughtful UI architecture with WCAG-conscious accessibility, zero-overflow mobile layouts, and automated smoke checks so every release feels crisp across every screen size.',
-        owner: 'Product Design & QA',
-        role: 'Interface Systems & Verification',
-        iconKey: 'design',
     },
 ];
 
@@ -213,21 +178,8 @@ export default function Home() {
     const [activeServiceIdx, setActiveServiceIdx] = useState(1);
     const [activeWorkIdx, setActiveWorkIdx] = useState(null);
     const [activeStandardIdx, setActiveStandardIdx] = useState(1);
-    const [standardsOffset, setStandardsOffset] = useState(0);
 
-    const visibleStandards = [0, 1, 2].map(
-        (slot) => ENGINEERING_STANDARDS[(standardsOffset + slot) % ENGINEERING_STANDARDS.length]
-    );
-
-    const handlePrevStandard = () => {
-        setStandardsOffset(
-            (prev) => (prev - 1 + ENGINEERING_STANDARDS.length) % ENGINEERING_STANDARDS.length
-        );
-    };
-
-    const handleNextStandard = () => {
-        setStandardsOffset((prev) => (prev + 1) % ENGINEERING_STANDARDS.length);
-    };
+    const visibleStandards = ENGINEERING_STANDARDS.slice(0, 3);
 
     return (
         <>
@@ -921,18 +873,17 @@ export default function Home() {
                                             />
 
                                             <div className="relative z-10">
-                                                <div className="flex items-center gap-1.5 mb-6" aria-hidden="true">
-                                                    {[0, 1, 2, 3, 4].map((dot) => (
-                                                        <span
-                                                            key={dot}
-                                                            className={`w-4 h-4 rounded-[4px] flex items-center justify-center ${
-                                                                dot < 4
-                                                                    ? 'bg-[#9BB08E] text-white'
-                                                                    : 'border border-[#9BB08E] text-[#9BB08E]'
-                                                            }`}
-                                                        >
-                                                            <Check className="w-2.5 h-2.5 stroke-[3]" />
-                                                        </span>
+                                                <div
+                                                    role="img"
+                                                    className="flex items-center gap-1 mb-6"
+                                                    aria-label="5 out of 5 engineering standard"
+                                                >
+                                                    {[0, 1, 2, 3, 4].map((starIdx) => (
+                                                        <Star
+                                                            key={starIdx}
+                                                            className="w-4 h-4 fill-[#8EA580] text-[#8EA580]"
+                                                            aria-hidden="true"
+                                                        />
                                                     ))}
                                                 </div>
 
@@ -961,25 +912,14 @@ export default function Home() {
                             })}
                         </StaggerContainer>
 
-                        {/* Carousel Controls Matching Image 1 */}
-                        <div className="mt-8 flex items-center justify-end gap-3">
-                            <button
-                                type="button"
-                                onClick={handlePrevStandard}
-                                aria-label="Show previous engineering standard"
-                                className="w-10 h-10 rounded-full bg-[#F4F5F3] hover:bg-[#E7ECE5] text-ink-muted hover:text-forest flex items-center justify-center transition-colors"
+                        <ScrollReveal y={16} delay={0.12} className="mt-10 sm:mt-12 text-center">
+                            <Link
+                                href="/standards"
+                                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
-                                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={handleNextStandard}
-                                aria-label="Show next engineering standard"
-                                className="w-10 h-10 rounded-full bg-[#0A0F0C] hover:bg-sage text-white flex items-center justify-center transition-colors shadow-soft"
-                            >
-                                <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                            </button>
-                        </div>
+                                View all
+                            </Link>
+                        </ScrollReveal>
                     </div>
                 </section>
 

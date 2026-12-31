@@ -9,6 +9,9 @@ const PAGES_TO_TEST = [
   '/portfolio',
   '/portfolio/neonmarket',
   '/faq',
+  '/standards',
+  '/careers',
+  '/internship',
   '/privacy-policy',
   '/terms-conditions'
 ];
