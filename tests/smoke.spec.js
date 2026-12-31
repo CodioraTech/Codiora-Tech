@@ -132,8 +132,16 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         expect(pageErrors).toEqual([]);
     });
 
-    test('Codiora Insights exposes all 10 required categories, search filtering, and empty search reset', async ({ page }) => {
+    test('Codiora Insights exposes all 10 required categories in clean dropdown filter and search', async ({ page }) => {
         await page.goto('/blog', { waitUntil: 'domcontentloaded' });
+
+        // Ensure zero portfolio screenshots are reused as blog cover images
+        const portfolioCovers = page.locator('main img[src*="/images/portfolio/"]');
+        await expect(portfolioCovers).toHaveCount(0);
+
+        const filterBtn = page.locator('#blog-category-filter-btn');
+        await expect(filterBtn).toBeVisible();
+        await filterBtn.click();
 
         const requiredCategories = [
             'AI & Business Automation',
@@ -149,10 +157,10 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         ];
 
         for (const cat of requiredCategories) {
-            await expect(page.locator(`button[role="tab"]:has-text("${cat}")`)).toBeVisible();
+            await expect(page.locator(`button[role="option"]:has-text("${cat}")`)).toBeVisible();
         }
 
-        await page.locator('button[role="tab"]:has-text("ERP & Business Management")').click();
+        await page.locator('button[role="option"]:has-text("ERP & Business Management")').click();
         await expect(page.locator('a[href="/blog/erp-pos-inventory-management-guide"]').first()).toBeVisible();
 
         const searchInput = page.locator('input[type="search"]');

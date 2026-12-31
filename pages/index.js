@@ -118,13 +118,13 @@ const INSIGHT_CARD_META = {
             'Eliminate repetitive CRM, invoice, and triage work using deterministic APIs paired with grounded AI agents.',
     },
     'custom-software-vs-off-the-shelf': {
-        thumb: '/images/portfolio/keyly-real-estate.webp',
+        thumb: '/images/editorial/blog-custom-software.webp',
         shortTitle: 'Custom Software vs. Off-the-Shelf',
         shortSummary:
             'A clear technical and 3-year cost framework for deciding when ready-made SaaS stops fitting your business.',
     },
     'erp-pos-inventory-management-guide': {
-        thumb: '/images/portfolio/fots-furniture.webp',
+        thumb: '/images/editorial/blog-erp-inventory.webp',
         shortTitle: 'ERP, POS & Inventory Systems',
         shortSummary:
             'How retail chains and wholesalers unify showroom POS, multi-warehouse stock, and e-commerce orders.',

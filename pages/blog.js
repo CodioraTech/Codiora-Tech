@@ -1,7 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Calendar, Clock, Search, X } from 'lucide-react';
+import {
+    ArrowRight,
+    Calendar,
+    Check,
+    ChevronDown,
+    Clock,
+    Search,
+    SlidersHorizontal,
+    X,
+} from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
@@ -15,11 +24,46 @@ import { INSIGHT_CATEGORIES, insightsList } from '@/lib/insights';
 export default function Insights() {
     const [activeCategory, setActiveCategory] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
+    const [filterOpen, setFilterOpen] = useState(false);
+    const filterRef = useRef(null);
+
+    useEffect(() => {
+        if (!filterOpen) return undefined;
+
+        const handleOutsideClick = (event) => {
+            if (filterRef.current && !filterRef.current.contains(event.target)) {
+                setFilterOpen(false);
+            }
+        };
+
+        const handleEscape = (event) => {
+            if (event.key === 'Escape') {
+                setFilterOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleOutsideClick);
+        document.addEventListener('keydown', handleEscape);
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('keydown', handleEscape);
+        };
+    }, [filterOpen]);
 
     const featuredArticles = useMemo(
         () => insightsList.filter((article) => article.featured).slice(0, 3),
         []
     );
+
+    const categoryCounts = useMemo(() => {
+        const counts = { All: insightsList.length };
+        INSIGHT_CATEGORIES.forEach((cat) => {
+            if (cat !== 'All') {
+                counts[cat] = insightsList.filter((a) => a.category === cat).length;
+            }
+        });
+        return counts;
+    }, []);
 
     const filteredArticles = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
@@ -38,7 +82,8 @@ export default function Insights() {
         });
     }, [activeCategory, searchQuery]);
 
-    const showFeaturedStrip = activeCategory === 'All' && !searchQuery.trim();
+    const hasActiveFilter = activeCategory !== 'All' || Boolean(searchQuery.trim());
+    const showFeaturedStrip = !hasActiveFilter;
 
     return (
         <>
@@ -133,7 +178,7 @@ export default function Insights() {
                 </section>
             )}
 
-            {/* Searchable & Categorized Library */}
+            {/* Searchable & Cleanly Filtered Library */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
@@ -143,72 +188,160 @@ export default function Insights() {
                         className="mb-8 sm:mb-10"
                     />
 
-                    {/* Search Bar */}
-                    <div className="relative max-w-2xl mb-7">
-                        <Search
-                            className="w-4 h-4 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
-                            aria-hidden="true"
-                        />
-                        <input
-                            type="search"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search guides (e.g. ERP, POS, RAG chatbot, SaaS MVP, automation, Next.js, Docker)..."
-                            aria-label="Search Codiora Insights articles"
-                            className="w-full bg-[#F9FAF8] border border-line rounded-full pl-11 pr-11 py-3.5 text-sm text-[#0D1410] placeholder:text-ink-muted focus:bg-white focus:border-forest outline-none transition-colors shadow-sm"
-                        />
-                        {searchQuery && (
-                            <button
-                                type="button"
-                                onClick={() => setSearchQuery('')}
-                                aria-label="Clear article search"
-                                className="absolute right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#EEF2EC] hover:bg-[#E1E8DF] text-ink-muted hover:text-forest flex items-center justify-center transition-colors"
-                            >
-                                <X className="w-3.5 h-3.5" aria-hidden="true" />
-                            </button>
-                        )}
-                    </div>
-
-                    {/* 10 Required Category Filters */}
-                    <div
-                        role="tablist"
-                        aria-label="Filter insights by category"
-                        className="flex flex-wrap items-center gap-2 mb-12"
-                    >
-                        {INSIGHT_CATEGORIES.map((category) => {
-                            const count =
-                                category === 'All'
-                                    ? insightsList.length
-                                    : insightsList.filter((a) => a.category === category).length;
-                            const isActive = activeCategory === category;
-
-                            return (
+                    {/* Single-Row Clean Search + Topic Filter Dropdown Bar */}
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
+                        {/* Search Input */}
+                        <div className="relative flex-1">
+                            <Search
+                                className="w-4 h-4 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                                aria-hidden="true"
+                            />
+                            <input
+                                type="search"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Search guides (e.g. ERP, POS, RAG chatbot, SaaS MVP, automation, Docker)..."
+                                aria-label="Search Codiora Insights articles"
+                                className="w-full bg-[#F9FAF8] border border-line rounded-full pl-11 pr-11 py-3.5 text-sm text-[#0D1410] placeholder:text-ink-muted focus:bg-white focus:border-forest outline-none transition-colors shadow-sm"
+                            />
+                            {searchQuery && (
                                 <button
-                                    key={category}
                                     type="button"
-                                    role="tab"
-                                    aria-selected={isActive}
-                                    onClick={() => setActiveCategory(category)}
-                                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all ${
-                                        isActive
-                                            ? 'bg-forest text-white border-forest shadow-soft'
-                                            : 'bg-[#F9FAF8] text-ink-muted border-line hover:border-forest/30 hover:text-forest'
-                                    }`}
+                                    onClick={() => setSearchQuery('')}
+                                    aria-label="Clear article search"
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#EEF2EC] hover:bg-[#E1E8DF] text-ink-muted hover:text-forest flex items-center justify-center transition-colors"
                                 >
-                                    <span>{category}</span>
+                                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                            )}
+                        </div>
+
+                        {/* Compact Accessible Category Filter Dropdown */}
+                        <div ref={filterRef} className="relative sm:w-auto shrink-0">
+                            <button
+                                id="blog-category-filter-btn"
+                                type="button"
+                                aria-haspopup="listbox"
+                                aria-expanded={filterOpen}
+                                onClick={() => setFilterOpen((prev) => !prev)}
+                                className={`w-full sm:w-auto min-w-[230px] inline-flex items-center justify-between gap-3 px-5 py-3.5 rounded-full text-sm font-medium border transition-all shadow-sm ${
+                                    activeCategory !== 'All' || filterOpen
+                                        ? 'bg-forest text-white border-forest'
+                                        : 'bg-[#F9FAF8] text-[#0D1410] border-line hover:bg-white hover:border-forest/35'
+                                }`}
+                            >
+                                <span className="inline-flex items-center gap-2.5 min-w-0">
+                                    <SlidersHorizontal
+                                        className={`w-4 h-4 shrink-0 ${
+                                            activeCategory !== 'All' || filterOpen
+                                                ? 'text-lime-brand'
+                                                : 'text-sage'
+                                        }`}
+                                        aria-hidden="true"
+                                    />
+                                    <span className="truncate max-w-[200px]">
+                                        {activeCategory === 'All' ? 'Filter by Topic' : activeCategory}
+                                    </span>
+                                </span>
+                                <span className="inline-flex items-center gap-2 shrink-0">
                                     <span
                                         className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                                            isActive
+                                            activeCategory !== 'All' || filterOpen
                                                 ? 'bg-lime-brand text-forest'
-                                                : 'bg-white text-ink-muted border border-line'
+                                                : 'bg-white border border-line text-ink-muted'
                                         }`}
                                     >
-                                        {count}
+                                        {categoryCounts[activeCategory] ?? insightsList.length}
                                     </span>
-                                </button>
-                            );
-                        })}
+                                    <ChevronDown
+                                        className={`w-4 h-4 transition-transform duration-200 ${
+                                            filterOpen ? 'rotate-180' : ''
+                                        }`}
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                            </button>
+
+                            {filterOpen && (
+                                <div
+                                    role="listbox"
+                                    aria-labelledby="blog-category-filter-btn"
+                                    className="absolute right-0 mt-2.5 w-full sm:w-[340px] max-h-[380px] overflow-y-auto rounded-[22px] bg-white border border-line shadow-elevated p-2 z-30"
+                                >
+                                    <p className="px-3 pt-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-sage">
+                                        Topics (10 Categories)
+                                    </p>
+                                    <div className="space-y-0.5">
+                                        {INSIGHT_CATEGORIES.map((category) => {
+                                            const isSelected = activeCategory === category;
+                                            const label =
+                                                category === 'All' ? 'All Topics' : category;
+
+                                            return (
+                                                <button
+                                                    key={category}
+                                                    type="button"
+                                                    role="option"
+                                                    aria-selected={isSelected}
+                                                    onClick={() => {
+                                                        setActiveCategory(category);
+                                                        setFilterOpen(false);
+                                                    }}
+                                                    className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left text-xs sm:text-[13.5px] transition-colors ${
+                                                        isSelected
+                                                            ? 'bg-[#EEF4E9] text-forest font-semibold'
+                                                            : 'text-[#2B352F] hover:bg-[#F7FAF5] hover:text-forest font-medium'
+                                                    }`}
+                                                >
+                                                    <span className="truncate">{label}</span>
+                                                    <span className="inline-flex items-center gap-2 shrink-0">
+                                                        <span
+                                                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                                                                isSelected
+                                                                    ? 'bg-forest text-lime-brand'
+                                                                    : 'bg-[#F4F6F3] text-ink-muted'
+                                                            }`}
+                                                        >
+                                                            {categoryCounts[category]}
+                                                        </span>
+                                                        {isSelected && (
+                                                            <Check
+                                                                className="w-3.5 h-3.5 text-forest"
+                                                                aria-hidden="true"
+                                                            />
+                                                        )}
+                                                    </span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </div>
+
+                    {/* Clean Active Filter Status Bar (Only shown when filtered) */}
+                    {hasActiveFilter && (
+                        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#F7FAF5] border border-[#DCE7D7] text-xs sm:text-sm text-forest">
+                            <span>
+                                Showing <strong>{filteredArticles.length}</strong>{' '}
+                                {filteredArticles.length === 1 ? 'article' : 'articles'}
+                                {activeCategory !== 'All' ? ` in ${activeCategory}` : ''}
+                                {searchQuery.trim() ? ` matching "${searchQuery.trim()}"` : ''}
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setActiveCategory('All');
+                                    setSearchQuery('');
+                                }}
+                                className="inline-flex items-center gap-1 font-semibold text-forest hover:text-sage underline underline-offset-2 transition-colors"
+                            >
+                                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                <span>Reset filter</span>
+                            </button>
+                        </div>
+                    )}
 
                     {/* Articles Grid */}
                     {filteredArticles.length > 0 ? (
