@@ -227,6 +227,25 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('text=Do you sign a Mutual NDA')).toBeVisible();
     });
 
+    test('Service detail pages render 3 image-backed Related Showcases cleanly', async ({ page }) => {
+        const serviceSlugs = [
+            '/services/web-architecture',
+            '/services/software-development',
+            '/services/ai-engineering',
+            '/services/growth-marketing',
+        ];
+
+        for (const route of serviceSlugs) {
+            const res = await page.goto(route, { waitUntil: 'domcontentloaded' });
+            expect(res.status()).toBe(200);
+            const showcaseSection = page.locator('[data-testid="related-showcases"]');
+            await expect(showcaseSection).toBeVisible();
+            const cards = showcaseSection.locator('a[href^="/portfolio/"]');
+            await expect(cards).toHaveCount(3);
+            await expect(showcaseSection.locator('img')).toHaveCount(3);
+        }
+    });
+
     test('Complete 4-column Footer exposes all pages while keeping clean legal bar and brand column', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         const footer = page.locator('footer');

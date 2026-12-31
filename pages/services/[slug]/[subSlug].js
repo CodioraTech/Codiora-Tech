@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import { servicesData } from '@/lib/services';
 import { SITE_CONFIG } from '@/lib/siteConfig';
+import { resolveRelatedShowcases } from './index';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
+import SectionHeader from '@/components/ui/SectionHeader';
 import TechBadge from '@/components/ui/TechBadge';
 import ProcessTimeline from '@/components/ui/ProcessTimeline';
 import Button from '@/components/ui/Button';
@@ -38,6 +41,7 @@ export default function SubServicePage({ service, subService, slug }) {
     if (!service || !subService) return null;
 
     const { details } = subService;
+    const relatedShowcases = resolveRelatedShowcases(service);
     const breadcrumbs = [
         { label: 'Services', href: '/services' },
         { label: service.title, href: `/services/${slug}` },
@@ -93,15 +97,15 @@ export default function SubServicePage({ service, subService, slug }) {
                 }
             />
 
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
                 <div className="max-w-7xl mx-auto space-y-16">
                     {/* What We Do + Stack */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                        <div className="lg:col-span-7 bg-white border border-line rounded-3xl p-8 sm:p-10 shadow-soft">
+                        <div className="lg:col-span-7 bg-white border border-line rounded-[26px] p-8 sm:p-10 shadow-soft">
                             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
                                 Engineering Scope
                             </span>
-                            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2 mb-4">
+                            <h2 className="font-heading text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#0D1410] mt-2 mb-4">
                                 What we build
                             </h2>
                             <p className="text-base text-ink-secondary leading-relaxed">
@@ -109,11 +113,11 @@ export default function SubServicePage({ service, subService, slug }) {
                             </p>
                         </div>
 
-                        <div className="lg:col-span-5 bg-white border border-line rounded-3xl p-8 shadow-soft">
+                        <div className="lg:col-span-5 bg-white border border-line rounded-[26px] p-8 shadow-soft">
                             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
                                 Technology Stack
                             </span>
-                            <h2 className="font-heading text-xl font-bold text-forest mt-2 mb-4">
+                            <h2 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mt-2 mb-4">
                                 Core tools &amp; frameworks
                             </h2>
                             <div className="flex flex-wrap gap-2">
@@ -128,26 +132,72 @@ export default function SubServicePage({ service, subService, slug }) {
 
                     {/* Execution Stages */}
                     <div>
-                        <div className="mb-8">
-                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-                                Execution Steps
-                            </span>
-                            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2">
-                                How we deliver {subService.name}
-                            </h2>
-                        </div>
+                        <SectionHeader
+                            eyebrow="Execution Steps"
+                            title={`How we deliver ${subService.name}.`}
+                            description="Clear engineering checkpoints from discovery through launch."
+                            className="mb-10"
+                        />
                         <ProcessTimeline steps={details.process || []} columns={4} />
                     </div>
                 </div>
             </section>
 
+            {/* Related Showcases (3 Image Cards) */}
+            {relatedShowcases.length > 0 && (
+                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
+                    <div className="max-w-7xl mx-auto">
+                        <SectionHeader
+                            eyebrow="Related Showcases"
+                            title="Selected work in this practice."
+                            description="Inspect three representative projects built with these capabilities."
+                            className="mb-10 sm:mb-12"
+                        />
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {relatedShowcases.map((project) => (
+                                <Link
+                                    key={project.slug}
+                                    href={`/portfolio/${project.slug}`}
+                                    className="group rounded-[22px] overflow-hidden bg-[#F9FAF8] border border-line hover:bg-white hover:border-forest/25 hover:shadow-card transition-all flex flex-col"
+                                >
+                                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">
+                                        <Image
+                                            src={project.image}
+                                            alt={`${project.title}: ${project.projectType}`}
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 33vw"
+                                            className={`object-cover ${
+                                                project.imagePosition === 'center'
+                                                    ? 'object-center'
+                                                    : 'object-top'
+                                            } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
+                                        />
+                                    </div>
+                                    <div className="px-5 sm:px-6 py-5">
+                                        <p className="text-xs text-ink-muted mb-1">
+                                            {SITE_CONFIG.name} · {project.projectType}
+                                        </p>
+                                        <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] group-hover:text-sage transition-colors">
+                                            {project.title}
+                                        </h3>
+                                        <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
+                                            {project.customDesc}
+                                        </p>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             <CtaSection
-                title={`Planning a ${subService.name} initiative?`}
-                description="Let's review your technical requirements and define a clear delivery plan."
+                eyebrow="Start a Project"
+                title={`Planning a ${subService.name} Initiative?`}
+                description="Let us review your technical requirements and outline a clear, realistic delivery plan."
                 primaryLabel="Let's Talk"
                 primaryHref={`/contact?service=${encodeURIComponent(service.shortTitle || service.title)}`}
-                secondaryLabel={`More in ${service.title}`}
-                secondaryHref={`/services/${slug}`}
             />
         </>
     );

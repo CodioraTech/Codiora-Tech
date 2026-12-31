@@ -1,10 +1,11 @@
+import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
     ArrowRight,
     CheckCircle2,
     Cloud,
-    Code2,
-    Cpu,
     Lock,
     Layers,
     ShieldCheck,
@@ -12,6 +13,7 @@ import {
     Workflow,
 } from 'lucide-react';
 import { servicesData, getCoreServices } from '@/lib/services';
+import { portfolioBySlug, portfolioProjects } from '@/lib/portfolio';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
@@ -19,6 +21,11 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import TechBadge from '@/components/ui/TechBadge';
 import Button from '@/components/ui/Button';
 import CtaSection from '@/components/ui/CtaSection';
+import {
+    ScrollReveal,
+    StaggerContainer,
+    StaggerItem,
+} from '@/components/ui/MotionPrimitives';
 
 export async function getStaticPaths() {
     const paths = Object.keys(servicesData).map((slug) => ({
@@ -35,9 +42,27 @@ export async function getStaticProps({ params }) {
     return { props: { service, slug: params.slug } };
 }
 
+function AnimatedRim({ layoutId, active, reducedMotion }) {
+    if (!active) return null;
+    return (
+        <motion.div
+            layoutId={reducedMotion ? undefined : layoutId}
+            aria-hidden="true"
+            transition={
+                reducedMotion
+                    ? { duration: 0.15 }
+                    : { type: 'spring', stiffness: 300, damping: 28 }
+            }
+            className="pointer-events-none absolute -inset-[2px] rounded-[25px] p-[2px] bg-[linear-gradient(135deg,rgba(255,255,255,0.65)_0%,#C7D3C4_22%,#8F9F8B_50%,#EFF3EE_78%,#B7C4B4_100%)] shadow-[0_24px_46px_-24px_rgba(92,118,88,0.34)] z-0"
+        >
+            <div className="w-full h-full rounded-[23px] bg-gradient-to-b from-[#F5F9F2] via-[#F9FBF7] to-[#F4F8F1]" />
+        </motion.div>
+    );
+}
+
 /**
  * Distinct discipline-specific editorial block so each of the four flagship
- * service pages delivers genuinely tailored technical depth—not a duplicated template.
+ * service pages delivers genuinely tailored technical depth.
  */
 function ServiceUniqueModule({ slug, service }) {
     if (slug === 'software-development' && service.businessProblems) {
@@ -54,13 +79,13 @@ function ServiceUniqueModule({ slug, service }) {
                         {service.businessProblems.map((item, idx) => (
                             <div
                                 key={item.problem}
-                                className="bg-canvas border border-line rounded-3xl p-7 flex flex-col justify-between"
+                                className="bg-[#F9FAF8] border border-line rounded-[24px] p-7 flex flex-col justify-between"
                             >
                                 <div>
-                                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-line font-heading text-xs font-bold text-forest mb-5">
+                                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-line font-heading text-xs font-semibold text-forest mb-5">
                                         0{idx + 1}
                                     </span>
-                                    <h3 className="font-heading text-lg font-bold text-forest mb-3">
+                                    <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-3">
                                         {item.problem}
                                     </h3>
                                     <p className="text-sm text-ink-muted leading-relaxed">
@@ -78,7 +103,7 @@ function ServiceUniqueModule({ slug, service }) {
     if (slug === 'ai-engineering' && service.modelStrategyComparison) {
         const { heading, intro, options } = service.modelStrategyComparison;
         return (
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-forest text-white">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#17221B] text-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Practical AI Architecture"
@@ -91,7 +116,7 @@ function ServiceUniqueModule({ slug, service }) {
                         {options.map((opt, idx) => (
                             <div
                                 key={opt.label}
-                                className={`rounded-3xl p-8 border ${
+                                className={`rounded-[26px] p-8 border ${
                                     idx === 0
                                         ? 'bg-white/[0.07] border-lime-brand/30'
                                         : 'bg-white/[0.04] border-white/15'
@@ -100,7 +125,7 @@ function ServiceUniqueModule({ slug, service }) {
                                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-lime-brand text-xs font-semibold uppercase tracking-wider mb-5">
                                     Path 0{idx + 1}
                                 </span>
-                                <h3 className="font-heading text-2xl font-bold text-white mb-4">
+                                <h3 className="font-heading text-2xl font-medium tracking-[-0.02em] text-white mb-4">
                                     {opt.label}
                                 </h3>
                                 <div className="space-y-4 text-sm text-white/80 leading-relaxed">
@@ -145,7 +170,7 @@ function ServiceUniqueModule({ slug, service }) {
         ];
 
         return (
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-sage-subtle border-y border-sage-light">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#EEF4E9]/60 border-y border-line">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Automation Safeguards"
@@ -159,12 +184,12 @@ function ServiceUniqueModule({ slug, service }) {
                             return (
                                 <div
                                     key={item.title}
-                                    className="bg-white border border-line rounded-3xl p-7 shadow-soft"
+                                    className="bg-white border border-line rounded-[24px] p-7 shadow-soft"
                                 >
-                                    <div className="w-11 h-11 rounded-2xl bg-lime-soft border border-lime-border text-forest flex items-center justify-center mb-5">
+                                    <div className="w-11 h-11 rounded-full bg-[#E5EFE0] border border-[#D4E3CC] text-forest flex items-center justify-center mb-5">
                                         <Icon className="w-5 h-5" aria-hidden="true" />
                                     </div>
-                                    <h3 className="font-heading text-lg font-bold text-forest mb-2.5">
+                                    <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-2.5">
                                         {item.title}
                                     </h3>
                                     <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
@@ -211,12 +236,12 @@ function ServiceUniqueModule({ slug, service }) {
                             return (
                                 <div
                                     key={item.title}
-                                    className="bg-canvas border border-line rounded-3xl p-7"
+                                    className="bg-[#F9FAF8] border border-line rounded-[24px] p-7"
                                 >
-                                    <div className="w-11 h-11 rounded-2xl bg-forest text-lime-brand flex items-center justify-center mb-5">
+                                    <div className="w-11 h-11 rounded-full bg-forest text-lime-brand flex items-center justify-center mb-5">
                                         <Icon className="w-5 h-5" aria-hidden="true" />
                                     </div>
-                                    <h3 className="font-heading text-lg font-bold text-forest mb-2.5">
+                                    <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-2.5">
                                         {item.title}
                                     </h3>
                                     <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
@@ -232,10 +257,43 @@ function ServiceUniqueModule({ slug, service }) {
     return null;
 }
 
+export function resolveRelatedShowcases(service) {
+    const resolved = [];
+    const seen = new Set();
+
+    (service.relatedProjects || []).forEach((item) => {
+        const full = portfolioBySlug[item.slug];
+        if (full && !seen.has(full.slug)) {
+            seen.add(full.slug);
+            resolved.push({
+                ...full,
+                customDesc: item.desc || full.shortDescription,
+            });
+        }
+    });
+
+    for (const candidate of portfolioProjects) {
+        if (resolved.length >= 3) break;
+        if (!seen.has(candidate.slug)) {
+            seen.add(candidate.slug);
+            resolved.push({
+                ...candidate,
+                customDesc: candidate.shortDescription,
+            });
+        }
+    }
+
+    return resolved.slice(0, 3);
+}
+
 export default function ServicePage({ service, slug }) {
+    const prefersReducedMotion = useReducedMotion();
+    const [activeWorkIdx, setActiveWorkIdx] = useState(null);
+
     if (!service) return null;
 
     const otherCoreServices = getCoreServices().filter((s) => s.slug !== slug);
+    const relatedShowcases = resolveRelatedShowcases(service);
     const breadcrumbs = [
         { label: 'Services', href: '/services' },
         { label: service.title, href: `/services/${slug}` },
@@ -291,27 +349,27 @@ export default function ServicePage({ service, slug }) {
             />
 
             {/* Overview: Core Capabilities & Technologies */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* Capabilities Matrix */}
-                    <div className="lg:col-span-7 bg-white border border-line rounded-3xl p-7 sm:p-9 shadow-soft">
+                    <div className="lg:col-span-7 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft">
                         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
                             Scope of Work
                         </span>
-                        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2 mb-6">
+                        <h2 className="font-heading text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#0D1410] mt-2 mb-6">
                             Key capabilities
                         </h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             {(service.capabilities || service.features || []).map((cap) => (
                                 <div
                                     key={cap}
-                                    className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-canvas border border-line"
+                                    className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#F9FAF8] border border-line"
                                 >
                                     <CheckCircle2
                                         className="w-4 h-4 text-sage shrink-0 mt-0.5"
                                         aria-hidden="true"
                                     />
-                                    <span className="text-sm font-medium text-forest leading-snug">
+                                    <span className="text-sm font-medium text-[#0D1410] leading-snug">
                                         {cap}
                                     </span>
                                 </div>
@@ -321,8 +379,8 @@ export default function ServicePage({ service, slug }) {
 
                     {/* Right Column: Engineering Standards & Tech Stack */}
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
-                            <h2 className="font-heading text-lg font-bold text-forest mb-4">
+                        <div className="bg-white border border-line rounded-[26px] p-7 shadow-soft">
+                            <h2 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-4">
                                 What you can expect
                             </h2>
                             <ul className="space-y-3">
@@ -342,8 +400,8 @@ export default function ServicePage({ service, slug }) {
                         </div>
 
                         {service.technologies && service.technologies.length > 0 && (
-                            <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
-                                <h2 className="font-heading text-lg font-bold text-forest mb-4">
+                            <div className="bg-white border border-line rounded-[26px] p-7 shadow-soft">
+                                <h2 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-4">
                                     Technologies we use
                                 </h2>
                                 <div className="flex flex-wrap gap-2">
@@ -364,7 +422,7 @@ export default function ServicePage({ service, slug }) {
 
             {/* Use Cases (for flagship services) */}
             {service.useCases && service.useCases.length > 0 && (
-                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
                     <div className="max-w-7xl mx-auto">
                         <SectionHeader
                             eyebrow="Practical Applications"
@@ -376,12 +434,12 @@ export default function ServicePage({ service, slug }) {
                             {service.useCases.map((uc, idx) => (
                                 <div
                                     key={uc.title}
-                                    className="bg-white border border-line rounded-3xl p-7 sm:p-8 shadow-soft"
+                                    className="bg-white border border-line rounded-[24px] p-7 sm:p-8 shadow-soft"
                                 >
-                                    <span className="font-heading text-xs font-bold text-sage tracking-wider">
+                                    <span className="font-heading text-xs font-semibold text-sage tracking-wider">
                                         USE CASE 0{idx + 1}
                                     </span>
-                                    <h3 className="font-heading text-xl font-bold text-forest mt-2 mb-2.5">
+                                    <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mt-2 mb-2.5">
                                         {uc.title}
                                     </h3>
                                     <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
@@ -401,6 +459,7 @@ export default function ServicePage({ service, slug }) {
                         <SectionHeader
                             eyebrow="Focused Deliverables"
                             title="Specialized offerings within this practice."
+                            description="Explore focused engagement tracks tailored to specific engineering milestones."
                             className="mb-10"
                         />
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -408,10 +467,10 @@ export default function ServicePage({ service, slug }) {
                                 <Link
                                     key={sub.id}
                                     href={`/services/${slug}/${sub.id}`}
-                                    className="group bg-canvas border border-line rounded-3xl p-7 hover:bg-white hover:border-forest/25 hover:shadow-card transition-all flex flex-col justify-between"
+                                    className="group bg-[#F9FAF8] border border-line rounded-[24px] p-7 hover:bg-white hover:border-forest/25 hover:shadow-card transition-all flex flex-col justify-between"
                                 >
                                     <div>
-                                        <h3 className="font-heading text-xl font-bold text-forest mb-2.5 group-hover:text-sage transition-colors">
+                                        <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-2.5 group-hover:text-sage transition-colors">
                                             {sub.name}
                                         </h3>
                                         <p className="text-sm text-ink-muted leading-relaxed mb-6">
@@ -434,7 +493,7 @@ export default function ServicePage({ service, slug }) {
 
             {/* Development Approach */}
             {service.approach && service.approach.length > 0 && (
-                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-canvas">
+                <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
                     <div className="max-w-7xl mx-auto">
                         <SectionHeader
                             eyebrow="Delivery Approach"
@@ -450,12 +509,12 @@ export default function ServicePage({ service, slug }) {
                             {service.approach.map((item) => (
                                 <div
                                     key={item.step}
-                                    className="bg-white border border-line rounded-3xl p-6 shadow-soft"
+                                    className="bg-white border border-line rounded-[24px] p-6 shadow-soft"
                                 >
-                                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime-soft border border-lime-border font-heading text-xs font-bold text-forest mb-5">
+                                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#E5EFE0] border border-[#D4E3CC] font-heading text-xs font-semibold text-forest mb-5">
                                         {item.step}
                                     </span>
-                                    <h3 className="font-heading text-lg font-bold text-forest mb-2">
+                                    <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-2">
                                         {item.title}
                                     </h3>
                                     <p className="text-sm text-ink-muted leading-relaxed">
@@ -468,52 +527,102 @@ export default function ServicePage({ service, slug }) {
                 </section>
             )}
 
-            {/* Related Showcase Work & Other Core Services */}
-            <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
-                <div className="max-w-7xl mx-auto space-y-14">
-                    {service.relatedProjects && service.relatedProjects.length > 0 && (
-                        <div>
-                            <h2 className="font-heading text-2xl font-bold text-forest mb-6">
-                                Related showcases
-                            </h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                {service.relatedProjects.map((project) => (
-                                    <Link
-                                        key={project.slug}
-                                        href={`/portfolio/${project.slug}`}
-                                        className="group bg-canvas border border-line rounded-2xl p-6 hover:bg-white hover:border-forest/25 hover:shadow-soft transition-all flex items-center justify-between gap-4"
-                                    >
-                                        <div>
-                                            <h3 className="font-heading text-lg font-bold text-forest group-hover:text-sage transition-colors">
-                                                {project.title}
-                                            </h3>
-                                            <p className="text-sm text-ink-muted mt-1">{project.desc}</p>
-                                        </div>
-                                        <ArrowRight
-                                            className="w-5 h-5 text-ink-muted group-hover:text-forest group-hover:translate-x-1 transition-all shrink-0"
-                                            aria-hidden="true"
-                                        />
-                                    </Link>
-                                ))}
-                            </div>
+            {/* Related Showcases (3 Image-Backed Work Showcase Cards) + Other Core Services */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
+                <div className="max-w-7xl mx-auto space-y-16">
+                    {relatedShowcases.length > 0 && (
+                        <div data-testid="related-showcases">
+                            <SectionHeader
+                                eyebrow="Related Showcases"
+                                title="Selected work in this practice."
+                                description="Inspect three representative software, AI, and interface builds connected to this capability."
+                                className="mb-10 sm:mb-12"
+                            />
+
+                            <StaggerContainer
+                                stagger={0.09}
+                                className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                                onMouseLeave={() => setActiveWorkIdx(null)}
+                            >
+                                {relatedShowcases.map((project, idx) => {
+                                    const isHovered = activeWorkIdx === idx;
+                                    return (
+                                        <StaggerItem key={project.slug} y={22}>
+                                            <Link
+                                                href={`/portfolio/${project.slug}`}
+                                                onMouseEnter={() => setActiveWorkIdx(idx)}
+                                                onFocus={() => setActiveWorkIdx(idx)}
+                                                className={`group relative rounded-[24px] transition-transform duration-300 block h-full ${
+                                                    isHovered ? '-translate-y-1' : ''
+                                                }`}
+                                            >
+                                                <AnimatedRim
+                                                    layoutId="service-related-work-rim"
+                                                    active={isHovered}
+                                                    reducedMotion={prefersReducedMotion}
+                                                />
+
+                                                <div className="relative z-10 h-full rounded-[22px] overflow-hidden bg-[#F9FAF8] border border-[#EFF1EE] flex flex-col">
+                                                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">
+                                                        <Image
+                                                            src={project.image}
+                                                            alt={`${project.title}: ${project.projectType}`}
+                                                            fill
+                                                            sizes="(max-width: 768px) 100vw, 33vw"
+                                                            className={`object-cover ${
+                                                                project.imagePosition === 'center'
+                                                                    ? 'object-center'
+                                                                    : 'object-top'
+                                                            } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
+                                                        />
+                                                    </div>
+
+                                                    <div className="px-5 sm:px-6 py-5 flex flex-col justify-between flex-1">
+                                                        <div>
+                                                            <p className="text-xs text-ink-muted mb-1">
+                                                                {SITE_CONFIG.name} · {project.projectType}
+                                                            </p>
+                                                            <h3 className="font-heading text-lg sm:text-[1.25rem] font-medium tracking-[-0.02em] text-[#0D1410] group-hover:text-sage transition-colors">
+                                                                {project.title}
+                                                            </h3>
+                                                            <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
+                                                                {project.customDesc}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </Link>
+                                        </StaggerItem>
+                                    );
+                                })}
+                            </StaggerContainer>
+
+                            <ScrollReveal y={14} delay={0.1} className="mt-10 text-center">
+                                <Link
+                                    href="/portfolio"
+                                    className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
+                                >
+                                    View all
+                                </Link>
+                            </ScrollReveal>
                         </div>
                     )}
 
-                    <div>
-                        <h2 className="font-heading text-lg font-bold text-forest mb-4">
+                    <div className="pt-8 border-t border-line">
+                        <h2 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-5">
                             Explore our other core services
                         </h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                             {otherCoreServices.slice(0, 3).map((other) => (
                                 <Link
                                     key={other.slug}
                                     href={`/services/${other.slug}`}
-                                    className="group p-5 rounded-2xl bg-canvas border border-line hover:bg-white hover:border-forest/25 transition-all"
+                                    className="group p-6 rounded-[22px] bg-[#F9FAF8] border border-line hover:bg-white hover:border-forest/25 hover:shadow-soft transition-all"
                                 >
-                                    <span className="font-heading text-xs font-bold text-sage">
+                                    <span className="font-heading text-xs font-semibold text-sage">
                                         {other.number}
                                     </span>
-                                    <h3 className="font-heading text-base font-bold text-forest mt-1 group-hover:text-sage transition-colors">
+                                    <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mt-1 group-hover:text-sage transition-colors">
                                         {other.title}
                                     </h3>
                                 </Link>
@@ -524,12 +633,11 @@ export default function ServicePage({ service, slug }) {
             </section>
 
             <CtaSection
-                title={`Ready to scope your ${service.shortTitle || service.title} project?`}
-                description="Share your objectives and technical constraints, and we will follow up with a clear path forward."
+                eyebrow="Start a Project"
+                title={`Ready to Scope Your ${service.shortTitle || service.title} Project?`}
+                description="Share your objectives and technical constraints, and our engineers will follow up with a clear path forward."
                 primaryLabel="Start a Conversation"
                 primaryHref={`/contact?service=${encodeURIComponent(contactServiceParam)}`}
-                secondaryLabel="All Services"
-                secondaryHref="/services"
             />
         </>
     );
