@@ -239,11 +239,11 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await page.goto('/internship', { waitUntil: 'domcontentloaded' });
 
         const mainText = await page.locator('main').innerText();
-        expect(mainText).toContain('Nov 15 to Dec 25');
-        expect(mainText).toContain('Mar 20 to Apr 25');
-        expect(mainText).toContain('Jul 20 to Aug 25');
+        expect(mainText).toContain('Nov 01 to Dec 25');
+        expect(mainText).toContain('Mar 01 to Apr 25');
+        expect(mainText).toContain('Jul 01 to Aug 25');
 
-        // On dates outside Nov 15-Dec 25, January Cohort must show Applications Closed and no apply link
+        // On dates outside Nov 01-Dec 25, January Cohort must show Applications Closed and no apply link
         await expect(page.locator('a:has-text("Apply for January")')).toHaveCount(0);
     });
 

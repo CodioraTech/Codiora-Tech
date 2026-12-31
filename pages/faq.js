@@ -126,7 +126,7 @@ const FAQ_DATA = {
     'Careers & Partners': [
         {
             q: 'When do Codiora Tech Engineering Internship applications open?',
-            a: 'Our 16-week paid Engineering Internship Program runs three scheduled cohorts every year with automatic annual application windows (Asia/Dhaka time): January Cohort (Nov 15 to Dec 25), May Cohort (Mar 20 to Apr 25), and September Cohort (Jul 20 to Aug 25).',
+            a: 'Our 16-week paid Engineering Internship Program runs three scheduled cohorts every year with automatic annual application windows (Asia/Dhaka time): January Cohort (Nov 01 to Dec 25), May Cohort (Mar 01 to Apr 25), and September Cohort (Jul 01 to Aug 25).',
         },
         {
             q: 'How can I know if full-time engineering roles are currently open?',

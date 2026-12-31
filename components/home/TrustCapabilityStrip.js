@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const CAPABILITY_ITEMS = [
     {
@@ -59,6 +58,17 @@ const CAPABILITY_ITEMS = [
         ),
     },
     {
+        label: 'ERP & POS Systems',
+        href: '/services/enterprise-apps',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                <path d="M3 7.5L12 3l9 4.5-9 4.5-9-4.5z" />
+                <path d="M3 12.5l9 4.5 9-4.5" />
+                <path d="M3 17.5l9 4.5 9-4.5" />
+            </svg>
+        ),
+    },
+    {
         label: 'Cloud & DevOps',
         href: '/services/cloud-engineering',
         icon: (
@@ -79,58 +89,12 @@ const CAPABILITY_ITEMS = [
     },
 ];
 
-const TRUST_GUARANTEES = [
-    {
-        title: 'Mutual NDA Protected',
-        subtitle: 'Signed before technical scoping',
-        href: '/nda',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
-                <path d="M12 2.5l7.5 3.2v6.1c0 4.6-3.1 8.5-7.5 9.7-4.4-1.2-7.5-5.1-7.5-9.7V5.7L12 2.5z" />
-                <path d="M9 12.2l2 2 4.2-4.2" />
-            </svg>
-        ),
-    },
-    {
-        title: '100% Code & IP Ownership',
-        subtitle: 'Full repository & cloud control',
-        href: '/standards',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
-                <rect x="4" y="10.5" width="16" height="10" rx="2.5" />
-                <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
-                <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
-            </svg>
-        ),
-    },
-    {
-        title: 'Direct Senior Engineers',
-        subtitle: 'Zero account-manager layers',
-        href: '/about',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="14" rx="2.5" />
-                <polyline points="8 9.5 10.5 11.5 8 13.5" />
-                <line x1="12.5" y1="13.5" x2="16" y2="13.5" />
-                <line x1="8" y1="21" x2="16" y2="21" />
-            </svg>
-        ),
-    },
-    {
-        title: 'Production-Grade Security',
-        subtitle: 'WCAG AA & hardened APIs',
-        href: '/platform',
-        icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M8.5 12.2l2.3 2.3 4.8-4.8" />
-            </svg>
-        ),
-    },
-];
+// Double the 8-item set inside each animated segment (~2700px wide) so even
+// 2560px ultrawide displays never see a gap or jump during infinite looping.
+const SEGMENT_ITEMS = [...CAPABILITY_ITEMS, ...CAPABILITY_ITEMS];
 
-function MarqueeItem({ item, duplicate = false }) {
-    const content = (
+function MarqueePill({ item, isClone = false }) {
+    const pill = (
         <span className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F7FAF5] border border-[#E3ECE0] hover:border-[#BDD1B4] hover:bg-[#EEF4E9] transition-colors">
             <span className="w-7 h-7 rounded-full bg-[#E5EFE0] text-forest flex items-center justify-center shrink-0">
                 {item.icon}
@@ -141,18 +105,18 @@ function MarqueeItem({ item, duplicate = false }) {
         </span>
     );
 
-    if (duplicate) {
+    if (isClone) {
         return (
-            <div aria-hidden="true" className="flex items-center shrink-0 pr-3 sm:pr-4">
-                {content}
+            <div aria-hidden="true" className="flex items-center shrink-0 pr-3.5 sm:pr-4">
+                {pill}
             </div>
         );
     }
 
     return (
-        <div className="flex items-center shrink-0 pr-3 sm:pr-4">
+        <div className="flex items-center shrink-0 pr-3.5 sm:pr-4">
             <Link href={item.href} className="focus-visible:rounded-full">
-                {content}
+                {pill}
             </Link>
         </div>
     );
@@ -161,66 +125,46 @@ function MarqueeItem({ item, duplicate = false }) {
 export default function TrustCapabilityStrip() {
     return (
         <section
-            aria-label="Core capabilities and client guarantees"
+            aria-label="Core engineering capabilities"
             className="bg-white border-b border-line"
         >
-            {/* Row 1: Smooth Infinite Capability Marquee with Custom SVG Icons */}
-            <div className="relative overflow-hidden py-5 sm:py-6 border-b border-line/70 editorial-marquee-group">
+            <div className="relative overflow-hidden py-6 sm:py-7 editorial-marquee-group">
                 {/* Soft Edge Fade Masks */}
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-white via-white/85 to-transparent z-10"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-white via-white/90 to-transparent z-10"
                 />
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-white via-white/85 to-transparent z-10"
+                    className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-white via-white/90 to-transparent z-10"
                 />
 
-                <div className="editorial-marquee-track">
-                    <div className="flex items-center">
-                        {CAPABILITY_ITEMS.map((item) => (
-                            <MarqueeItem key={item.label} item={item} />
+                <div className="editorial-marquee-viewport">
+                    {/* Primary Segment (first 8 focusable links + 8 visual repeats for wide screens) */}
+                    <div className="editorial-marquee-segment">
+                        {SEGMENT_ITEMS.map((item, idx) => (
+                            <MarqueePill
+                                key={`seg1-${idx}-${item.label}`}
+                                item={item}
+                                isClone={idx >= CAPABILITY_ITEMS.length}
+                            />
                         ))}
                     </div>
-                    <div className="flex items-center" aria-hidden="true">
-                        {CAPABILITY_ITEMS.map((item) => (
-                            <MarqueeItem key={`dup-${item.label}`} item={item} duplicate />
+
+                    {/* Seamless Infinite Loop Clone Segment */}
+                    <div
+                        className="editorial-marquee-segment editorial-marquee-segment-clone"
+                        aria-hidden="true"
+                    >
+                        {SEGMENT_ITEMS.map((item, idx) => (
+                            <MarqueePill
+                                key={`seg2-${idx}-${item.label}`}
+                                item={item}
+                                isClone
+                            />
                         ))}
                     </div>
                 </div>
-            </div>
-
-            {/* Row 2: 4-Column Client Trust & Guarantee Pillars */}
-            <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6 sm:py-7">
-                <StaggerContainer
-                    stagger={0.07}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-line"
-                >
-                    {TRUST_GUARANTEES.map((item, idx) => (
-                        <StaggerItem
-                            key={item.title}
-                            y={12}
-                            className={idx === 0 ? 'lg:pr-6' : idx === 3 ? 'lg:pl-6' : 'lg:px-6'}
-                        >
-                            <Link
-                                href={item.href}
-                                className="group flex items-center gap-3.5 rounded-2xl p-1 -m-1 transition-colors"
-                            >
-                                <span className="w-10 h-10 rounded-full bg-[#EEF4E9] border border-[#D8E5CE] text-forest group-hover:bg-forest group-hover:text-lime-brand group-hover:border-forest flex items-center justify-center shrink-0 transition-colors duration-200">
-                                    {item.icon}
-                                </span>
-                                <div className="min-w-0">
-                                    <p className="font-heading text-sm font-semibold tracking-[-0.015em] text-[#0D1410] group-hover:text-sage transition-colors leading-snug">
-                                        {item.title}
-                                    </p>
-                                    <p className="text-xs text-ink-muted leading-snug mt-0.5">
-                                        {item.subtitle}
-                                    </p>
-                                </div>
-                            </Link>
-                        </StaggerItem>
-                    ))}
-                </StaggerContainer>
             </div>
         </section>
     );

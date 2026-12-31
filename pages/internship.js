@@ -178,7 +178,7 @@ const HIRING_STEPS = [
     {
         step: '01',
         title: 'Window Application',
-        desc: 'Apply during our scheduled annual intake windows: Nov 15 to Dec 25, Mar 20 to Apr 25, or Jul 20 to Aug 25.',
+        desc: 'Apply during our scheduled annual intake windows: Nov 01 to Dec 25, Mar 01 to Apr 25, or Jul 01 to Aug 25.',
     },
     {
         step: '02',
@@ -432,7 +432,7 @@ export default function Internship({ initialSchedule }) {
                     <SectionHeader
                         eyebrow="Annual Cohort Schedule"
                         title="3 Cohort Intakes Every Year"
-                        description="Applications open automatically during each cohort's scheduled window (Asia/Dhaka time): Nov 15 to Dec 25 for January, Mar 20 to Apr 25 for May, and Jul 20 to Aug 25 for September."
+                        description="Applications open automatically during each cohort's scheduled window (Asia/Dhaka time): Nov 01 to Dec 25 for January, Mar 01 to Apr 25 for May, and Jul 01 to Aug 25 for September."
                         className="mb-12 sm:mb-14"
                     />
 
@@ -769,7 +769,7 @@ export default function Internship({ initialSchedule }) {
                             <p className="mt-5 text-sm sm:text-base text-white/95 leading-relaxed max-w-xl">
                                 {anyOpen
                                     ? `Applications are open for the ${openCohort.month} Cohort (${openCohort.windowLabel}). Send us your resume, GitHub profile, and a short note about what you want to build.`
-                                    : `All three intake windows open automatically each year: January (Nov 15 to Dec 25), May (Mar 20 to Apr 25), and September (Jul 20 to Aug 25). The next window opens on ${nextCohort.openStartLabel} for our ${nextCohort.month} Cohort.`}
+                                    : `All three intake windows open automatically each year: January (Nov 01 to Dec 25), May (Mar 01 to Apr 25), and September (Jul 01 to Aug 25). The next window opens on ${nextCohort.openStartLabel} for our ${nextCohort.month} Cohort.`}
                             </p>
 
                             <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5">
@@ -823,7 +823,7 @@ export default function Internship({ initialSchedule }) {
                             </div>
 
                             <p className="mt-7 text-xs font-medium text-white/90 tracking-wide">
-                                Annual Windows: Jan (Nov 15 to Dec 25) · May (Mar 20 to Apr 25) · Sep (Jul 20 to Aug 25)
+                                Annual Windows: Jan (Nov 01 to Dec 25) · May (Mar 01 to Apr 25) · Sep (Jul 01 to Aug 25)
                             </p>
                         </ScrollReveal>
                     </div>
