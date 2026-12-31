@@ -1,13 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
     AlertCircle,
     ArrowUp,
-    Bot,
-    MessageSquare,
     RotateCcw,
-    Sparkles,
     X,
 } from 'lucide-react';
 
@@ -292,8 +290,15 @@ export default function LiveChat() {
                         {/* Header */}
                         <div className="bg-gradient-to-br from-[#17221B] via-[#1C2A21] to-[#233629] text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-white/10">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-white/10 ring-1 ring-white/15 text-lime-brand flex items-center justify-center relative shrink-0">
-                                    <Bot className="w-5 h-5" aria-hidden="true" />
+                                <div className="w-10 h-10 rounded-xl bg-[#17221B] ring-1 ring-white/15 flex items-center justify-center relative shrink-0">
+                                    <Image
+                                        src="/images/logo/profile-dark.png"
+                                        alt="Codiora Tech"
+                                        width={32}
+                                        height={32}
+                                        unoptimized
+                                        className="w-8 h-8 rounded-lg object-contain select-none"
+                                    />
                                     <span
                                         className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-lime-brand border-2 border-[#17221B]"
                                         aria-hidden="true"
@@ -352,10 +357,17 @@ export default function LiveChat() {
                                 return (
                                     <div key={msg.id} className="flex items-start gap-2.5">
                                         <div
-                                            className="w-7 h-7 rounded-lg bg-[#EAF4E2] border border-[#D4E3CC] text-forest flex items-center justify-center shrink-0 mt-0.5"
+                                            className="w-7 h-7 rounded-lg overflow-hidden border border-[#CFE0C5] bg-[#DCEAC9] shrink-0 mt-0.5"
                                             aria-hidden="true"
                                         >
-                                            <Sparkles className="w-3.5 h-3.5 text-sage" />
+                                            <Image
+                                                src="/images/logo/profile-light.png"
+                                                alt=""
+                                                width={28}
+                                                height={28}
+                                                unoptimized
+                                                className="w-full h-full object-cover select-none"
+                                            />
                                         </div>
                                         <div className="max-w-[84%] rounded-2xl rounded-tl-sm px-4 py-3 bg-white border border-line text-ink-secondary shadow-[0_2px_10px_rgba(23,34,27,0.04)]">
                                             {renderMessageContent(msg.text)}
@@ -371,10 +383,17 @@ export default function LiveChat() {
                                     aria-label="Assistant is typing"
                                 >
                                     <div
-                                        className="w-7 h-7 rounded-lg bg-[#EAF4E2] border border-[#D4E3CC] flex items-center justify-center shrink-0 mt-0.5"
+                                        className="w-7 h-7 rounded-lg overflow-hidden border border-[#CFE0C5] bg-[#DCEAC9] shrink-0 mt-0.5"
                                         aria-hidden="true"
                                     >
-                                        <Sparkles className="w-3.5 h-3.5 text-sage" />
+                                        <Image
+                                            src="/images/logo/profile-light.png"
+                                            alt=""
+                                            width={28}
+                                            height={28}
+                                            unoptimized
+                                            className="w-full h-full object-cover select-none"
+                                        />
                                     </div>
                                     <div className="bg-white border border-line rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2 shadow-[0_2px_10px_rgba(23,34,27,0.04)]">
                                         <span className="flex items-center gap-1">
@@ -466,7 +485,7 @@ export default function LiveChat() {
                 onClick={() => setIsOpen((prev) => !prev)}
                 aria-label={isOpen ? 'Close Codi AI assistant' : 'Ask Codi AI, open assistant'}
                 aria-expanded={isOpen}
-                className="pointer-events-auto h-14 px-5 rounded-full bg-forest hover:bg-forest-muted text-white border border-forest-soft shadow-elevated flex items-center gap-2.5 transition-all"
+                className="pointer-events-auto h-14 px-5 rounded-full bg-[#17221B] hover:bg-forest-muted text-white border border-forest-soft shadow-elevated flex items-center gap-2.5 transition-all"
             >
                 <span className="w-2 h-2 rounded-full bg-lime-brand shrink-0" aria-hidden="true" />
                 {isOpen ? (
@@ -476,7 +495,15 @@ export default function LiveChat() {
                     </>
                 ) : (
                     <>
-                        <MessageSquare className="w-4 h-4 text-lime-brand" aria-hidden="true" />
+                        <Image
+                            src="/images/logo/profile-dark.png"
+                            alt=""
+                            width={24}
+                            height={24}
+                            unoptimized
+                            className="w-6 h-6 rounded-md object-contain shrink-0 select-none"
+                            aria-hidden="true"
+                        />
                         <span className="text-xs font-semibold hidden sm:inline">Ask Codi AI</span>
                     </>
                 )}
