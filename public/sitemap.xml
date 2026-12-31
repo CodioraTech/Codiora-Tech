@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://codioratech.com/</loc>
     <lastmod>2026-12-31</lastmod>
@@ -401,180 +402,330 @@
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/fots-furniture.webp</image:loc>
+      <image:title>FOTS Furniture - Codiora Tech</image:title>
+      <image:caption>A minimalist interior and furniture e-commerce web platform featuring editorial collection previews, responsive product storytelling, and streamlined cart navigation.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/keyly-real-estate</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/keyly-real-estate.webp</image:loc>
+      <image:title>Keyly Real Estate - Codiora Tech</image:title>
+      <image:caption>A structured real estate web platform featuring interactive property search filters, handpicked luxury listing cards, and signature project galleries.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/naturae-skincare</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/naturae-skincare.webp</image:loc>
+      <image:title>Naturae Skincare - Codiora Tech</image:title>
+      <image:caption>A modern direct-to-consumer skincare web platform combining product discovery, ingredient transparency highlights, customer stories, and an editorial routine journal.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/goexplore-resorts</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/goexplore-resorts.webp</image:loc>
+      <image:title>GoExplore Resorts - Codiora Tech</image:title>
+      <image:caption>A full-featured hospitality booking interface featuring resort media galleries, date and price room filters, nearby activity cards, and AI-assisted property Q&amp;A search.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/instavision-ai</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/instavision-ai.webp</image:loc>
+      <image:title>InstaVision AI - Codiora Tech</image:title>
+      <image:caption>An applied AI web application interface for prompt-driven image generation, featuring clean onboarding, instant gallery exploration, and responsive mobile creation flows.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/globe-trekker</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/globe-trekker.webp</image:loc>
+      <image:title>Globe Trekker - Codiora Tech</image:title>
+      <image:caption>A responsive travel and expedition web showcase featuring bold display typography, mountain photography depth layering, curated destination guides, and trip-planning CTAs.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/travel-discovery-app</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/travel-discovery-app.webp</image:loc>
+      <image:title>Travel Discovery Mobile App - Codiora Tech</image:title>
+      <image:caption>A cross-platform mobile travel application concept featuring visual destination onboarding, recommended spot grids, opening hours and entry fee cards, and instant booking flows.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/caremade-telehealth</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/caremade-telehealth.webp</image:loc>
+      <image:title>CareMade Telehealth App - Codiora Tech</image:title>
+      <image:caption>A healthcare mobile application showcase enabling patients to browse medical specialists, pick real-time appointment slots, tag quick symptoms, and book consultations effortlessly.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/freud-ai-wellness</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/freud-ai-wellness.webp</image:loc>
+      <image:title>Freud AI Companion - Codiora Tech</image:title>
+      <image:caption>An AI companion application and web dashboard concept combining empathetic guided chat, voice message playback, structured wellness topics, and direct specialist contact referrals.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/medibot-ai</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/medibot-ai.webp</image:loc>
+      <image:title>MediBot AI - Codiora Tech</image:title>
+      <image:caption>An internal AI engineering prototype demonstrating structured symptom intake, retrieval-augmented responses from curated medical reference documents, and clear non-diagnostic safety disclaimers.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/explorer-nature</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/explorer-nature.webp</image:loc>
+      <image:title>Explorer Nature - Codiora Tech</image:title>
+      <image:caption>A full-stack travel platform showcase featuring curated regional destinations across Bangladesh and South Asia, structured itinerary browsing, and responsive booking flows.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/autosupport</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/autosupport.webp</image:loc>
+      <image:title>AutoSupport - Codiora Tech</image:title>
+      <image:caption>An AI automation prototype that classifies incoming support requests, drafts grounded replies from product documentation, and routes complex issues cleanly to human teams.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/neonmarket</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/neonmarket.webp</image:loc>
+      <image:title>NeonMarket - Codiora Tech</image:title>
+      <image:caption>A frontend and backend web architecture showcase exploring responsive market tables, real-time state synchronization, and clean transaction workflows.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/smartsync</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/smartsync.webp</image:loc>
+      <image:title>SmartSync - Codiora Tech</image:title>
+      <image:caption>A cloud systems prototype demonstrating normalized JSON telemetry schemas, MQTT message ingestion, and a unified monitoring dashboard for connected devices.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/portfolio/orbital-agency</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/orbital-agency.webp</image:loc>
+      <image:title>Orbital Agency - Codiora Tech</image:title>
+      <image:caption>An interactive frontend labs concept exploring lightweight Three.js and React Three Fiber compositions with reduced-motion and mobile fallbacks.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/ai-business-automation-guide</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/ai-business-process-automation.webp</image:loc>
+      <image:title>AI &amp; Business Process Automation: A Practical Guide for Growing Companies</image:title>
+      <image:caption>Operations specialist collaborating with an AI workflow agent connecting documents, analytics, team approvals, and databases</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/custom-software-vs-off-the-shelf</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/custom-software-vs-off-the-shelf-saas.webp</image:loc>
+      <image:title>Custom Software Development vs. Off-the-Shelf SaaS: How Businesses Decide</image:title>
+      <image:caption>Side-by-side comparison of off-the-shelf packaged software versus tailored custom software development</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/erp-pos-inventory-management-guide</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/erp-pos-inventory-management-systems.webp</image:loc>
+      <image:title>ERP, POS &amp; Inventory Management Systems for Retail and Wholesale Businesses</image:title>
+      <image:caption>Unified ERP, POS billing, inventory management, e-commerce sync, and retail reporting dashboard with barcode scanner and thermal printer</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/custom-web-application-architecture-guide</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/custom-web-application-development.webp</image:loc>
+      <image:title>Building High-Converting Custom Web Applications with Next.js &amp; Modern APIs</image:title>
+      <image:caption>Before and after comparison showing a cluttered legacy webpage transformed into a clean high-converting custom web application</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/saas-mvp-development-roadmap</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/saas-mvp-development-architecture.webp</image:loc>
+      <image:title>From Idea to Scalable SaaS MVP: Architecture, Scope &amp; Cost Drivers for Founders</image:title>
+      <image:caption>Isometric diagram of a scalable cloud SaaS MVP platform with analytics dashboards, API gear workflows, and connected user services</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/ai-chatbots-rag-knowledge-base-guide</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/ai-chatbots-rag-knowledge-base.webp</image:loc>
+      <image:title>AI Chatbots &amp; Private RAG Knowledge Bases for Customer Support Automation</image:title>
+      <image:caption>AI customer support chatbot architecture connecting PDF documents, private security locks, cloud databases, and RAG search pipelines</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/enterprise-data-automation-web-scraping-pipelines</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/data-automation-etl-pipelines.webp</image:loc>
+      <image:title>Compliant Data Automation &amp; Structured ETL Pipelines for Business Intelligence</image:title>
+      <image:caption>Illustration of an automated ETL data pipeline transforming databases, cloud feeds, SaaS apps, and spreadsheets into clean analytics reports</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/industry-digital-solutions-retail-healthcare-hospitality</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/industry-digital-platforms.webp</image:loc>
+      <image:title>Industry-Specific Digital Platforms for Retail, Healthcare, Real Estate &amp; Hospitality</image:title>
+      <image:caption>Overhead view of digital healthcare, analytics, and multi-industry software workflow icons layered over a laptop and tablet</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/digital-transformation-roadmap-smes</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/digital-transformation-smes.webp</image:loc>
+      <image:title>Practical Digital Transformation for SMEs: Eliminating Manual Operational Bottlenecks</image:title>
+      <image:caption>Executive interacting with a digital transformation network showing global connectivity, analytics, cloud systems, and automated processes</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/cloud-devops-security-architecture-guide</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/cloud-devops-cicd-security-architecture.webp</image:loc>
+      <image:title>Cloud Engineering, Docker &amp; CI/CD Security Architecture for Modern Businesses</image:title>
+      <image:caption>DevOps infinity lifecycle diagram spanning plan, code, build, test, release, deploy, operate, and monitor stages for CI/CD security</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/advanced-rag</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/production-rag-pipeline-architecture.webp</image:loc>
+      <image:title>Designing Practical RAG Pipelines for Production Software</image:title>
+      <image:caption>End-to-end Retrieval-Augmented Generation (RAG) architecture diagram showing ingestion, vector database indexing, hybrid ranking, and grounded output</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/scaling-websockets</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/scaling-websockets-architecture.webp</image:loc>
+      <image:title>Engineering Architecture Notes for High-Concurrency WebSockets</image:title>
+      <image:caption>High-concurrency client-to-server WebSocket network flow diagram illustrating secure persistent connections and horizontal fan-out routing</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/redux-vs-zustand</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/react-state-management-architecture.webp</image:loc>
+      <image:title>Choosing Pragmatic State Management in Modern React Apps</image:title>
+      <image:caption>Developer reviewing three React state management panels comparing local component state, centralized flow trees, and scoped global stores</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/k8s-edge</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-09-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/docker-kubernetes-container-infrastructure.webp</image:loc>
+      <image:title>Right-Sizing Container Infrastructure: Docker Compose to Kubernetes</image:title>
+      <image:caption>Kubernetes pod scheduler diagram showing CPU and memory resource requests mapped cleanly across cluster nodes</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/blog/async-culture</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2026-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/blog/written-engineering-specs-remote-delivery.webp</image:loc>
+      <image:title>Why Written Engineering Specs Improve Remote Software Delivery</image:title>
+      <image:caption>Engineer typing at a keyboard with structured context, goal, and signal specification overlays illustrating clear technical documentation</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codioratech.com/internship/frontend-engineering</loc>

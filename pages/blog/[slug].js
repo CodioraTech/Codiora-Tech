@@ -52,8 +52,13 @@ export default function InsightArticle({ post, related = [], slug }) {
 
     if (!post) return null;
 
-    const coverImage = post.image || '/images/editorial/blog-rag-ai.jpg';
+    const coverImage = post.image || '/images/blog/ai-business-process-automation.webp';
     const coverAlt = post.imageAlt || post.title;
+    const coverWidth = post.imageWidth || 1200;
+    const coverHeight = post.imageHeight || 750;
+    const articleKeywords = Array.isArray(post.keywords) && post.keywords.length > 0
+        ? post.keywords
+        : [post.primaryKeyword, post.category, 'Codiora Tech'].filter(Boolean);
     const hasKeyTakeaways = Array.isArray(post.keyTakeaways) && post.keyTakeaways.length > 0;
     const hasFaqs = Array.isArray(post.faqs) && post.faqs.length > 0;
     const hasRelatedPortfolio =
@@ -68,10 +73,18 @@ export default function InsightArticle({ post, related = [], slug }) {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: post.title,
-        image: `${SITE_CONFIG.domain}${coverImage}`,
+        image: {
+            '@type': 'ImageObject',
+            url: `${SITE_CONFIG.domain}${coverImage}`,
+            width: coverWidth,
+            height: coverHeight,
+            caption: coverAlt,
+        },
         datePublished: post.datePublished,
         dateModified: post.datePublished,
         articleSection: post.category,
+        keywords: articleKeywords.join(', '),
+        inLanguage: 'en',
         author: {
             '@type': 'Organization',
             name: post.author || SITE_CONFIG.name,
@@ -104,6 +117,16 @@ export default function InsightArticle({ post, related = [], slug }) {
                 canonicalPath={`/blog/${slug}`}
                 ogType="article"
                 ogImage={coverImage}
+                ogImageWidth={coverWidth}
+                ogImageHeight={coverHeight}
+                ogImageAlt={coverAlt}
+                keywords={articleKeywords}
+                articleMeta={{
+                    publishedTime: post.datePublished,
+                    modifiedTime: post.datePublished,
+                    section: post.category,
+                    author: post.author || SITE_CONFIG.name,
+                }}
                 breadcrumbs={breadcrumbs}
                 articleSchema={articleSchema}
                 schemaData={hasFaqs ? { faqItems: post.faqs } : undefined}
@@ -178,17 +201,20 @@ export default function InsightArticle({ post, related = [], slug }) {
             {/* Cover Visual + Detailed Article Reading Body */}
             <article className="bg-white pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-5xl mx-auto">
-                    {/* Verified Local Editorial Cover Image */}
-                    <div className="relative aspect-[16/9] w-full rounded-[24px] sm:rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-soft mb-12 sm:mb-16">
-                        <Image
-                            src={coverImage}
-                            alt={coverAlt}
-                            fill
-                            priority
-                            sizes="(max-width: 1024px) 100vw, 1024px"
-                            className="object-cover"
-                        />
-                    </div>
+                    {/* Verified SEO Cover Image (16:10) */}
+                    <figure className="mb-12 sm:mb-16">
+                        <div className="relative aspect-[16/10] w-full rounded-[24px] sm:rounded-[28px] overflow-hidden border border-line bg-white shadow-soft">
+                            <Image
+                                src={coverImage}
+                                alt={coverAlt}
+                                fill
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 1024px"
+                                className="object-cover"
+                            />
+                        </div>
+                        <figcaption className="sr-only">{coverAlt}</figcaption>
+                    </figure>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                         {/* Main Prose Content */}
@@ -545,7 +571,7 @@ export default function InsightArticle({ post, related = [], slug }) {
                                     </div>
                                     <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden border border-line bg-surface-muted">
                                         <Image
-                                            src={item.image || '/images/editorial/blog-rag-ai.jpg'}
+                                            src={item.image || '/images/blog/ai-business-process-automation.webp'}
                                             alt={item.imageAlt || item.title}
                                             fill
                                             sizes="(max-width: 768px) 100vw, 320px"

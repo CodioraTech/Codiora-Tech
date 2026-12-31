@@ -112,19 +112,19 @@ const HOME_SERVICE_CARDS = {
 
 const INSIGHT_CARD_META = {
     'ai-business-automation-guide': {
-        thumb: '/images/editorial/blog-rag-ai.jpg',
+        thumb: '/images/blog/ai-business-process-automation.webp',
         shortTitle: 'AI & Business Process Automation',
         shortSummary:
             'Eliminate repetitive CRM, invoice, and triage work using deterministic APIs paired with grounded AI agents.',
     },
     'custom-software-vs-off-the-shelf': {
-        thumb: '/images/editorial/blog-custom-software.webp',
+        thumb: '/images/blog/custom-software-vs-off-the-shelf-saas.webp',
         shortTitle: 'Custom Software vs. Off-the-Shelf',
         shortSummary:
             'A clear technical and 3-year cost framework for deciding when ready-made SaaS stops fitting your business.',
     },
     'erp-pos-inventory-management-guide': {
-        thumb: '/images/editorial/blog-erp-inventory.webp',
+        thumb: '/images/blog/erp-pos-inventory-management-systems.webp',
         shortTitle: 'ERP, POS & Inventory Systems',
         shortSummary:
             'How retail chains and wholesalers unify showroom POS, multi-warehouse stock, and e-commerce orders.',

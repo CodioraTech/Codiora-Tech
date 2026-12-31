@@ -135,7 +135,7 @@ export default function Insights() {
                                         <div>
                                             <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted border-b border-line">
                                                 <Image
-                                                    src={article.image || '/images/editorial/blog-rag-ai.jpg'}
+                                                    src={article.image || '/images/blog/ai-business-process-automation.webp'}
                                                     alt={article.imageAlt || article.title}
                                                     fill
                                                     priority
@@ -348,7 +348,7 @@ export default function Insights() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                             {filteredArticles.map((article) => {
                                 const coverSrc =
-                                    article.image || '/images/editorial/blog-rag-ai.jpg';
+                                    article.image || '/images/blog/ai-business-process-automation.webp';
 
                                 return (
                                     <Link

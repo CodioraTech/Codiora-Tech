@@ -1,6 +1,15 @@
 const fs = require('fs');
 const path = require('path');
 
+function escapeXml(str = '') {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+}
+
 async function generate() {
     const { servicesData } = await import('../lib/services.js');
     const { portfolioProjects } = await import('../lib/portfolio.js');
@@ -63,12 +72,27 @@ async function generate() {
         loc: `/portfolio/${project.slug}`,
         priority: '0.8',
         changefreq: 'monthly',
+        image: project.image
+            ? {
+                  loc: `https://codioratech.com${project.image}`,
+                  title: `${project.title} - Codiora Tech`,
+                  caption: project.shortDescription || project.title,
+              }
+            : null,
     }));
 
     const blogRoutes = insightsList.map((article) => ({
         loc: `/blog/${article.slug}`,
         priority: '0.8',
         changefreq: 'monthly',
+        lastmod: article.datePublished || today,
+        image: article.image
+            ? {
+                  loc: `https://codioratech.com${article.image}`,
+                  title: article.title,
+                  caption: article.imageAlt || article.excerpt || article.title,
+              }
+            : null,
     }));
 
     const careerRoutes = getOpenCareerSlugs().map((slug) => ({
@@ -99,22 +123,30 @@ async function generate() {
     ];
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${allUrls
-    .map(
-        (u) => `  <url>
-    <loc>https://codioratech.com${u.loc}</loc>
-    <lastmod>${today}</lastmod>
+    .map((u) => {
+        const imageBlock = u.image
+            ? `\n    <image:image>
+      <image:loc>${escapeXml(u.image.loc)}</image:loc>
+      <image:title>${escapeXml(u.image.title)}</image:title>
+      <image:caption>${escapeXml(u.image.caption)}</image:caption>
+    </image:image>`
+            : '';
+        return `  <url>
+    <loc>${escapeXml(`https://codioratech.com${u.loc}`)}</loc>
+    <lastmod>${u.lastmod || today}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`
-    )
+    <priority>${u.priority}</priority>${imageBlock}
+  </url>`;
+    })
     .join('\n')}
 </urlset>
 `;
 
     fs.writeFileSync(path.join(__dirname, '../public/sitemap.xml'), xml.trim() + '\n');
-    console.log(`Generated public/sitemap.xml with ${allUrls.length} routes.`);
+    console.log(`Generated public/sitemap.xml with ${allUrls.length} routes (including image sitemap tags).`);
 }
 
 generate().catch((err) => {
