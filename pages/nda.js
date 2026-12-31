@@ -150,7 +150,7 @@ const EXECUTION_STEPS = [
     {
         step: '01',
         title: 'Request Your NDA',
-        desc: 'Check the Mutual NDA option on our Contact form or email contact@codioratech.com with your legal entity name and signer details.',
+        desc: 'Submit your project brief on our Contact page or email contact@codioratech.com with your legal entity name and signer details.',
     },
     {
         step: '02',
@@ -167,7 +167,7 @@ const EXECUTION_STEPS = [
 const NDA_FAQS = [
     {
         q: 'Can we sign an NDA before our very first discovery call?',
-        a: 'Yes. Simply check the Mutual NDA box on our Contact page or email contact@codioratech.com. We can review and countersign before we discuss sensitive product architecture or view repositories.',
+        a: 'Yes. Mention it in your Contact inquiry or email contact@codioratech.com directly. We can review and countersign before we discuss sensitive product architecture or view repositories.',
     },
     {
         q: 'Will Codiora Tech sign our company standard NDA template?',
@@ -209,8 +209,8 @@ export default function NdaPolicy() {
                 breadcrumbs={[{ label: 'NDA & Confidentiality', href: '/nda' }]}
                 actions={
                     <>
-                        <Button href="/contact?nda=true" variant="primary" size="md" arrow>
-                            Start Inquiry With NDA
+                        <Button href="/contact" variant="primary" size="md" arrow>
+                            Start Protected Inquiry
                         </Button>
                         <Button href={ndaMailto} variant="secondary" size="md" external>
                             <span className="inline-flex items-center gap-2">
@@ -294,10 +294,10 @@ export default function NdaPolicy() {
                                 .
                             </p>
                             <Link
-                                href="/contact?nda=true"
+                                href="/contact"
                                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#D5E8C7] text-forest text-xs font-semibold transition-colors"
                             >
-                                <span>Open Contact Form (NDA Checked)</span>
+                                <span>Open Contact Form</span>
                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </Link>
                         </div>
@@ -443,9 +443,9 @@ export default function NdaPolicy() {
             <CtaSection
                 eyebrow="Protected Discovery"
                 title="Ready to Discuss Your Project Under Mutual NDA?"
-                description="Start your inquiry with our NDA option pre-selected so your product specifications, architecture, and business goals stay protected from day one."
+                description="Reach out via our contact form or NDA desk so your product specifications, architecture, and business goals stay protected from day one."
                 primaryLabel="Start Protected Inquiry"
-                primaryHref="/contact?nda=true"
+                primaryHref="/contact"
             />
         </>
     );

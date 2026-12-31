@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import BrandLogo from '@/components/ui/BrandLogo';
 import { FOOTER_COLUMNS, SITE_CONFIG } from '@/lib/siteConfig';
 
@@ -19,14 +18,44 @@ const COMPANY_LINKS = [
     { label: 'Contact', href: '/contact' },
 ];
 
+const FOOTER_SOCIALS = [
+    {
+        name: 'LinkedIn',
+        href: 'https://www.linkedin.com/company/codioratech',
+        hoverClass: 'hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white',
+        icon: (
+            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+        ),
+    },
+    {
+        name: 'X',
+        href: 'https://x.com/codioratech',
+        hoverClass: 'hover:bg-[#0D1410] hover:border-[#0D1410] hover:text-white',
+        icon: (
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+        ),
+    },
+    {
+        name: 'Facebook',
+        href: 'https://www.facebook.com/codioratech',
+        hoverClass: 'hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white',
+        icon: (
+            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+            </svg>
+        ),
+    },
+];
+
 /**
- * Floating rounded white editorial footer card resting over a subtle oversized
- * `codiora` brand watermark, inspired by the user's Graphy reference adapted
- * to Codiora Tech's clean light-sage & dark-forest palette.
+ * Floating rounded white editorial footer card resting over a visible oversized
+ * `Codiora Tech` brand watermark.
  */
 export default function Footer() {
-    const year = new Date().getFullYear();
-
     return (
         <footer className="relative bg-white pt-4 sm:pt-6 pb-0 overflow-hidden">
             {/* Floating Rounded White Footer Card */}
@@ -34,7 +63,7 @@ export default function Footer() {
                 <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-line shadow-[0_24px_60px_-28px_rgba(23,34,27,0.14)] px-6 sm:px-10 lg:px-14 pt-11 sm:pt-14 pb-8 sm:pb-10">
                     {/* Top Row: Brand Left + 3 Structured Link Columns Right */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-line">
-                        {/* Brand Identity, Contact & Socials */}
+                        {/* Brand Identity & Brand Social Logos With Hover Color Transition */}
                         <div className="lg:col-span-5 space-y-5">
                             <BrandLogo variant="light" size="md" />
 
@@ -42,46 +71,24 @@ export default function Footer() {
                                 Codiora Tech empowers businesses to turn complex ideas into dependable software, applied AI systems, and scalable cloud platforms.
                             </p>
 
-                            <div className="space-y-2 text-xs text-ink-muted">
-                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                                    <a
-                                        href={`mailto:${SITE_CONFIG.contact.email}`}
-                                        className="inline-flex items-center gap-1.5 hover:text-forest transition-colors"
-                                    >
-                                        <Mail className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
-                                        <span>{SITE_CONFIG.contact.email}</span>
-                                    </a>
-                                    <a
-                                        href={SITE_CONFIG.contact.phoneHref}
-                                        className="inline-flex items-center gap-1.5 hover:text-forest transition-colors"
-                                    >
-                                        <Phone className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
-                                        <span>{SITE_CONFIG.contact.phoneDisplay}</span>
-                                    </a>
-                                </div>
-                                <p className="inline-flex items-center gap-1.5">
-                                    <MapPin className="w-3.5 h-3.5 text-sage shrink-0" aria-hidden="true" />
-                                    <span>{SITE_CONFIG.location.fullAddress}</span>
-                                </p>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-2 pt-1">
-                                {SITE_CONFIG.socials.map((social) => (
+                            <div className="flex items-center gap-2.5 pt-1">
+                                {FOOTER_SOCIALS.map((social) => (
                                     <a
                                         key={social.name}
                                         href={social.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`Codiora Tech on ${social.name}`}
-                                        className="px-3.5 py-1.5 rounded-full bg-[#F5F7F4] hover:bg-forest hover:text-white border border-line hover:border-forest text-xs font-medium text-forest transition-colors"
+                                        title={social.name}
+                                        className={`w-10 h-10 rounded-full bg-[#F5F7F4] border border-line text-forest flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm ${social.hoverClass}`}
                                     >
-                                        {social.name}
+                                        {social.icon}
                                     </a>
                                 ))}
                             </div>
                         </div>
 
-                        {/* 3 Clean Link Columns Matching Reference (2-col wrap on small mobile, 3-col on sm+) */}
+                        {/* 3 Clean Link Columns */}
                         <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 lg:pl-8">
                             <div>
                                 <h2 className="font-heading text-xs font-semibold text-[#0D1410] mb-4">
@@ -139,33 +146,9 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    {/* Dedicated NDA & Confidentiality Section Inside Footer Card */}
-                    <div className="my-7 rounded-2xl bg-[#F5F9F2] border border-[#D8E5CE] px-5 py-4 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                        <div className="flex items-start sm:items-center gap-3.5">
-                            <span className="w-10 h-10 rounded-xl bg-forest text-lime-brand flex items-center justify-center shrink-0">
-                                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                            </span>
-                            <div>
-                                <p className="font-heading text-sm font-semibold text-[#0D1410]">
-                                    Protected by Mutual NDA (A to Z Confidentiality)
-                                </p>
-                                <p className="text-xs text-ink-muted leading-relaxed mt-0.5">
-                                    Every inquiry, codebase, and AI dataset can be covered under a signed Mutual NDA before discovery, with 100% client IP ownership.
-                                </p>
-                            </div>
-                        </div>
-                        <Link
-                            href="/nda"
-                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-forest hover:text-white border border-line hover:border-forest text-xs font-semibold text-forest transition-colors shrink-0 self-start md:self-center shadow-sm"
-                        >
-                            <span>Read Full NDA Guide</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </Link>
-                    </div>
-
-                    {/* Bottom Utility Row Matching Reference */}
-                    <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
-                        <p>&copy; {year} {SITE_CONFIG.name}. All rights reserved.</p>
+                    {/* Bottom Utility Row */}
+                    <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+                        <p>&copy; 2027 {SITE_CONFIG.name}. All rights reserved.</p>
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                             {FOOTER_COLUMNS.legal.map((item) => (
                                 <Link

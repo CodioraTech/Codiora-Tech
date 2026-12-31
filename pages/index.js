@@ -31,7 +31,7 @@ import {
     StaggerItem,
 } from '@/components/ui/MotionPrimitives';
 import { getCoreServices } from '@/lib/services';
-import { getFeaturedProjects } from '@/lib/portfolio';
+import { portfolioBySlug } from '@/lib/portfolio';
 import { insightsList } from '@/lib/insights';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
@@ -204,7 +204,9 @@ export default function Home() {
     const heroRef = useRef(null);
     const aboutRef = useRef(null);
     const featuredServices = getCoreServices().slice(0, 3);
-    const showcaseProjects = getFeaturedProjects().slice(0, 3);
+    const showcaseProjects = ['naturae-skincare', 'freud-ai-wellness', 'caremade-telehealth']
+        .map((slug) => portfolioBySlug[slug])
+        .filter(Boolean);
     const recentInsights = insightsList.slice(0, 3);
 
     const [openWhy, setOpenWhy] = useState(0);
@@ -823,14 +825,18 @@ export default function Home() {
                                             />
 
                                             <div className="relative z-10 rounded-[22px] overflow-hidden bg-[#F9FAF8] border border-[#EFF1EE]">
-                                                <div className="relative aspect-[16/10.5] w-full overflow-hidden bg-surface-muted">
+                                                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">
                                                     <Image
                                                         src={project.image}
                                                         alt={`${project.title}: ${project.category}`}
                                                         fill
                                                         priority={idx === 0}
                                                         sizes="(max-width: 768px) 100vw, 33vw"
-                                                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                                                        className={`object-cover ${
+                                                            project.imagePosition === 'center'
+                                                                ? 'object-center'
+                                                                : 'object-top'
+                                                        } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
                                                     />
                                                 </div>
 
