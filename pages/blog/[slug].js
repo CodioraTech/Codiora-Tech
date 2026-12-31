@@ -1,7 +1,20 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Calendar, Check, CheckCircle2, Clock, Share2 } from 'lucide-react';
+import {
+    ArrowLeft,
+    ArrowRight,
+    BookOpen,
+    Calendar,
+    Check,
+    CheckCircle2,
+    ChevronDown,
+    Clock,
+    Layers,
+    Share2,
+    ShieldCheck,
+    Users,
+} from 'lucide-react';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import TechBadge from '@/components/ui/TechBadge';
@@ -35,22 +48,30 @@ export async function getStaticProps({ params }) {
 
 export default function InsightArticle({ post, related = [], slug }) {
     const [copied, setCopied] = useState(false);
+    const [openFaqIdx, setOpenFaqIdx] = useState(0);
 
     if (!post) return null;
 
     const coverImage = post.image || '/images/editorial/blog-rag-ai.jpg';
+    const coverAlt = post.imageAlt || post.title;
+    const hasKeyTakeaways = Array.isArray(post.keyTakeaways) && post.keyTakeaways.length > 0;
+    const hasFaqs = Array.isArray(post.faqs) && post.faqs.length > 0;
+    const hasRelatedPortfolio =
+        Array.isArray(post.relatedPortfolio) && post.relatedPortfolio.length > 0;
 
     const breadcrumbs = [
-        { label: 'Insights', href: '/blog' },
+        { label: 'Codiora Insights', href: '/blog' },
         { label: post.title, href: `/blog/${slug}` },
     ];
 
     const articleSchema = {
         '@context': 'https://schema.org',
-        '@type': 'TechArticle',
+        '@type': 'Article',
         headline: post.title,
         image: `${SITE_CONFIG.domain}${coverImage}`,
         datePublished: post.datePublished,
+        dateModified: post.datePublished,
+        articleSection: post.category,
         author: {
             '@type': 'Organization',
             name: post.author || SITE_CONFIG.name,
@@ -65,6 +86,7 @@ export default function InsightArticle({ post, related = [], slug }) {
             },
         },
         description: post.metaDesc || post.excerpt,
+        mainEntityOfPage: `${SITE_CONFIG.domain}/blog/${slug}`,
     };
 
     const handleShare = () => {
@@ -77,13 +99,14 @@ export default function InsightArticle({ post, related = [], slug }) {
     return (
         <>
             <SEO
-                title={`${post.title} | Insights | Codiora Tech`}
+                title={`${post.title} | Codiora Insights`}
                 description={post.metaDesc || post.excerpt}
                 canonicalPath={`/blog/${slug}`}
                 ogType="article"
                 ogImage={coverImage}
                 breadcrumbs={breadcrumbs}
                 articleSchema={articleSchema}
+                schemaData={hasFaqs ? { faqItems: post.faqs } : undefined}
             />
 
             {/* Editorial Article Header */}
@@ -136,22 +159,30 @@ export default function InsightArticle({ post, related = [], slug }) {
                                 {post.excerpt}
                             </p>
 
-                            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-sage">
-                                By {post.author || SITE_CONFIG.name}
-                            </p>
+                            <div className="mt-6 pt-5 border-t border-[#D3E0C9] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-forest">
+                                <span className="font-semibold uppercase tracking-[0.12em] text-sage">
+                                    By {post.author || SITE_CONFIG.name}
+                                </span>
+                                {post.targetAudience && (
+                                    <span className="inline-flex items-center gap-1.5 text-ink-muted">
+                                        <Users className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
+                                        <span>For {post.targetAudience}</span>
+                                    </span>
+                                )}
+                            </div>
                         </ScrollReveal>
                     </div>
                 </div>
             </section>
 
-            {/* Cover Visual + Article Reading Body */}
+            {/* Cover Visual + Detailed Article Reading Body */}
             <article className="bg-white pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-5xl mx-auto">
                     {/* Verified Local Editorial Cover Image */}
                     <div className="relative aspect-[16/9] w-full rounded-[24px] sm:rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-soft mb-12 sm:mb-16">
                         <Image
                             src={coverImage}
-                            alt={post.title}
+                            alt={coverAlt}
                             fill
                             priority
                             sizes="(max-width: 1024px) 100vw, 1024px"
@@ -161,7 +192,39 @@ export default function InsightArticle({ post, related = [], slug }) {
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                         {/* Main Prose Content */}
-                        <div className="lg:col-span-8 space-y-10">
+                        <div className="lg:col-span-8 space-y-11">
+                            {/* Executive Key Takeaways */}
+                            {hasKeyTakeaways && (
+                                <section
+                                    id="key-takeaways"
+                                    className="scroll-mt-28 rounded-[24px] bg-[#F5F9F2] border border-[#D8E5CE] p-6 sm:p-8"
+                                >
+                                    <div className="flex items-center gap-2.5 mb-4">
+                                        <span className="w-8 h-8 rounded-full bg-forest text-lime-brand flex items-center justify-center shrink-0">
+                                            <BookOpen className="w-4 h-4" aria-hidden="true" />
+                                        </span>
+                                        <h2 className="font-heading text-lg sm:text-xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                            Key Takeaways
+                                        </h2>
+                                    </div>
+                                    <ul className="space-y-3">
+                                        {post.keyTakeaways.map((item) => (
+                                            <li
+                                                key={item}
+                                                className="flex items-start gap-2.5 text-sm text-forest leading-relaxed"
+                                            >
+                                                <CheckCircle2
+                                                    className="w-4 h-4 text-sage shrink-0 mt-0.5"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
+
+                            {/* Detailed Numbered Sections */}
                             {post.sections.map((section, idx) => (
                                 <section
                                     key={section.heading}
@@ -177,7 +240,7 @@ export default function InsightArticle({ post, related = [], slug }) {
                                         </h2>
                                     </div>
 
-                                    <p className="text-sm sm:text-base text-ink-secondary leading-[1.8]">
+                                    <p className="text-sm sm:text-base text-ink-secondary leading-[1.82]">
                                         {section.body}
                                     </p>
 
@@ -197,8 +260,131 @@ export default function InsightArticle({ post, related = [], slug }) {
                                             ))}
                                         </ul>
                                     )}
+
+                                    {section.table && (
+                                        <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-white shadow-sm">
+                                            <table className="w-full text-left border-collapse min-w-[520px]">
+                                                <thead>
+                                                    <tr className="bg-[#F4F7F2] border-b border-line">
+                                                        {section.table.headers.map((header) => (
+                                                            <th
+                                                                key={header}
+                                                                scope="col"
+                                                                className="px-4 py-3.5 font-heading text-xs font-semibold uppercase tracking-wider text-forest"
+                                                            >
+                                                                {header}
+                                                            </th>
+                                                        ))}
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-line text-xs sm:text-sm">
+                                                    {section.table.rows.map((row, rowIdx) => (
+                                                        <tr
+                                                            key={`row-${rowIdx}`}
+                                                            className="hover:bg-[#FAFBF8] transition-colors"
+                                                        >
+                                                            {row.map((cell, cellIdx) => (
+                                                                <td
+                                                                    key={`cell-${rowIdx}-${cellIdx}`}
+                                                                    className={`px-4 py-3.5 align-top leading-relaxed ${
+                                                                        cellIdx === 0
+                                                                            ? 'font-medium text-[#0D1410]'
+                                                                            : 'text-ink-muted'
+                                                                    }`}
+                                                                >
+                                                                    {cell}
+                                                                </td>
+                                                            ))}
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    )}
                                 </section>
                             ))}
+
+                            {/* Article FAQ Section */}
+                            {hasFaqs && (
+                                <section
+                                    id="article-faq"
+                                    className="scroll-mt-28 pt-4 space-y-5"
+                                >
+                                    <div>
+                                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                            Common Questions
+                                        </span>
+                                        <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-[#0D1410] mt-1">
+                                            Frequently Asked Questions
+                                        </h2>
+                                    </div>
+
+                                    <div className="divide-y divide-line border border-line rounded-[24px] bg-[#FAFBF8] px-5 sm:px-7">
+                                        {post.faqs.map((faq, idx) => {
+                                            const isOpen = openFaqIdx === idx;
+                                            return (
+                                                <div key={faq.q}>
+                                                    <button
+                                                        type="button"
+                                                        aria-expanded={isOpen}
+                                                        onClick={() =>
+                                                            setOpenFaqIdx(isOpen ? -1 : idx)
+                                                        }
+                                                        className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left group"
+                                                    >
+                                                        <span className="font-heading text-sm sm:text-base font-medium text-[#0D1410] group-hover:text-sage transition-colors">
+                                                            {faq.q}
+                                                        </span>
+                                                        <ChevronDown
+                                                            className={`w-4 h-4 text-forest shrink-0 transition-transform duration-200 ${
+                                                                isOpen ? 'rotate-180' : ''
+                                                            }`}
+                                                            aria-hidden="true"
+                                                        />
+                                                    </button>
+                                                    {isOpen && (
+                                                        <p className="pb-5 text-sm text-ink-muted leading-relaxed pr-6">
+                                                            {faq.a}
+                                                        </p>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </section>
+                            )}
+
+                            {/* Related Portfolio Showcases */}
+                            {hasRelatedPortfolio && (
+                                <div className="rounded-[24px] bg-[#F9FAF8] border border-line p-6 sm:p-7 space-y-4">
+                                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                        <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                                        <span>Related Codiora Tech Showcases</span>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        {post.relatedPortfolio.map((proj) => (
+                                            <Link
+                                                key={proj.slug}
+                                                href={`/portfolio/${proj.slug}`}
+                                                className="group bg-white border border-line rounded-2xl p-4 hover:border-forest/30 hover:shadow-soft transition-all flex items-center justify-between gap-3"
+                                            >
+                                                <div className="min-w-0">
+                                                    <p className="font-heading text-sm font-semibold text-[#0D1410] group-hover:text-sage transition-colors truncate">
+                                                        {proj.title}
+                                                    </p>
+                                                    <p className="text-xs text-ink-muted mt-0.5 line-clamp-1">
+                                                        {proj.note}
+                                                    </p>
+                                                </div>
+                                                <ArrowRight
+                                                    className="w-4 h-4 text-ink-muted group-hover:text-forest group-hover:translate-x-0.5 transition-all shrink-0"
+                                                    aria-hidden="true"
+                                                />
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
 
                             {/* Related Service Highlight */}
                             {post.relatedService && (
@@ -211,7 +397,7 @@ export default function InsightArticle({ post, related = [], slug }) {
                                             {post.relatedService.name}
                                         </h3>
                                         <p className="text-sm text-ink-muted mt-1.5 max-w-md leading-relaxed">
-                                            Planning a similar architecture for your product or team? Explore how our engineers approach this practice.
+                                            Planning a similar platform or workflow for your company? Explore how our engineers design and ship this practice.
                                         </p>
                                     </div>
                                     <Button
@@ -233,7 +419,7 @@ export default function InsightArticle({ post, related = [], slug }) {
                                     className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-sage transition-colors"
                                 >
                                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                                    <span>Back to all insights</span>
+                                    <span>Back to Codiora Insights</span>
                                 </Link>
                                 <Button href="/contact" variant="lime" size="sm" arrow>
                                     Discuss This Topic
@@ -241,14 +427,27 @@ export default function InsightArticle({ post, related = [], slug }) {
                             </div>
                         </div>
 
-                        {/* Sticky Sidebar: In This Article + Direct Inquiry */}
+                        {/* Sticky Sidebar: Table of Contents + Direct Consultation */}
                         <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
                             <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-6">
                                 <h2 className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-sage mb-4">
-                                    In This Article
+                                    Table of Contents
                                 </h2>
-                                <nav aria-label="Article sections">
+                                <nav aria-label="Article table of contents">
                                     <ol className="space-y-2.5">
+                                        {hasKeyTakeaways && (
+                                            <li>
+                                                <a
+                                                    href="#key-takeaways"
+                                                    className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-muted hover:text-forest transition-colors leading-snug"
+                                                >
+                                                    <span className="font-heading font-bold text-sage shrink-0">
+                                                        00
+                                                    </span>
+                                                    <span>Key Takeaways</span>
+                                                </a>
+                                            </li>
+                                        )}
                                         {post.sections.map((section, idx) => (
                                             <li key={`toc-${section.heading}`}>
                                                 <a
@@ -262,23 +461,43 @@ export default function InsightArticle({ post, related = [], slug }) {
                                                 </a>
                                             </li>
                                         ))}
+                                        {hasFaqs && (
+                                            <li>
+                                                <a
+                                                    href="#article-faq"
+                                                    className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-muted hover:text-forest transition-colors leading-snug"
+                                                >
+                                                    <span className="font-heading font-bold text-sage shrink-0">
+                                                        QA
+                                                    </span>
+                                                    <span>Frequently Asked Questions</span>
+                                                </a>
+                                            </li>
+                                        )}
                                     </ol>
                                 </nav>
                             </div>
 
                             <div className="bg-white border border-line rounded-[24px] p-6 shadow-soft space-y-4">
-                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-                                    Engineering Consultation
+                                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <span>Mutual NDA Available</span>
                                 </span>
                                 <h3 className="font-heading text-lg font-medium text-[#0D1410] leading-snug">
-                                    Building something similar?
+                                    Planning a similar build for your business?
                                 </h3>
                                 <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                                    Share your technical goals and constraints with our engineers in Dhaka for a practical architecture review.
+                                    Share your technical goals and constraints with our engineering leadership in Dhaka for a clear, honest scoping conversation.
                                 </p>
                                 <Button href="/contact" variant="primary" size="sm" arrow className="w-full">
-                                    Start a Conversation
+                                    Book Technical Consultation
                                 </Button>
+                                <Link
+                                    href="/nda"
+                                    className="block text-center text-xs font-semibold text-ink-muted hover:text-forest underline underline-offset-2 transition-colors"
+                                >
+                                    Review our A-to-Z Mutual NDA policy
+                                </Link>
                             </div>
                         </aside>
                     </div>
@@ -302,32 +521,34 @@ export default function InsightArticle({ post, related = [], slug }) {
                             </Link>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {related.map((item) => (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {related.slice(0, 3).map((item) => (
                                 <Link
                                     key={item.slug}
                                     href={`/blog/${item.slug}`}
-                                    className="group flex flex-col justify-between bg-white border border-line rounded-[24px] p-5 sm:p-6 hover:border-forest/25 hover:shadow-card transition-all duration-300"
+                                    className="group flex flex-col justify-between bg-white border border-line rounded-[24px] p-5 hover:border-forest/25 hover:shadow-card transition-all duration-300"
                                 >
-                                    <div className="mb-5 space-y-2.5">
-                                        <div className="flex items-center gap-2.5 text-xs text-ink-muted">
-                                            <span className="font-semibold text-sage">{item.category}</span>
+                                    <div className="mb-4 space-y-2">
+                                        <div className="flex items-center gap-2 text-[11px] text-ink-muted">
+                                            <span className="font-semibold text-sage truncate">
+                                                {item.category}
+                                            </span>
                                             <span aria-hidden="true">·</span>
-                                            <span>{item.readTime}</span>
+                                            <span className="shrink-0">{item.readTime}</span>
                                         </div>
-                                        <h3 className="font-heading text-lg font-medium text-[#0D1410] group-hover:text-sage transition-colors leading-snug">
+                                        <h3 className="font-heading text-base font-medium text-[#0D1410] group-hover:text-sage transition-colors leading-snug">
                                             {item.title}
                                         </h3>
-                                        <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                                        <p className="text-xs text-ink-muted leading-relaxed line-clamp-2">
                                             {item.excerpt}
                                         </p>
                                     </div>
-                                    <div className="relative aspect-[16/9] w-full rounded-[16px] overflow-hidden border border-line bg-surface-muted">
+                                    <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden border border-line bg-surface-muted">
                                         <Image
                                             src={item.image || '/images/editorial/blog-rag-ai.jpg'}
-                                            alt={item.title}
+                                            alt={item.imageAlt || item.title}
                                             fill
-                                            sizes="(max-width: 768px) 100vw, 480px"
+                                            sizes="(max-width: 768px) 100vw, 320px"
                                             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                                         />
                                     </div>

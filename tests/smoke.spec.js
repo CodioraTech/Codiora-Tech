@@ -132,16 +132,48 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         expect(pageErrors).toEqual([]);
     });
 
-    test('Insights filtering handles populated and empty categories cleanly', async ({ page }) => {
-        await page.goto('/blog');
-        await page.locator('button[role="tab"]:has-text("AI Agents")').click();
-        await expect(page.locator('text=No published articles in AI Agents yet')).toBeVisible();
+    test('Codiora Insights exposes all 10 required categories, search filtering, and empty search reset', async ({ page }) => {
+        await page.goto('/blog', { waitUntil: 'domcontentloaded' });
+
+        const requiredCategories = [
+            'AI & Business Automation',
+            'Custom Software Development',
+            'ERP & Business Management',
+            'Website & Web Application Development',
+            'SaaS & Startup Technology',
+            'AI Chatbots & Intelligent Agents',
+            'Data Automation & Web Scraping',
+            'Industry-Specific Digital Solutions',
+            'Business Technology & Digital Transformation',
+            'Cloud, DevOps & System Architecture',
+        ];
+
+        for (const cat of requiredCategories) {
+            await expect(page.locator(`button[role="tab"]:has-text("${cat}")`)).toBeVisible();
+        }
+
+        await page.locator('button[role="tab"]:has-text("ERP & Business Management")').click();
+        await expect(page.locator('a[href="/blog/erp-pos-inventory-management-guide"]').first()).toBeVisible();
+
+        const searchInput = page.locator('input[type="search"]');
+        await searchInput.fill('zzznonexistentquery');
+        await expect(page.locator('button:has-text("View All Insights")')).toBeVisible();
         await page.locator('button:has-text("View All Insights")').click();
-        await expect(page.locator('a[href="/blog/advanced-rag"]')).toBeVisible();
+        await expect(page.locator('a[href="/blog/ai-business-automation-guide"]').first()).toBeVisible();
     });
 
-    test('Every blog article has a working individual page with zero runtime errors', async ({ page }) => {
+    test('Every Codiora Insights blog article has a detailed working page with zero runtime errors', async ({ page }) => {
         const slugs = [
+            'ai-business-automation-guide',
+            'custom-software-vs-off-the-shelf',
+            'erp-pos-inventory-management-guide',
+            'custom-web-application-architecture-guide',
+            'saas-mvp-development-roadmap',
+            'ai-chatbots-rag-knowledge-base-guide',
+            'enterprise-data-automation-web-scraping-pipelines',
+            'industry-digital-solutions-retail-healthcare-hospitality',
+            'digital-transformation-roadmap-smes',
+            'cloud-devops-security-architecture-guide',
             'advanced-rag',
             'scaling-websockets',
             'redux-vs-zustand',
@@ -156,6 +188,8 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             expect(res.status()).toBe(200);
             await expect(page.locator('h1')).toHaveCount(1);
             await expect(page.locator('article img').first()).toBeVisible();
+            await expect(page.locator('#key-takeaways')).toBeVisible();
+            await expect(page.locator('nav[aria-label="Article table of contents"]')).toBeVisible();
         }
         expect(pageErrors).toEqual([]);
     });

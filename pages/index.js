@@ -112,23 +112,23 @@ const HOME_SERVICE_CARDS = {
 };
 
 const INSIGHT_CARD_META = {
-    'advanced-rag': {
+    'ai-business-automation-guide': {
         thumb: '/images/editorial/blog-rag-ai.jpg',
-        shortTitle: 'Practical RAG Pipelines',
+        shortTitle: 'AI & Business Process Automation',
         shortSummary:
-            'How hybrid retrieval, structured metadata, and clear guardrails make AI software dependable.',
+            'Eliminate repetitive CRM, invoice, and triage work using deterministic APIs paired with grounded AI agents.',
     },
-    'scaling-websockets': {
-        thumb: '/images/editorial/blog-cloud-systems.jpg',
-        shortTitle: 'Scaling Real-Time Cloud',
+    'custom-software-vs-off-the-shelf': {
+        thumb: '/images/portfolio/keyly-real-estate.webp',
+        shortTitle: 'Custom Software vs. Off-the-Shelf',
         shortSummary:
-            'Key patterns for high-concurrency WebSockets, Redis pub/sub fan-out, and resilient connections.',
+            'A clear technical and 3-year cost framework for deciding when ready-made SaaS stops fitting your business.',
     },
-    'redux-vs-zustand': {
-        thumb: '/images/editorial/blog-modern-react.jpg',
-        shortTitle: 'Choosing Modern React State',
+    'erp-pos-inventory-management-guide': {
+        thumb: '/images/portfolio/fots-furniture.webp',
+        shortTitle: 'ERP, POS & Inventory Systems',
         shortSummary:
-            'Keep Next.js interfaces fast and maintainable by separating server state from lightweight stores.',
+            'How retail chains and wholesalers unify showroom POS, multi-warehouse stock, and e-commerce orders.',
     },
 };
 

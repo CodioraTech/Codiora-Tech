@@ -9,6 +9,8 @@ const PAGES_TO_TEST = [
   '/portfolio',
   '/portfolio/neonmarket',
   '/faq',
+  '/blog',
+  '/blog/ai-business-automation-guide',
   '/standards',
   '/careers',
   '/internship',
