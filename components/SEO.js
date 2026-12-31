@@ -131,28 +131,28 @@ export default function SEO({
             {breadcrumbJsonLd && (
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
                 />
             )}
 
             {resolvedFaqSchema && (
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(resolvedFaqSchema) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(resolvedFaqSchema).replace(/</g, '\\u003c') }}
                 />
             )}
 
             {articleSchema && (
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
                 />
             )}
 
             {serviceSchema && (
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }}
                 />
             )}
         </Head>

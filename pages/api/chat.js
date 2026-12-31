@@ -160,6 +160,7 @@ HELPFUL BEHAVIOR:
 
 export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
 
     if (req.method !== 'POST') {
         res.setHeader('Allow', ['POST']);
@@ -266,12 +267,14 @@ export default async function handler(req, res) {
 
         while (attempt < MAX_RETRIES) {
             response = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
                 {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
+                        'x-goog-api-key': API_KEY,
                     },
+                    signal: AbortSignal.timeout(15000),
                     body: JSON.stringify({
                         system_instruction: {
                             parts: [{ text: SYSTEM_PROMPT }],

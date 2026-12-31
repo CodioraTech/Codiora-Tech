@@ -10,11 +10,15 @@ out/
 dist/
 build/
 
-# Env files
+# Env files & secrets
 .env
-.env.local
-.env.production
-.env.development
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.cert
+.npmrc
 
 # Logs
 logs/

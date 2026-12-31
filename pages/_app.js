@@ -106,11 +106,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                             <meta name="viewport" content="width=device-width, initial-scale=1" />
                             <script
                                 type="application/ld+json"
-                                dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+                                dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, '\\u003c') }}
                             />
                             <script
                                 type="application/ld+json"
-                                dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+                                dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, '\\u003c') }}
                             />
                         </Head>
                         <ErrorBoundary>
