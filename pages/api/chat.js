@@ -29,7 +29,7 @@ if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) 
 }
 
 // Strict fail-closed fallback when Redis is not configured or temporarily unreachable
-const FAIL_CLOSED_RATE_LIMIT = 3;
+const FAIL_CLOSED_RATE_LIMIT = 5;
 const STRICT_WINDOW_MS = 60 * 1000;
 const failClosedMap = new Map();
 
@@ -78,25 +78,83 @@ function isFailClosedRateLimited(ip) {
     return false;
 }
 
+function isPlainObject(value) {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+}
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function hasForbiddenKey(obj) {
+    return Object.keys(obj).some((k) => FORBIDDEN_KEYS.has(k));
+}
+
+function logSecurityEvent(event, meta = {}) {
+    console.warn(
+        JSON.stringify({
+            ts: new Date().toISOString(),
+            scope: 'api.chat',
+            event,
+            ...meta,
+        })
+    );
+}
+
+function isAllowedOrigin(req) {
+    const fetchSite = req.headers['sec-fetch-site'];
+    if (typeof fetchSite === 'string' && fetchSite.toLowerCase() === 'cross-site') {
+        return false;
+    }
+
+    const origin = req.headers.origin;
+    if (!origin) return true; // Same-origin non-CORS or server/CLI request
+
+    let originUrl;
+    try {
+        originUrl = new URL(String(origin));
+    } catch {
+        return false;
+    }
+
+    const hostHeader = String(req.headers.host || '').split(':')[0].toLowerCase();
+    const originHost = originUrl.hostname.toLowerCase();
+
+    if (originHost === 'codioratech.com' || originHost === 'www.codioratech.com') {
+        return originUrl.protocol === 'https:';
+    }
+
+    if (process.env.VERCEL_URL && originHost === process.env.VERCEL_URL.toLowerCase()) {
+        return originUrl.protocol === 'https:';
+    }
+
+    if (process.env.NODE_ENV !== 'production') {
+        if (originHost === 'localhost' || originHost === '127.0.0.1' || originHost === hostHeader) {
+            return true;
+        }
+    }
+
+    if (hostHeader && (hostHeader === 'localhost' || hostHeader === '127.0.0.1') && originHost === hostHeader) {
+        return true;
+    }
+
+    return false;
+}
+
 function getTrustedClientIp(req) {
     if (process.env.BEHIND_CLOUDFLARE === 'true') {
         const cfIp = req.headers['cf-connecting-ip'];
         if (typeof cfIp === 'string' && cfIp.trim()) return cfIp.trim();
     }
 
-    const vercelForwarded = req.headers['x-vercel-forwarded-for'];
-    if (typeof vercelForwarded === 'string' && vercelForwarded.trim()) {
-        return vercelForwarded.split(',')[0].trim();
+    if (process.env.VERCEL === '1') {
+        const vercelForwarded = req.headers['x-vercel-forwarded-for'];
+        if (typeof vercelForwarded === 'string' && vercelForwarded.trim()) {
+            return vercelForwarded.split(',')[0].trim();
+        }
     }
 
-    const realIp = req.headers['x-real-ip'];
-    if (typeof realIp === 'string' && realIp.trim()) return realIp.trim();
-
-    const forwarded = req.headers['x-forwarded-for'];
-    if (typeof forwarded === 'string' && forwarded.trim()) {
-        return forwarded.split(',')[0].trim();
-    }
-
+    // Outside trusted edge proxies, avoid trusting spoofable X-Forwarded-For / X-Real-IP headers
     return req.socket?.remoteAddress || '127.0.0.1';
 }
 
@@ -161,19 +219,29 @@ HELPFUL BEHAVIOR:
 export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Vary', 'Origin');
 
     if (req.method !== 'POST') {
         res.setHeader('Allow', ['POST']);
         return res.status(405).json({ message: 'Method Not Allowed' });
     }
 
+    if (!isAllowedOrigin(req)) {
+        logSecurityEvent('origin_blocked', {
+            hasOrigin: Boolean(req.headers.origin),
+            fetchSite: req.headers['sec-fetch-site'] || 'none',
+        });
+        return res.status(403).json({ message: 'Cross-origin requests are not allowed.' });
+    }
+
     const contentType = req.headers['content-type'] || '';
-    if (!contentType.includes('application/json')) {
+    if (!contentType.toLowerCase().includes('application/json')) {
         return res.status(415).json({ message: 'Content-Type must be application/json.' });
     }
 
     // 1. Enforce Daily Global Cap
     if (!checkDailyGlobalCap()) {
+        logSecurityEvent('daily_cap_hit');
         return res.status(429).json({
             message: 'Daily AI assistant quota reached. Please email us directly at contact@codioratech.com.',
         });
@@ -190,12 +258,13 @@ export default async function handler(req, res) {
             res.setHeader('X-RateLimit-Reset', reset.toString());
 
             if (!success) {
+                logSecurityEvent('rate_limit_hit', { limiter: 'upstash' });
                 return res.status(429).json({
                     message: 'Too many requests. Please wait a moment before sending another message.',
                 });
             }
         } catch (error) {
-            console.error('Upstash rate limit error (failing closed):', error?.message || error);
+            logSecurityEvent('rate_limit_backend_error', { message: error?.message || 'unknown' });
             if (isFailClosedRateLimited(ip)) {
                 return res.status(429).json({
                     message: 'Rate limit reached. Please wait a minute before trying again.',
@@ -203,13 +272,25 @@ export default async function handler(req, res) {
             }
         }
     } else if (isFailClosedRateLimited(ip)) {
+        logSecurityEvent('rate_limit_hit', { limiter: 'fallback' });
         return res.status(429).json({
             message: 'Too many requests. Please wait a minute before sending another message.',
         });
     }
 
-    // 3. Input Validation
-    const { messages } = req.body || {};
+    // 3. Strict Schema & Prototype-Pollution Input Validation
+    if (!isPlainObject(req.body) || hasForbiddenKey(req.body)) {
+        logSecurityEvent('invalid_payload', { reason: 'non_plain_body' });
+        return res.status(400).json({ message: 'Invalid JSON request body.' });
+    }
+
+    const bodyKeys = Object.keys(req.body);
+    if (bodyKeys.length !== 1 || bodyKeys[0] !== 'messages') {
+        logSecurityEvent('invalid_payload', { reason: 'unexpected_body_keys' });
+        return res.status(400).json({ message: 'Unexpected fields in request body.' });
+    }
+
+    const { messages } = req.body;
 
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
         return res.status(400).json({ message: 'Invalid request: "messages" must be a non-empty array.' });
@@ -223,14 +304,18 @@ export default async function handler(req, res) {
     const structuredMessages = [];
 
     for (const msg of messages) {
-        if (!msg || typeof msg !== 'object') {
+        if (!isPlainObject(msg) || hasForbiddenKey(msg)) {
             return res.status(400).json({ message: 'Invalid message object.' });
+        }
+        const msgKeys = Object.keys(msg);
+        if (msgKeys.some((k) => k !== 'sender' && k !== 'text')) {
+            return res.status(400).json({ message: 'Unexpected fields in message object.' });
         }
         if (msg.sender !== 'user' && msg.sender !== 'bot') {
             return res.status(400).json({ message: 'Invalid message sender role.' });
         }
-        if (typeof msg.text !== 'string' || msg.text.trim().length === 0) {
-            return res.status(400).json({ message: 'Each message must have a non-empty text string.' });
+        if (typeof msg.text !== 'string' || msg.text.includes('\0') || msg.text.trim().length === 0) {
+            return res.status(400).json({ message: 'Each message must have a valid non-empty text string.' });
         }
         const trimmed = msg.text.trim();
         if (trimmed.length > 1500) {
@@ -325,8 +410,11 @@ export default async function handler(req, res) {
 
         return res.status(200).json({ text: botReply });
     } catch (error) {
-        console.error('Gemini API request failed:', error?.message || 'Unknown error');
-        return res.status(500).json({
+        const isTimeout = error?.name === 'AbortError' || error?.name === 'TimeoutError';
+        logSecurityEvent(isTimeout ? 'upstream_timeout' : 'upstream_exception', {
+            errorName: error?.name || 'Error',
+        });
+        return res.status(isTimeout ? 504 : 500).json({
             message:
                 'Unable to reach the assistant right now. Please try again or email contact@codioratech.com.',
         });

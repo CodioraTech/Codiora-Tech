@@ -10,22 +10,64 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export default function CareersApply() {
     const router = useRouter();
-    const [selectedSlug, setSelectedSlug] = useState(careerRoles[0]?.slug || '');
+    const openRoles = careerRoles.filter((r) => r.status === 'open');
+    const [selectedSlug, setSelectedSlug] = useState(openRoles[0]?.slug || '');
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
-        if (router.isReady && router.query.role) {
+        if (router.isReady && router.query.role && openRoles.length > 0) {
             const decoded = decodeURIComponent(String(router.query.role)).toLowerCase();
-            const match = careerRoles.find(
+            const match = openRoles.find(
                 (r) => r.title.toLowerCase() === decoded || r.slug === decoded
             );
             if (match) {
                 router.replace(`/careers/${match.slug}`);
             }
         }
-    }, [router, router.isReady, router.query.role]);
+    }, [router, router.isReady, router.query.role, openRoles]);
 
-    const selectedRole = careerRoles.find((r) => r.slug === selectedSlug) || careerRoles[0];
+    if (openRoles.length === 0) {
+        return (
+            <>
+                <SEO
+                    title="Applications Closed | Codiora Tech"
+                    description="All engineering and design positions at Codiora Tech are currently closed."
+                    canonicalPath="/careers-apply"
+                    noindex={true}
+                />
+                <PageHeader
+                    eyebrow="Careers"
+                    title="Applications are currently closed."
+                    description="We do not have open positions accepting applications right now. Please check back later or explore our engineering internship windows."
+                    breadcrumbs={[
+                        { label: 'Careers', href: '/careers' },
+                        { label: 'Apply', href: '/careers-apply' },
+                    ]}
+                    compact
+                />
+                <section className="py-16 px-5 sm:px-6 lg:px-8 bg-canvas">
+                    <div className="max-w-2xl mx-auto bg-white border border-line rounded-3xl p-8 sm:p-10 shadow-card text-center space-y-5">
+                        <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-forest">
+                            No open roles at this time
+                        </h2>
+                        <p className="text-sm text-ink-muted leading-relaxed">
+                            Our hiring inbox is closed while all positions are filled. Visit the Careers page for updates or review our scheduled annual internship cohorts.
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                            <Button href="/careers" variant="primary" size="md">
+                                Back to Careers
+                            </Button>
+                            <Button href="/internship" variant="secondary" size="md">
+                                View Internship Windows
+                            </Button>
+                        </div>
+                    </div>
+                </section>
+            </>
+        );
+    }
+
+    const selectedRole = openRoles.find((r) => r.slug === selectedSlug) || openRoles[0];
     const mailtoHref = `mailto:${SITE_CONFIG.contact.careersEmail}?subject=${encodeURIComponent(
         `Application: ${selectedRole?.title || 'General Role'} - Codiora Tech`
     )}`;
@@ -73,9 +115,9 @@ export default function CareersApply() {
                             onChange={(e) => setSelectedSlug(e.target.value)}
                             className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm font-medium text-forest focus:bg-white focus:border-forest outline-none"
                         >
-                            {careerRoles.map((r) => (
+                            {openRoles.map((r) => (
                                 <option key={r.slug} value={r.slug}>
-                                    {r.title} ({r.status === 'open' ? 'Open' : 'Talent Pool'})
+                                    {r.title} (Open)
                                 </option>
                             ))}
                         </select>

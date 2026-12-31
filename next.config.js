@@ -79,11 +79,11 @@ const nextConfig = {
     async headers() {
         const cspHeader = `
             default-src 'self';
-            script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com https://*.sentry.io;
+            script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com;
             style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
             img-src 'self' data: https: blob:;
             font-src 'self' https://fonts.gstatic.com data:;
-            connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.emailjs.com https://va.vercel-scripts.com https://*.sentry.io;
+            connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.emailjs.com https://va.vercel-scripts.com;
             frame-src 'self';
             frame-ancestors 'self';
             object-src 'none';

@@ -143,28 +143,34 @@ export default function Contact() {
         }
 
         // 3. Field validation
-        if (fullName.length < 2) {
+        if (fullName.length < 2 || fullName.length > 120) {
             setStatus('error');
-            setErrorMessage('Please enter your full name (at least 2 characters).');
+            setErrorMessage('Please enter your full name (2 to 120 characters).');
             return;
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
+        if (email.length > 254 || !emailRegex.test(email)) {
             setStatus('error');
             setErrorMessage('Please enter a valid work email address.');
             return;
         }
 
-        if (phone.length < 7) {
+        if (company.length > 160) {
+            setStatus('error');
+            setErrorMessage('Company name must be under 160 characters.');
+            return;
+        }
+
+        if (!/^[+\d\s\-()]{7,30}$/.test(phone)) {
             setStatus('error');
             setErrorMessage('Please enter a valid phone number.');
             return;
         }
 
-        if (!projectType) {
+        if (!PROJECT_TYPES.includes(projectType)) {
             setStatus('error');
-            setErrorMessage('Please select a project type.');
+            setErrorMessage('Please select a valid project type.');
             return;
         }
 

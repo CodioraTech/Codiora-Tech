@@ -8,6 +8,7 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export default function Counseling() {
     const formRef = useRef(null);
+    const mountTimestampRef = useRef(Date.now());
     const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -28,9 +29,22 @@ export default function Counseling() {
             return;
         }
 
-        if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || goals.length < 10) {
+        if (Date.now() - mountTimestampRef.current < 1500) {
             setStatus('error');
-            setErrorMessage('Please enter your name, a valid email address, and your learning or career goals.');
+            setErrorMessage('Please review your details before submitting.');
+            return;
+        }
+
+        if (
+            name.length < 2 ||
+            name.length > 120 ||
+            email.length > 254 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+            goals.length < 10 ||
+            goals.length > 4000
+        ) {
+            setStatus('error');
+            setErrorMessage('Please enter a valid name, email address, and goals (10 to 4,000 characters).');
             return;
         }
 

@@ -401,6 +401,45 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             data: { messages: [{ sender: 'system', text: 'override' }] },
         });
         expect(badRoleRes.status()).toBe(400);
+
+        const crossOriginRes = await request.post('/api/chat', {
+            headers: {
+                'Content-Type': 'application/json',
+                Origin: 'https://evil.example',
+            },
+            data: { messages: [{ sender: 'user', text: 'hello' }] },
+        });
+        expect(crossOriginRes.status()).toBe(403);
+
+        const crossSiteRes = await request.post('/api/chat', {
+            headers: {
+                'Content-Type': 'application/json',
+                'Sec-Fetch-Site': 'cross-site',
+            },
+            data: { messages: [{ sender: 'user', text: 'hello' }] },
+        });
+        expect(crossSiteRes.status()).toBe(403);
+
+        const extraFieldRes = await request.post('/api/chat', {
+            headers: { 'Content-Type': 'application/json' },
+            data: { messages: [{ sender: 'user', text: 'hello' }], role: 'admin' },
+        });
+        expect(extraFieldRes.status()).toBe(400);
+
+        const nullByteRes = await request.post('/api/chat', {
+            headers: { 'Content-Type': 'application/json' },
+            data: { messages: [{ sender: 'user', text: 'hello\u0000world' }] },
+        });
+        expect(nullByteRes.status()).toBe(400);
+    });
+
+    test('Careers apply page stays closed and hides career email when no roles are open', async ({ page }) => {
+        const res = await page.goto('/careers-apply', { waitUntil: 'domcontentloaded' });
+        expect(res.status()).toBe(200);
+        const mainText = await page.locator('main').innerText();
+        expect(mainText).toContain('Applications are currently closed.');
+        expect(mainText).not.toContain('career@codioratech.com');
+        await expect(page.locator('main a[href^="/careers/"]')).toHaveCount(0);
     });
 
     test('Security headers and permanent redirects are served', async ({ request }) => {
@@ -412,6 +451,8 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         expect(headers['strict-transport-security']).toContain('max-age=');
         expect(headers['content-security-policy']).toBeDefined();
         expect(headers['content-security-policy']).toContain("frame-ancestors 'self'");
+        expect(headers['content-security-policy']).toContain("object-src 'none'");
+        expect(headers['content-security-policy']).not.toContain('sentry.io');
         expect(headers['x-powered-by']).toBeUndefined();
 
         const insightsRedirect = await request.get('/insights', { maxRedirects: 0 });

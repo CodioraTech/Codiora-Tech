@@ -8,6 +8,7 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export default function PartnerApply() {
     const formRef = useRef(null);
+    const mountTimestampRef = useRef(Date.now());
     const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -29,9 +30,23 @@ export default function PartnerApply() {
             return;
         }
 
-        if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || details.length < 15) {
+        if (Date.now() - mountTimestampRef.current < 1500) {
             setStatus('error');
-            setErrorMessage('Please enter your name, a valid email, and brief details about your partnership interest.');
+            setErrorMessage('Please review your details before submitting.');
+            return;
+        }
+
+        if (
+            name.length < 2 ||
+            name.length > 120 ||
+            email.length > 254 ||
+            company.length > 160 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+            details.length < 15 ||
+            details.length > 4000
+        ) {
+            setStatus('error');
+            setErrorMessage('Please enter valid details (message must be 15 to 4,000 characters).');
             return;
         }
 
