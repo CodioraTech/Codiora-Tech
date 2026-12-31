@@ -236,9 +236,9 @@ export default function Home() {
                                     <a
                                         href="#about-overview"
                                         aria-label="Scroll to About Codiora Tech"
-                                        className="w-14 h-14 rounded-full border-2 border-white/80 bg-white/15 hover:bg-white/25 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300"
+                                        className="w-14 h-14 rounded-full border-2 border-[#D5E8C7] bg-forest/85 hover:bg-forest text-lime-brand shadow-elevated flex items-center justify-center transition-all duration-300"
                                     >
-                                        <ArrowDown className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
+                                        <ArrowDown className="w-5 h-5 stroke-[2.2]" aria-hidden="true" />
                                     </a>
                                 </div>
 
@@ -293,10 +293,10 @@ export default function Home() {
                                     initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ duration: 0.6, delay: 0.22, ease: EDITORIAL_EASE }}
-                                    className="hidden sm:flex sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full border-2 border-white/80 bg-white/15 hover:bg-white/25 backdrop-blur-sm items-center justify-center text-white transition-all duration-300 shrink-0 group lg:mr-6"
+                                    className="hidden sm:flex sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full border-2 border-[#D5E8C7]/90 bg-forest/85 hover:bg-forest text-lime-brand shadow-elevated items-center justify-center transition-all duration-300 hover:scale-105 shrink-0 group lg:mr-6"
                                 >
                                     <ArrowDown
-                                        className="w-6 h-6 lg:w-7 lg:h-7 stroke-[1.75] transition-transform duration-300 group-hover:translate-y-1"
+                                        className="w-7 h-7 lg:w-8 lg:h-8 stroke-[2] transition-transform duration-300 group-hover:translate-y-1"
                                         aria-hidden="true"
                                     />
                                 </motion.a>

@@ -31,7 +31,7 @@ const KEY_PAGES = [
     { path: '/privacy-policy', titleExpected: 'Privacy Policy' },
     { path: '/nda', titleExpected: 'NDA & Confidentiality' },
     { path: '/terms-conditions', titleExpected: 'Terms of Service' },
-    { path: '/refund-policy', titleExpected: 'Refund Policy' },
+    { path: '/refund-policy', titleExpected: 'Refund & Cancellation Policy' },
     { path: '/sitemap', titleExpected: 'Sitemap' },
 ];
 
@@ -315,8 +315,31 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(footer.locator('a[href="/services/web-scraping"]')).toHaveCount(0);
         await expect(footer.locator('a[href="/services/growth-marketing"]')).toHaveCount(0);
 
+        await expect(footer.locator('a[href="https://www.crunchbase.com/organization/codiora-tech"]')).toBeVisible();
         await expect(footer.locator('a[href*="wa.me"]')).toHaveCount(0);
         await expect(footer).toContainText('2027 Codiora Tech. All rights reserved.');
+    });
+
+    test('Terms of Service and Refund Policy render all updated clauses cleanly', async ({ page }) => {
+        await page.goto('/terms-conditions', { waitUntil: 'domcontentloaded' });
+        const termsText = await page.locator('main').innerText();
+        expect(termsText).toContain('January 14, 2026');
+        expect(termsText).toContain('Phase 1: Mobilization Deposit');
+        expect(termsText).toContain('40%');
+        expect(termsText).toContain('30%');
+        expect(termsText).toContain('California, United States');
+        expect(termsText).toContain('30 days');
+        await expect(page.locator('main a[href="/privacy-policy"]')).toBeVisible();
+
+        await page.goto('/refund-policy', { waitUntil: 'domcontentloaded' });
+        const refundText = await page.locator('main').innerText();
+        expect(refundText).toContain('January 18, 2026');
+        expect(refundText).toContain('7 Days');
+        expect(refundText).toContain('14 Days');
+        expect(refundText).toContain('5 to 10 business days');
+        expect(refundText).toContain('Codiora Tech Billing Support');
+        expect(refundText).toContain('Gulshan Lake Drive Road, Dhaka, Bangladesh, 1212');
+        await expect(page.locator('main a[href="/contact"]:has-text("Contact Us")')).toBeVisible();
     });
 
     test('Contact Form fields, validation, and honeypot mitigation', async ({ page }) => {
@@ -332,6 +355,8 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('#contact_message')).toBeVisible();
         await expect(page.locator('button[type="submit"]')).toBeVisible();
         await expect(page.locator('input[name="website_check"]')).toHaveCount(1);
+        await expect(page.locator('main a:has-text("Email NDA Desk")')).toHaveCount(0);
+        await expect(page.locator('main:has-text("Mutual NDA Protection")')).toHaveCount(0);
 
         // Submitting empty form must surface validation error and NOT fake success
         await page.waitForTimeout(1600);
@@ -418,6 +443,8 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             '/about',
             '/contact',
             '/nda',
+            '/terms-conditions',
+            '/refund-policy',
         ];
 
         for (const width of RESPONSIVE_WIDTHS) {

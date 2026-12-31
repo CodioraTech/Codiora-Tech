@@ -15,13 +15,15 @@ const PAGES_TO_TEST = [
   '/careers',
   '/internship',
   '/privacy-policy',
-  '/terms-conditions'
+  '/terms-conditions',
+  '/refund-policy'
 ];
 
 test.describe('Axe WCAG AA Accessibility Audits', () => {
   for (const route of PAGES_TO_TEST) {
     test(`Page ${route} satisfies WCAG 2.1 AA accessibility guidelines`, async ({ page }) => {
-      await page.goto(route, { waitUntil: 'networkidle' });
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(800);
 
       // Dismiss cookie banner or wait for page ready
       const accessibilityScanResults = await new AxeBuilder({ page })
