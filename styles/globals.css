@@ -41,6 +41,12 @@
     outline-color: #B8E986 !important;
 }
 
+.chat-input-plain:focus,
+.chat-input-plain:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
     html {

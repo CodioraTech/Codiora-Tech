@@ -129,11 +129,11 @@ export default function Navbar() {
                                                 }
                                                 setServicesOpen((prev) => !prev);
                                             }}
-                                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm transition-colors ${
+                                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[15px] transition-colors ${
                                                 isHeroOverlay
                                                     ? active || servicesOpen
                                                         ? 'text-white bg-white/15 font-semibold'
-                                                        : 'text-white/90 font-medium hover:text-white hover:bg-white/10'
+                                                        : 'text-white/95 font-medium hover:text-white hover:bg-white/10'
                                                     : active || servicesOpen
                                                     ? 'text-forest bg-surface-muted font-semibold'
                                                     : 'text-ink-muted font-medium hover:text-forest hover:bg-surface-muted/70'
@@ -222,11 +222,11 @@ export default function Navbar() {
                                     key={item.label}
                                     href={item.href}
                                     aria-current={active ? 'page' : undefined}
-                                    className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                                    className={`px-4 py-2 rounded-full text-[15px] transition-colors ${
                                         isHeroOverlay
                                             ? active
                                                 ? 'text-white bg-white/15 font-semibold'
-                                                : 'text-white/90 font-medium hover:text-white hover:bg-white/10'
+                                                : 'text-white/95 font-medium hover:text-white hover:bg-white/10'
                                             : active
                                             ? 'text-forest bg-surface-muted font-semibold'
                                             : 'text-ink-muted font-medium hover:text-forest hover:bg-surface-muted/70'
@@ -243,7 +243,8 @@ export default function Navbar() {
                         <Button
                             href="/contact"
                             variant={isHeroOverlay ? 'white' : 'primary'}
-                            size="sm"
+                            size="md"
+                            className="px-5 py-2.5 text-[14px]"
                         >
                             Get Started
                         </Button>

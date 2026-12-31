@@ -355,8 +355,9 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('#contact_message')).toBeVisible();
         await expect(page.locator('button[type="submit"]')).toBeVisible();
         await expect(page.locator('input[name="website_check"]')).toHaveCount(1);
+        await expect(page.locator('main:has-text("Mutual NDA Protection")')).toBeVisible();
+        await expect(page.locator('main a[href="/nda"]:has-text("Full NDA Policy (A to Z)")')).toBeVisible();
         await expect(page.locator('main a:has-text("Email NDA Desk")')).toHaveCount(0);
-        await expect(page.locator('main:has-text("Mutual NDA Protection")')).toHaveCount(0);
 
         // Submitting empty form must surface validation error and NOT fake success
         await page.waitForTimeout(1600);
