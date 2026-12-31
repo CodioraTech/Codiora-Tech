@@ -7,17 +7,12 @@ const SERVICE_LINKS = [
     { label: 'AI Engineering', href: '/services/ai-engineering' },
     { label: 'AI & Business Automation', href: '/services/ai-automation' },
     { label: 'Cloud & DevOps', href: '/services/cloud-engineering' },
-    { label: 'Enterprise Applications', href: '/services/enterprise-apps' },
-    { label: 'Web Architecture', href: '/services/web-architecture' },
     { label: 'Mobile Innovation', href: '/services/mobile-innovation' },
     { label: 'Product Design & UI/UX', href: '/services/immersive-ui-ux' },
-    { label: 'Data Extraction & Automation', href: '/services/web-scraping' },
-    { label: 'Technical SEO & Growth', href: '/services/growth-marketing' },
 ];
 
 const HOW_LINKS = [
     { label: 'Portfolio', href: '/portfolio' },
-    { label: 'Partners', href: '/partners' },
     { label: 'Process', href: '/process' },
     { label: 'Platform', href: '/platform' },
     { label: 'Expertise', href: '/expertise' },
@@ -28,19 +23,15 @@ const HOW_LINKS = [
 const COMPANY_LINKS = [
     { label: 'About Us', href: '/about' },
     { label: 'Why Codiora Tech', href: '/why-us' },
-    { label: 'History', href: '/history' },
-    { label: 'Team', href: '/team' },
-    { label: 'Culture', href: '/culture' },
+    { label: 'Partners', href: '/partners' },
     { label: 'Careers', href: '/careers' },
-    { label: 'Testimonials', href: '/testimonials' },
+    { label: 'Internship', href: '/internship' },
 ];
 
 const MORE_LINKS = [
     { label: 'Contact Us', href: '/contact' },
-    { label: 'Become Partner', href: '/partner-program' },
     { label: 'Insights', href: '/blog' },
     { label: 'CodeCamp', href: '/codecamp' },
-    { label: 'Internship', href: '/internship' },
     { label: 'FAQ', href: '/faq' },
 ];
 
@@ -78,18 +69,28 @@ const FOOTER_SOCIALS = [
 ];
 
 /**
- * Floating rounded white editorial footer card with complete 4-column
- * navigation resting over a visible oversized `Codiora Tech` brand watermark.
+ * Architectural editorial footer featuring a floating rounded white navigation
+ * card resting above a full-width background `CODIORA TECH` watermark, with the
+ * hairline copyright and legal utility bar layered cleanly across the bottom.
  */
 export default function Footer() {
     return (
-        <footer className="relative bg-white pt-4 sm:pt-6 pb-0 overflow-hidden">
-            {/* Floating Rounded White Footer Card */}
+        <footer className="relative bg-gradient-to-b from-[#F5F8F3] via-[#F2F6F0] to-[#EDF3EA] pt-10 sm:pt-14 pb-0 overflow-hidden border-t border-line/70">
+            {/* Full-Width Architectural Background Watermark Behind Card Base & Bottom Bar */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-[-0.08em] z-0 flex justify-center overflow-hidden select-none pointer-events-none"
+            >
+                <span className="font-heading font-extrabold uppercase tracking-[-0.03em] leading-[0.82] whitespace-nowrap text-[11.2vw] sm:text-[12.6vw] xl:text-[11.6rem] text-[#17221B]/[0.075]">
+                    Codiora Tech
+                </span>
+            </div>
+
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-line shadow-[0_24px_60px_-28px_rgba(23,34,27,0.14)] px-6 sm:px-10 lg:px-12 pt-11 sm:pt-14 pb-8 sm:pb-10">
-                    {/* Top Row: Brand Left + Complete 4 Structured Link Columns Right */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-line">
-                        {/* Brand Identity & Brand Social Logos With Hover Color Transition */}
+                {/* Floating Rounded White Card: Brand + 4 Balanced Columns */}
+                <div className="bg-white rounded-[26px] sm:rounded-[30px] border border-line/90 shadow-[0_24px_60px_-28px_rgba(23,34,27,0.12)] px-6 sm:px-10 lg:px-12 py-10 sm:py-12">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
+                        {/* Left Brand Identity & Official Social Icons */}
                         <div className="lg:col-span-3 space-y-5">
                             <BrandLogo variant="light" size="md" />
 
@@ -114,7 +115,7 @@ export default function Footer() {
                             </div>
                         </div>
 
-                        {/* Complete 4 Structured Link Columns */}
+                        {/* Right 4 Balanced Navigation Columns */}
                         <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8 lg:pl-6">
                             <div>
                                 <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
@@ -125,9 +126,13 @@ export default function Footer() {
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug block"
+                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
-                                                {link.label}
+                                                <span
+                                                    className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{link.label}</span>
                                             </Link>
                                         </li>
                                     ))}
@@ -143,9 +148,13 @@ export default function Footer() {
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug block"
+                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
-                                                {link.label}
+                                                <span
+                                                    className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{link.label}</span>
                                             </Link>
                                         </li>
                                     ))}
@@ -161,9 +170,13 @@ export default function Footer() {
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug block"
+                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
-                                                {link.label}
+                                                <span
+                                                    className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{link.label}</span>
                                             </Link>
                                         </li>
                                     ))}
@@ -179,9 +192,13 @@ export default function Footer() {
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug block"
+                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
-                                                {link.label}
+                                                <span
+                                                    className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{link.label}</span>
                                             </Link>
                                         </li>
                                     ))}
@@ -189,34 +206,22 @@ export default function Footer() {
                             </div>
                         </div>
                     </div>
-
-                    {/* Bottom Utility Row */}
-                    <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
-                        <p>&copy; 2027 {SITE_CONFIG.name}. All rights reserved.</p>
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            {FOOTER_COLUMNS.legal.map((item) => (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    className="underline decoration-line underline-offset-4 hover:text-forest hover:decoration-forest transition-colors"
-                                >
-                                    {item.label}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
                 </div>
-            </div>
 
-            {/* Oversized Visible Architectural Brand Watermark Underneath Card */}
-            <div
-                aria-hidden="true"
-                className="relative z-0 -mt-2 sm:-mt-4 pt-2 sm:pt-3 pb-4 sm:pb-7 overflow-hidden select-none pointer-events-none"
-            >
-                <div className="max-w-7xl mx-auto px-4 text-center">
-                    <span className="block font-heading font-bold tracking-[-0.045em] leading-[0.9] whitespace-nowrap text-[13vw] sm:text-[12vw] lg:text-[9.2rem] xl:text-[10.8rem] bg-gradient-to-b from-[#17221B]/[0.24] via-[#17221B]/[0.14] to-[#17221B]/[0.04] bg-clip-text text-transparent">
-                        Codiora Tech
-                    </span>
+                {/* Bottom Copyright & Legal Strip Layered Directly Over the Watermark */}
+                <div className="mt-10 sm:mt-14 border-t border-[#17221B]/12 py-6 sm:py-7 sm:pr-32 lg:pr-40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#344038]">
+                    <p>&copy; 2027 {SITE_CONFIG.name}. All rights reserved.</p>
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        {FOOTER_COLUMNS.legal.map((item) => (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                className="hover:text-[#0D1410] transition-colors font-medium"
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+                    </div>
                 </div>
             </div>
         </footer>

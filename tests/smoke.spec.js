@@ -246,7 +246,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         }
     });
 
-    test('Complete 4-column Footer exposes all pages while keeping clean legal bar and brand column', async ({ page }) => {
+    test('Complete 4-column Footer exposes curated pages while keeping clean legal bar and brand column', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         const footer = page.locator('footer');
 
@@ -255,14 +255,21 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(footer.locator('a[href="/partners"]')).toBeVisible();
         await expect(footer.locator('a[href="/platform"]')).toBeVisible();
         await expect(footer.locator('a[href="/expertise"]')).toBeVisible();
-        await expect(footer.locator('a[href="/history"]')).toBeVisible();
-        await expect(footer.locator('a[href="/team"]')).toBeVisible();
-        await expect(footer.locator('a[href="/culture"]')).toBeVisible();
-        await expect(footer.locator('a[href="/testimonials"]')).toBeVisible();
         await expect(footer.locator('a[href="/codecamp"]')).toBeVisible();
-        await expect(footer.locator('a[href="/partner-program"]')).toBeVisible();
         await expect(footer.locator('a[href="/internship"]')).toBeVisible();
         await expect(footer.locator('a[href="/faq"]')).toBeVisible();
+
+        // Removed from footer only (pages remain live)
+        await expect(footer.locator('a[href="/history"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/team"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/culture"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/partner-program"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/testimonials"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/services/enterprise-apps"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/services/web-architecture"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/services/web-scraping"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/services/growth-marketing"]')).toHaveCount(0);
+
         await expect(footer.locator('a[href*="wa.me"]')).toHaveCount(0);
         await expect(footer).toContainText('2027 Codiora Tech. All rights reserved.');
     });
