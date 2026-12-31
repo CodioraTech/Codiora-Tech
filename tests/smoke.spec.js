@@ -13,7 +13,7 @@ const KEY_PAGES = [
     { path: '/portfolio/neonmarket', titleExpected: 'NeonMarket' },
     { path: '/process', titleExpected: 'Development Process' },
     { path: '/why-us', titleExpected: 'Why Codiora Tech' },
-    { path: '/standards', titleExpected: 'Engineering Standards' },
+    { path: '/standards', titleExpected: 'Standards' },
     { path: '/partners', titleExpected: 'Partnerships' },
     { path: '/partner-program', titleExpected: 'Partner Program' },
     { path: '/platform', titleExpected: 'Platform & Architecture' },
@@ -239,14 +239,17 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('a:has-text("Apply for January")')).toHaveCount(0);
     });
 
-    test('Homepage Our Standards shows 5 stars and View all navigates to /standards', async ({ page }) => {
+    test('Homepage Our Standards shows 5 stars, client review portraits, InstaVision AI showcase, and View all navigates to /standards', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-        const starGroups = page.locator('[aria-label="5 out of 5 engineering standard"]');
+        await expect(page.locator('main a[href="/portfolio/instavision-ai"]')).toBeVisible();
+        await expect(page.locator('main a[href="/portfolio/freud-ai-wellness"]')).toHaveCount(0);
+
+        const starGroups = page.locator('[aria-label="5 out of 5 client rating"]');
         await expect(starGroups).toHaveCount(3);
         await expect(starGroups.first().locator('svg')).toHaveCount(5);
 
-        const viewStandards = page.locator('main a[href="/standards"]');
+        const viewStandards = page.locator('main a[href="/standards"]:has-text("View all")');
         await expect(viewStandards).toBeVisible();
         await viewStandards.click();
         await expect(page).toHaveURL(/\/standards$/);

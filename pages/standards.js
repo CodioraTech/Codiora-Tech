@@ -1,18 +1,11 @@
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
-import {
-    CheckCircle2,
-    Cloud,
-    Code2,
-    Cpu,
-    FileText,
-    Layers,
-    ShieldCheck,
-    Star,
-} from 'lucide-react';
+import { CheckCircle2, Star } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
+import TechBadge from '@/components/ui/TechBadge';
 import Button from '@/components/ui/Button';
 import CtaSection from '@/components/ui/CtaSection';
 import {
@@ -20,21 +13,12 @@ import {
     StaggerContainer,
     StaggerItem,
 } from '@/components/ui/MotionPrimitives';
-import { ENGINEERING_STANDARDS } from '@/lib/standards';
-
-const STANDARD_ICONS = {
-    code: Code2,
-    cpu: Cpu,
-    cloud: Cloud,
-    design: Layers,
-    shield: ShieldCheck,
-    file: FileText,
-};
+import { CLIENT_REVIEWS } from '@/lib/standards';
 
 const BENCHMARKS = [
-    { value: '06', label: 'Core Engineering Pillars' },
-    { value: '5 / 5', label: 'Verification Discipline' },
+    { value: '5.0', label: 'Client Delivery Standard' },
     { value: '100%', label: 'Client Code Ownership' },
+    { value: 'NDA', label: 'Mutual Protection Up Front' },
     { value: 'AA', label: 'WCAG 2.1 Accessibility Target' },
 ];
 
@@ -86,16 +70,16 @@ export default function Standards() {
     return (
         <>
             <SEO
-                title="Our Engineering Standards | Codiora Tech"
-                description="Explore the six 5-star engineering, AI, cloud, accessibility, security, and handover standards behind every digital product built by Codiora Tech."
+                title="Our Standards & Client Reviews | Codiora Tech"
+                description="Read feedback from founders, CTOs, and operations leaders who partnered with Codiora Tech for custom software development, AI automation, ERP systems, and cloud engineering."
                 canonicalPath="/standards"
                 breadcrumbs={[{ label: 'Our Standards', href: '/standards' }]}
             />
 
             <PageHeader
                 eyebrow="Our Standards"
-                title="Standards that speak volumes across every release."
-                description="Great digital products are the result of consistent engineering discipline, not last-minute fixes. Here are the concrete standards we enforce across software, AI, cloud, design, and handover."
+                title="Standards that speak volumes across every client build."
+                description="Read what CTOs, founders, and operations directors say about working directly with our engineering team across custom software, applied AI, ERP systems, and cloud infrastructure."
                 breadcrumbs={[{ label: 'Our Standards', href: '/standards' }]}
                 actions={
                     <>
@@ -109,7 +93,7 @@ export default function Standards() {
                 }
             />
 
-            {/* Architectural Benchmark Strip */}
+            {/* Delivery Benchmark Strip */}
             <section className="py-10 sm:py-12 px-5 sm:px-6 lg:px-8 bg-white border-b border-line">
                 <StaggerContainer
                     stagger={0.08}
@@ -132,13 +116,13 @@ export default function Standards() {
                 </StaggerContainer>
             </section>
 
-            {/* Six Detailed 5-Star Engineering Standards */}
+            {/* All 7 Detailed Client Reviews & Delivery Standards */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
-                        eyebrow="Quality Pillars"
-                        title="Six non-negotiable standards built into every engagement."
-                        description="Each discipline follows clear, verifiable engineering benchmarks rather than vague agency promises."
+                        eyebrow="Client Feedback"
+                        title="Direct reviews from founders, CTOs, and product leaders."
+                        description="Every engagement is built around clear engineering standards, direct communication, and clean handover."
                         className="mb-12 sm:mb-14"
                     />
 
@@ -147,12 +131,11 @@ export default function Standards() {
                         className="grid grid-cols-1 md:grid-cols-2 gap-6"
                         onMouseLeave={() => setActiveIdx(0)}
                     >
-                        {ENGINEERING_STANDARDS.map((card, idx) => {
-                            const Icon = STANDARD_ICONS[card.iconKey] || Code2;
+                        {CLIENT_REVIEWS.map((review, idx) => {
                             const isHighlighted = activeIdx === idx;
 
                             return (
-                                <StaggerItem key={card.slug} y={22}>
+                                <StaggerItem key={review.slug} y={22}>
                                     <article
                                         onMouseEnter={() => setActiveIdx(idx)}
                                         className={`relative rounded-[24px] p-7 sm:p-9 flex flex-col justify-between h-full transition-transform duration-300 ${
@@ -166,63 +149,68 @@ export default function Standards() {
                                             reducedMotion={prefersReducedMotion}
                                         />
 
-                                        <div className="relative z-10">
-                                            <div className="flex items-center justify-between gap-4 mb-6">
-                                                <div className="flex items-center gap-3.5">
-                                                    <div className="w-12 h-12 rounded-full bg-[#E5EFE0] border border-[#D4E3CC] text-forest flex items-center justify-center shrink-0">
-                                                        <Icon className="w-5 h-5" aria-hidden="true" />
+                                        <div className="relative z-10 flex flex-col justify-between h-full">
+                                            <div>
+                                                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                                                    <div
+                                                        role="img"
+                                                        className="flex items-center gap-1"
+                                                        aria-label="5 out of 5 client rating"
+                                                    >
+                                                        {[0, 1, 2, 3, 4].map((starIdx) => (
+                                                            <Star
+                                                                key={starIdx}
+                                                                className="w-4 h-4 fill-[#8EA580] text-[#8EA580]"
+                                                                aria-hidden="true"
+                                                            />
+                                                        ))}
                                                     </div>
-                                                    <div>
-                                                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage">
-                                                            Standard {card.step}
-                                                        </p>
-                                                        <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
-                                                            {card.owner}
-                                                        </h2>
-                                                    </div>
+                                                    <TechBadge variant="lime">{review.service}</TechBadge>
                                                 </div>
 
-                                                <div
-                                                    role="img"
-                                                    className="flex items-center gap-1 shrink-0"
-                                                    aria-label="5 out of 5 engineering standard"
-                                                >
-                                                    {[0, 1, 2, 3, 4].map((starIdx) => (
-                                                        <Star
-                                                            key={starIdx}
-                                                            className="w-4 h-4 fill-[#8EA580] text-[#8EA580]"
-                                                            aria-hidden="true"
-                                                        />
-                                                    ))}
+                                                <p className="text-sm sm:text-[15px] text-[#3E4A42] leading-[1.72] mb-6">
+                                                    &ldquo;{review.statement}&rdquo;
+                                                </p>
+
+                                                <div className="pt-5 border-t border-line mb-6">
+                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-3">
+                                                        Delivery Highlights
+                                                    </p>
+                                                    <ul className="space-y-2.5">
+                                                        {review.checklist.map((item) => (
+                                                            <li
+                                                                key={item}
+                                                                className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-secondary leading-relaxed"
+                                                            >
+                                                                <CheckCircle2
+                                                                    className="w-4 h-4 text-sage shrink-0 mt-0.5"
+                                                                    aria-hidden="true"
+                                                                />
+                                                                <span>{item}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
                                                 </div>
                                             </div>
 
-                                            <p className="text-xs font-medium uppercase tracking-wider text-ink-muted mb-3">
-                                                {card.role}
-                                            </p>
-
-                                            <p className="text-sm sm:text-[15px] text-[#3E4A42] leading-[1.7] mb-6">
-                                                &ldquo;{card.statement}&rdquo;
-                                            </p>
-
-                                            <div className="pt-5 border-t border-line">
-                                                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-3">
-                                                    Verification Checklist
-                                                </p>
-                                                <ul className="space-y-2.5">
-                                                    {card.checklist.map((item) => (
-                                                        <li
-                                                            key={item}
-                                                            className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-secondary leading-relaxed"
-                                                        >
-                                                            <CheckCircle2
-                                                                className="w-4 h-4 text-sage shrink-0 mt-0.5"
-                                                                aria-hidden="true"
-                                                            />
-                                                            <span>{item}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
+                                            <div className="pt-4 border-t border-line/80 flex items-center gap-3.5">
+                                                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#D4E3CC] bg-surface-muted shrink-0">
+                                                    <Image
+                                                        src={review.avatar}
+                                                        alt={`${review.name}, ${review.role}`}
+                                                        fill
+                                                        sizes="48px"
+                                                        className="object-cover object-top"
+                                                    />
+                                                </div>
+                                                <div className="min-w-0">
+                                                    <h2 className="font-heading text-base font-semibold text-[#0D1410] truncate">
+                                                        {review.name}
+                                                    </h2>
+                                                    <p className="text-xs text-ink-muted truncate mt-0.5">
+                                                        {review.role}
+                                                    </p>
+                                                </div>
                                             </div>
                                         </div>
                                     </article>
@@ -279,7 +267,7 @@ export default function Standards() {
 
             <CtaSection
                 eyebrow="Build With Confidence"
-                title="Ready to Hold Your Next Digital Product to Higher Standards?"
+                title="Ready to Partner With an Engineering Team You Can Rely On?"
                 description="Share your software, AI, or cloud roadmap and our engineers will respond directly with clear architectural guidance."
                 primaryLabel="Start a Project"
                 primaryHref="/contact"

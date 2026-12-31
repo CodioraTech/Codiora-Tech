@@ -12,7 +12,6 @@ import {
     Cloud,
     Code2,
     Cpu,
-    Layers,
     Plus,
     Rocket,
     ShieldCheck,
@@ -33,7 +32,7 @@ import {
 import { getCoreServices } from '@/lib/services';
 import { portfolioBySlug } from '@/lib/portfolio';
 import { insightsList } from '@/lib/insights';
-import { ENGINEERING_STANDARDS } from '@/lib/standards';
+import { CLIENT_REVIEWS } from '@/lib/standards';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const SERVICE_ICONS = {
@@ -44,9 +43,9 @@ const SERVICE_ICONS = {
 };
 
 const HERO_AVATARS = [
-    { src: '/images/avatars/avatar-1.webp', alt: 'Codiora Tech software engineer' },
-    { src: '/images/avatars/avatar-2.webp', alt: 'Codiora Tech AI engineer' },
-    { src: '/images/avatars/avatar-3.webp', alt: 'Codiora Tech cloud architect' },
+    { src: '/images/review/review-2.webp', alt: 'Daniel Cho, Co-Founder and CTO' },
+    { src: '/images/review/review-4.webp', alt: 'Hannah Lindstrom, Founder and CEO' },
+    { src: '/images/review/review-3.webp', alt: 'Carlos Mendez, VP of Engineering' },
 ];
 
 const HIGHLIGHTS = [
@@ -160,7 +159,7 @@ export default function Home() {
     const heroRef = useRef(null);
     const aboutRef = useRef(null);
     const featuredServices = getCoreServices().slice(0, 3);
-    const showcaseProjects = ['naturae-skincare', 'freud-ai-wellness', 'caremade-telehealth']
+    const showcaseProjects = ['naturae-skincare', 'instavision-ai', 'caremade-telehealth']
         .map((slug) => portfolioBySlug[slug])
         .filter(Boolean);
     const recentInsights = insightsList.slice(0, 3);
@@ -170,7 +169,7 @@ export default function Home() {
     const [activeWorkIdx, setActiveWorkIdx] = useState(null);
     const [activeStandardIdx, setActiveStandardIdx] = useState(1);
 
-    const visibleStandards = ENGINEERING_STANDARDS.slice(0, 3);
+    const visibleReviews = CLIENT_REVIEWS.slice(0, 3);
 
     return (
         <>
@@ -814,7 +813,7 @@ export default function Home() {
                             </div>
                             <div className="lg:col-span-6 lg:flex lg:justify-end">
                                 <p className="text-sm sm:text-[15px] text-ink-muted leading-[1.65] max-w-md">
-                                    See how our engineering discipline keeps custom software, AI systems, and cloud infrastructure reliable from day one.
+                                    Hear from founders, CTOs, and operations leaders who partnered with Codiora Tech to ship custom software, AI systems, and cloud infrastructure.
                                 </p>
                             </div>
                         </ScrollReveal>
@@ -824,18 +823,14 @@ export default function Home() {
                             className="grid grid-cols-1 md:grid-cols-3 gap-6"
                             onMouseLeave={() => setActiveStandardIdx(1)}
                         >
-                            {visibleStandards.map((card, idx) => {
+                            {visibleReviews.map((review, idx) => {
                                 const isHighlighted = activeStandardIdx === idx;
-                                const PracticeIcon =
-                                    card.iconKey === 'design'
-                                        ? Layers
-                                        : SERVICE_ICONS[card.iconKey] || Code2;
 
                                 return (
-                                    <StaggerItem key={card.step} y={24}>
+                                    <StaggerItem key={review.slug} y={24}>
                                         <div
                                             onMouseEnter={() => setActiveStandardIdx(idx)}
-                                            className={`relative rounded-[24px] p-7 sm:p-8 flex flex-col justify-between min-h-[290px] h-full transition-transform duration-300 ${
+                                            className={`relative rounded-[24px] p-7 sm:p-8 flex flex-col justify-between min-h-[300px] h-full transition-transform duration-300 ${
                                                 isHighlighted
                                                     ? '-translate-y-1'
                                                     : 'bg-[#F9FAF8] border border-[#F0F2EF]'
@@ -851,7 +846,7 @@ export default function Home() {
                                                 <div
                                                     role="img"
                                                     className="flex items-center gap-1 mb-6"
-                                                    aria-label="5 out of 5 engineering standard"
+                                                    aria-label="5 out of 5 client rating"
                                                 >
                                                     {[0, 1, 2, 3, 4].map((starIdx) => (
                                                         <Star
@@ -863,21 +858,27 @@ export default function Home() {
                                                 </div>
 
                                                 <p className="text-sm sm:text-[14.5px] text-[#455048] leading-[1.68]">
-                                                    &ldquo;{card.statement}&rdquo;
+                                                    &ldquo;{review.statement}&rdquo;
                                                 </p>
                                             </div>
 
                                             <div className="relative z-10 mt-8 flex items-center gap-3.5">
-                                                <div className="w-11 h-11 rounded-full bg-[#E5EFE0] border border-[#D4E3CC] text-forest flex items-center justify-center shrink-0">
-                                                    <PracticeIcon className="w-5 h-5" aria-hidden="true" />
+                                                <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#D4E3CC] bg-surface-muted shrink-0">
+                                                    <Image
+                                                        src={review.avatar}
+                                                        alt={`${review.name}, ${review.role}`}
+                                                        fill
+                                                        sizes="44px"
+                                                        className="object-cover object-top"
+                                                    />
                                                 </div>
 
                                                 <div className="min-w-0">
                                                     <p className="font-heading text-sm font-semibold text-[#0D1410] truncate">
-                                                        {card.owner}
+                                                        {review.name}
                                                     </p>
                                                     <p className="text-xs text-ink-muted truncate mt-0.5">
-                                                        {card.role}
+                                                        {review.role}
                                                     </p>
                                                 </div>
                                             </div>
