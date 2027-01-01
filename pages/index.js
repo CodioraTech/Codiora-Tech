@@ -19,7 +19,6 @@ import {
     Workflow,
 } from 'lucide-react';
 import SEO from '@/components/SEO';
-import TrustCapabilityStrip from '@/components/home/TrustCapabilityStrip';
 import StartupsEnterprisesSection from '@/components/home/StartupsEnterprisesSection';
 import EngineeringPartnerCarousel from '@/components/home/EngineeringPartnerCarousel';
 import CtaSection from '@/components/ui/CtaSection';
@@ -321,11 +320,6 @@ export default function Home() {
                         </div>
                     </div>
                 </section>
-
-                {/* ============================================================
-                    2. CAPABILITY MARQUEE + CLIENT TRUST GUARANTEE STRIP
-                ============================================================ */}
-                <TrustCapabilityStrip />
 
                 {/* ============================================================
                     3. ABOUT US — LAYERED PORTRAIT PARALLAX + ANIMATED COUNTERS

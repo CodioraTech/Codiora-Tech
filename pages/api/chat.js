@@ -1,5 +1,6 @@
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
+import { careerRoles } from '@/lib/careers';
 
 export const config = {
     api: {
@@ -178,7 +179,26 @@ function getTrustedClientIp(req) {
     return req.socket?.remoteAddress || '127.0.0.1';
 }
 
-const SYSTEM_PROMPT = `You are Codi, the official AI assistant for Codiora Tech (https://codioratech.com).
+function buildLiveCareerContext() {
+    const openRoles = careerRoles.filter((role) => role.status === 'open');
+    if (openRoles.length > 0) {
+        const list = openRoles
+            .map((role) => `- **${role.title}** (${role.location}) -> [Apply here](/careers/${role.slug})`)
+            .join('\n  ');
+        return `- **Careers & Open Roles (LIVE STATUS: ${openRoles.length} OPEN)**:
+  ${list}
+  - Always share the exact open roles above and direct candidates to the [Careers page](/careers) to apply.`;
+    }
+    return `- **Careers & Open Roles (LIVE STATUS: NO OPEN ROLES RIGHT NOW)**:
+  - There are currently **NO open job positions available** at Codiora Tech.
+  - When anyone asks about jobs, hiring, or applying, state clearly and politely that no positions are open right now.
+  - Tell them they are welcome to keep their CV on file for future openings by emailing career@codioratech.com, and check the [Careers page](/careers) later for updates.
+  - NEVER say "we have openings" or tell them to "explore current openings".`;
+}
+
+function buildSystemPrompt() {
+    const careerContext = buildLiveCareerContext();
+    return `You are Codi, the official AI assistant for Codiora Tech (https://codioratech.com).
 
 ROLE, TONE & RESPONSE FORMAT (STRICT):
 - Represent Codiora Tech, a software development and AI engineering company based in Dhaka, Bangladesh.
@@ -224,10 +244,10 @@ VERIFIED CODIORA TECH KNOWLEDGE:
   - **SmartSync** ([/case-studies/smartsync](/case-studies/smartsync)): Connected device telemetry and MQTT ingestion architecture prototype.
   - **Orbital Agency** ([/case-studies/orbital-agency](/case-studies/orbital-agency)): Interactive WebGL / Three.js frontend concept.
 - **Development Process** ([/process](/process)): Discovery → Planning → Design → Development → AI Integration → Quality Assurance → Deployment → Continuous Improvement.
+${careerContext}
 - **Other Pages**: [About Us](/about), [Insights](/blog), [Careers](/careers), [FAQ](/faq), [Contact](/contact).
 - **Direct Contact**:
   - Email: contact@codioratech.com
-  - Careers Email: career@codioratech.com
   - Phone: +880 9611 317 892
   - WhatsApp: +880 1772-445954
   - Location: Gulshan Lake Drive Road, Dhaka 1212, Bangladesh
@@ -235,6 +255,7 @@ VERIFIED CODIORA TECH KNOWLEDGE:
 HELPFUL BEHAVIOR:
 - Help visitors identify which service fits their idea by asking 1 or 2 focused clarifying questions when appropriate.
 - Guide serious project inquiries to the [Contact page](/contact) or contact@codioratech.com.`;
+}
 
 export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
@@ -382,7 +403,7 @@ export default async function handler(req, res) {
                     signal: AbortSignal.timeout(15000),
                     body: JSON.stringify({
                         system_instruction: {
-                            parts: [{ text: SYSTEM_PROMPT }],
+                            parts: [{ text: buildSystemPrompt() }],
                         },
                         contents: structuredMessages,
                         generationConfig: {

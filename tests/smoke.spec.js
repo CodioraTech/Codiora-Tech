@@ -88,16 +88,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
     test('Homepage displays requested 3 service cards and 3 blog cards in exact order', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
-        const marquee = page.locator('section[aria-label="Core engineering capabilities"]');
-        await expect(marquee).toContainText('Custom Software Engineering');
-        await expect(marquee).toContainText('Applied AI & Automation');
-        await expect(marquee).toContainText('Cloud & Security Architecture');
-        await expect(marquee).toContainText('Full Code & IP Ownership');
-        await expect(marquee).not.toContainText('End-to-end Solution Development');
-        await expect(marquee).not.toContainText('Remote DevOps Team');
-        await expect(marquee).not.toContainText('Resource Augmentation');
-        await expect(marquee).not.toContainText('Managed Services');
-        await expect(marquee.locator('a')).toHaveCount(0);
+        await expect(page.locator('section[aria-label="Core engineering capabilities"]')).toHaveCount(0);
 
         const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
         await expect(servicesSection.locator('a[href="/services/software-development"]')).toBeVisible();
@@ -163,12 +154,13 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page).toHaveURL(/\/case-studies\/medibot-ai$/);
         await expect(page.locator('h1')).toContainText('MediBot AI');
         await expect(page.locator('h2:has-text("System Architecture Breakdown")')).toBeVisible();
-        await expect(page.locator('h2:has-text("Engineering Deliverables")')).toBeVisible();
-        await expect(page.locator('h2:has-text("Quality, Accessibility & Security")')).toBeVisible();
+        await expect(page.locator('h3:has-text("Engineering Deliverables")')).toBeVisible();
+        await expect(page.locator('h3:has-text("Quality, Accessibility & Security")')).toBeVisible();
     });
 
     test('All newly added case study showcases render HTTP 200 with zero runtime errors', async ({ page }) => {
         const newSlugs = [
+            'sseraskin',
             'fots-furniture',
             'keyly-real-estate',
             'naturae-skincare',
@@ -411,7 +403,11 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('#contact_email')).toBeVisible();
         await expect(page.locator('#contact_company')).toBeVisible();
         await expect(page.locator('#contact_phone')).toBeVisible();
-        await expect(page.locator('#contact_phone')).toHaveAttribute('required', '');
+        expect(await page.locator('#contact_phone').getAttribute('required')).toBeNull();
+        await expect(page.locator('fieldset:has-text("How Can We Help?") input[type="radio"]')).toHaveCount(4);
+        await expect(page.locator('button:has-text("Copy")')).toHaveCount(0);
+        await expect(page.locator('text=Before our first call')).toBeVisible();
+        await expect(page.locator('text=Collaborating with teams globally')).toHaveCount(0);
         await expect(page.locator('#contact_project_type')).toBeVisible();
         await expect(page.locator('#contact_budget')).toBeVisible();
         await expect(page.locator('#contact_message')).toBeVisible();

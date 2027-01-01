@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
-import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import emailjs from '@emailjs/browser';
 import {
     AlertCircle,
-    Check,
+    ArrowUpRight,
     CheckCircle2,
-    Copy,
+    Clock,
+    Globe,
     Loader2,
     Mail,
     MapPin,
@@ -19,13 +20,14 @@ import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
-import StaticWorldMap from '@/components/StaticWorldMap';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
-const Globe3D = dynamic(() => import('@/components/Globe3D'), {
-    ssr: false,
-    loading: () => <StaticWorldMap />,
-});
+const HELP_OPTIONS = [
+    'Launch a custom web app, platform, or SaaS product',
+    'Automate business workflows or add an AI assistant',
+    'Upgrade cloud architecture, deployment, or scalability',
+    'Explore a technical audit or something else',
+];
 
 const PROJECT_TYPES = [
     'Software Development',
@@ -66,26 +68,7 @@ export default function Contact() {
     const [status, setStatus] = useState('idle'); // idle | submitting | success | error
     const [errorMessage, setErrorMessage] = useState('');
     const [selectedProjectType, setSelectedProjectType] = useState('');
-    const [copiedEmail, setCopiedEmail] = useState(false);
-    const [isDesktop3DAllowed, setIsDesktop3DAllowed] = useState(false);
-
-    useEffect(() => {
-        if (typeof window === 'undefined') return;
-        const isDesktop = window.innerWidth >= 1024;
-        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        const saveData = Boolean(navigator.connection?.saveData);
-
-        if (isDesktop && !prefersReducedMotion && !saveData) {
-            if ('requestIdleCallback' in window) {
-                const idleId = window.requestIdleCallback(() => setIsDesktop3DAllowed(true), {
-                    timeout: 2200,
-                });
-                return () => window.cancelIdleCallback(idleId);
-            }
-            const timer = setTimeout(() => setIsDesktop3DAllowed(true), 1200);
-            return () => clearTimeout(timer);
-        }
-    }, []);
+    const [selectedHelpOption, setSelectedHelpOption] = useState('');
 
     useEffect(() => {
         if (!router.isReady) return;
@@ -100,14 +83,6 @@ export default function Contact() {
         }
     }, [router.isReady, router.query.service]);
 
-    const handleCopyEmail = () => {
-        if (typeof navigator !== 'undefined' && navigator.clipboard) {
-            navigator.clipboard.writeText(SITE_CONFIG.contact.email);
-            setCopiedEmail(true);
-            setTimeout(() => setCopiedEmail(false), 2500);
-        }
-    };
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!formRef.current || status === 'submitting') return;
@@ -117,6 +92,7 @@ export default function Contact() {
         const email = String(formData.get('email') || '').trim();
         const company = String(formData.get('company') || '').trim();
         const phone = String(formData.get('phone') || '').trim();
+        const helpGoal = String(formData.get('how_can_we_help') || selectedHelpOption || '').trim();
         const projectType = String(formData.get('project_type') || '').trim();
         const budget = String(formData.get('budget') || '').trim();
         const message = String(formData.get('message') || '').trim();
@@ -158,9 +134,15 @@ export default function Contact() {
             return;
         }
 
-        if (!/^[+\d\s\-()]{7,30}$/.test(phone)) {
+        if (phone.length > 0 && !/^[+\d\s\-()]{7,30}$/.test(phone)) {
             setStatus('error');
-            setErrorMessage('Please enter a valid phone number.');
+            setErrorMessage('Please enter a valid phone number or leave it blank.');
+            return;
+        }
+
+        if (!HELP_OPTIONS.includes(helpGoal)) {
+            setStatus('error');
+            setErrorMessage('Please select how we can help you.');
             return;
         }
 
@@ -201,9 +183,10 @@ export default function Contact() {
         setErrorMessage('');
 
         const formattedMessage = [
+            `Primary Goal: ${helpGoal}`,
             company ? `Company: ${company}` : null,
             budget ? `Estimated Budget: ${budget}` : null,
-            `Phone: ${phone}`,
+            phone ? `Phone: ${phone}` : null,
             '',
             message,
         ]
@@ -220,8 +203,9 @@ export default function Contact() {
             from_email: email,
             user_email: email,
             company: company || 'Not specified',
-            phone,
-            phone_number: phone,
+            phone: phone || 'Not provided',
+            phone_number: phone || 'Not provided',
+            how_can_we_help: helpGoal,
             project_type: projectType,
             service: projectType,
             budget: budget || 'Not specified',
@@ -237,6 +221,7 @@ export default function Contact() {
             setStatus('success');
             formRef.current.reset();
             setSelectedProjectType('');
+            setSelectedHelpOption('');
         } catch (err) {
             console.error('EmailJS submission error:', err);
             setStatus('error');
@@ -255,7 +240,6 @@ export default function Contact() {
                 breadcrumbs={[{ label: 'Contact', href: '/contact' }]}
             />
 
-            {/* Consistent Site-Wide Soft-Sage Editorial Page Header */}
             <PageHeader
                 eyebrow="Contact"
                 title="Let's build something dependable together."
@@ -263,7 +247,6 @@ export default function Contact() {
                 breadcrumbs={[{ label: 'Contact', href: '/contact' }]}
             />
 
-            {/* Main Contact Workspace: Project Brief Form + Direct Channels Sidebar */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
@@ -381,19 +364,57 @@ export default function Contact() {
                                                     htmlFor="contact_phone"
                                                     className="block text-xs font-semibold uppercase tracking-[0.1em] text-forest mb-2"
                                                 >
-                                                    Phone <span aria-hidden="true">*</span>
+                                                    Phone{' '}
+                                                    <span className="text-ink-muted font-normal normal-case">
+                                                        (optional)
+                                                    </span>
                                                 </label>
                                                 <input
                                                     id="contact_phone"
                                                     name="phone"
                                                     type="tel"
-                                                    required
                                                     autoComplete="tel"
                                                     placeholder="+880 ..."
                                                     className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest outline-none transition-colors"
                                                 />
                                             </div>
                                         </div>
+
+                                        {/* How Can We Help? Selector */}
+                                        <fieldset className="space-y-2.5">
+                                            <legend className="block text-xs font-semibold uppercase tracking-[0.1em] text-forest">
+                                                How Can We Help? <span aria-hidden="true">*</span>
+                                            </legend>
+                                            <p className="text-xs text-ink-muted pb-1">
+                                                Choose the option that best matches your current priority.
+                                            </p>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                {HELP_OPTIONS.map((option) => {
+                                                    const checked = selectedHelpOption === option;
+                                                    return (
+                                                        <label
+                                                            key={option}
+                                                            className={`relative flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all text-sm leading-snug ${
+                                                                checked
+                                                                    ? 'bg-[#EEF4E9] border-forest text-forest font-medium shadow-sm'
+                                                                    : 'bg-white border-line text-ink-secondary hover:border-forest/35'
+                                                            }`}
+                                                        >
+                                                            <input
+                                                                type="radio"
+                                                                name="how_can_we_help"
+                                                                value={option}
+                                                                checked={checked}
+                                                                onChange={() => setSelectedHelpOption(option)}
+                                                                className="mt-0.5 accent-[#17221B] shrink-0"
+                                                                required
+                                                            />
+                                                            <span>{option}</span>
+                                                        </label>
+                                                    );
+                                                })}
+                                            </div>
+                                        </fieldset>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                             <div>
@@ -514,9 +535,9 @@ export default function Contact() {
                             </div>
                         </div>
 
-                        {/* Right Column: Direct Channels (Moved Down Cleanly), Onboarding Steps & Globe */}
+                        {/* Right Column: Direct Channels, Onboarding Steps & Useful Desk Availability Card */}
                         <div className="lg:col-span-5 space-y-6">
-                            {/* Direct Channels Card */}
+                            {/* Direct Channels Card (Clean, no Copy button) */}
                             <div className="bg-[#F9FAF8] border border-line rounded-[28px] p-7 shadow-soft space-y-4">
                                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-line">
                                     <div>
@@ -532,40 +553,20 @@ export default function Contact() {
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-line">
-                                    <a
-                                        href={`mailto:${SITE_CONFIG.contact.email}`}
-                                        className="flex items-center gap-3 min-w-0 group"
-                                    >
-                                        <span className="w-10 h-10 rounded-xl bg-[#EEF4E9] text-forest flex items-center justify-center shrink-0">
-                                            <Mail className="w-4 h-4" aria-hidden="true" />
-                                        </span>
-                                        <div className="min-w-0">
-                                            <p className="text-[11px] font-medium text-ink-muted">Work Email</p>
-                                            <p className="text-sm font-semibold text-forest group-hover:text-sage transition-colors truncate">
-                                                {SITE_CONFIG.contact.email}
-                                            </p>
-                                        </div>
-                                    </a>
-                                    <button
-                                        type="button"
-                                        onClick={handleCopyEmail}
-                                        aria-label="Copy Codiora Tech contact email"
-                                        className="px-3 py-1.5 rounded-full bg-[#F5F7F4] hover:bg-forest hover:text-white border border-line text-xs font-semibold text-forest inline-flex items-center gap-1.5 transition-colors shrink-0"
-                                    >
-                                        {copiedEmail ? (
-                                            <>
-                                                <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                                                <span>Copied</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                                                <span>Copy</span>
-                                            </>
-                                        )}
-                                    </button>
-                                </div>
+                                <a
+                                    href={`mailto:${SITE_CONFIG.contact.email}`}
+                                    className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-line hover:border-forest/25 transition-colors group"
+                                >
+                                    <span className="w-10 h-10 rounded-xl bg-[#EEF4E9] text-forest flex items-center justify-center shrink-0">
+                                        <Mail className="w-4 h-4" aria-hidden="true" />
+                                    </span>
+                                    <div className="min-w-0">
+                                        <p className="text-[11px] font-medium text-ink-muted">Work Email</p>
+                                        <p className="text-sm font-semibold text-forest group-hover:text-sage transition-colors truncate">
+                                            {SITE_CONFIG.contact.email}
+                                        </p>
+                                    </div>
+                                </a>
 
                                 <a
                                     href={SITE_CONFIG.contact.phoneHref}
@@ -657,16 +658,70 @@ export default function Contact() {
                                 </ol>
                             </div>
 
-                            {/* Interactive Location Visual (Desktop Globe3D / Lightweight Static Map Fallback) */}
-                            <div className="relative h-60 rounded-[28px] overflow-hidden border border-line bg-forest shadow-soft">
-                                <div className="absolute inset-0">
-                                    {isDesktop3DAllowed ? <Globe3D /> : <StaticWorldMap />}
+                            {/* Useful Engineering Desk & Collaboration Card (replaces Globe3D) */}
+                            <div className="bg-gradient-to-br from-[#F2F7EE] via-[#F7FAF5] to-[#ECF3E7] border border-[#DCE7D4] rounded-[28px] p-7 space-y-5">
+                                <div className="space-y-1">
+                                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-sage">
+                                        Collaboration Info
+                                    </span>
+                                    <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                        Before our first call
+                                    </h3>
                                 </div>
-                                <div className="absolute bottom-4 left-4 z-10 px-4 py-2.5 rounded-2xl bg-forest/90 backdrop-blur-md border border-white/15 text-white pointer-events-none">
-                                    <p className="text-[11px] font-semibold text-lime-brand uppercase tracking-wider">
-                                        Dhaka, Bangladesh
-                                    </p>
-                                    <p className="text-xs text-white/85">Collaborating with teams globally</p>
+
+                                <div className="space-y-3.5 text-sm">
+                                    <div className="flex items-start gap-3">
+                                        <span className="w-8 h-8 rounded-lg bg-white border border-[#D4E3CC] text-forest flex items-center justify-center shrink-0 mt-0.5">
+                                            <Clock className="w-4 h-4" aria-hidden="true" />
+                                        </span>
+                                        <div>
+                                            <p className="font-semibold text-[#0D1410]">Response &amp; Desk Hours</p>
+                                            <p className="text-xs sm:text-sm text-[#455048] mt-0.5 leading-relaxed">
+                                                Sun to Thu, 10:00 AM to 7:00 PM GMT+6. Replies within 1 business day.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-start gap-3">
+                                        <span className="w-8 h-8 rounded-lg bg-white border border-[#D4E3CC] text-forest flex items-center justify-center shrink-0 mt-0.5">
+                                            <Globe className="w-4 h-4" aria-hidden="true" />
+                                        </span>
+                                        <div>
+                                            <p className="font-semibold text-[#0D1410]">International Overlap</p>
+                                            <p className="text-xs sm:text-sm text-[#455048] mt-0.5 leading-relaxed">
+                                                Scheduled syncs comfortably cover UK, EU, Middle East, and US East Coast mornings.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-start gap-3">
+                                        <span className="w-8 h-8 rounded-lg bg-white border border-[#D4E3CC] text-forest flex items-center justify-center shrink-0 mt-0.5">
+                                            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                                        </span>
+                                        <div>
+                                            <p className="font-semibold text-[#0D1410]">Source Code Ownership</p>
+                                            <p className="text-xs sm:text-sm text-[#455048] mt-0.5 leading-relaxed">
+                                                Clean Git repository and cloud configuration handover with 100% client IP ownership.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="pt-4 border-t border-[#D4E3CC] flex flex-wrap gap-2">
+                                    <Link
+                                        href="/faq"
+                                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white hover:bg-forest hover:text-white border border-[#D4E3CC] hover:border-forest text-xs font-semibold text-forest transition-colors"
+                                    >
+                                        <span>Read FAQs</span>
+                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </Link>
+                                    <Link
+                                        href="/process"
+                                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white hover:bg-forest hover:text-white border border-[#D4E3CC] hover:border-forest text-xs font-semibold text-forest transition-colors"
+                                    >
+                                        <span>Our Process</span>
+                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </Link>
                                 </div>
                             </div>
                         </div>

@@ -398,6 +398,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://codioratech.com/case-studies/sseraskin</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://codioratech.com/images/portfolio/sseraskin.webp</image:loc>
+      <image:title>Ssèraskin - Codiora Tech</image:title>
+      <image:caption>A warm editorial skincare commerce platform featuring barrier-care product highlights, floating hero quick-add cards, clean new-arrival grids, and streamlined mobile shopping flows.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://codioratech.com/case-studies/fots-furniture</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
