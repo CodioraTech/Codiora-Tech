@@ -7,17 +7,7 @@ import ServiceCard from '@/components/ui/ServiceCard';
 import Button from '@/components/ui/Button';
 import CtaSection from '@/components/ui/CtaSection';
 import { StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
-import { getCoreServices, servicesData } from '@/lib/services';
-
-const SPECIALIZED_SLUGS = [
-    'enterprise-apps',
-    'web-architecture',
-    'web-scraping',
-    'devops-cloud',
-    'mobile-innovation',
-    'immersive-ui-ux',
-    'growth-marketing',
-];
+import { getCoreServices, getSpecializedServices } from '@/lib/services';
 
 const SCOPING_STEPS = [
     {
@@ -39,13 +29,13 @@ const SCOPING_STEPS = [
 
 export default function Services() {
     const coreServices = getCoreServices();
-    const specializedServices = SPECIALIZED_SLUGS.map((slug) => servicesData[slug]).filter(Boolean);
+    const specializedServices = getSpecializedServices();
 
     return (
         <>
             <SEO
-                title="Services | Software Development, AI & Cloud | Codiora Tech"
-                description="Explore Codiora Tech's four core engineering practices: Software Development, AI Engineering, AI & Business Automation, and Cloud Engineering."
+                title="Services | Product Engineering, AI, Automation & Cloud | Codiora Tech"
+                description="Explore Codiora Tech's four core engineering practices: Product & Software Engineering, AI & Machine Learning, Business Process Automation, and Data & Cloud Infrastructure."
                 canonicalPath="/services"
                 breadcrumbs={[{ label: 'Services', href: '/services' }]}
             />
@@ -95,25 +85,25 @@ export default function Services() {
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
-                        eyebrow="Specialized Tracks"
-                        title="Focused engineering capabilities across the lifecycle."
-                        description="Targeted tracks supporting product teams with frontend architecture, data automation, mobile companion apps, UI/UX systems, and technical SEO."
+                        eyebrow="Specialized Services"
+                        title="Focused services inside our core practices."
+                        description="Explore targeted capabilities across web and SaaS products, mobile apps, AI integration, autonomous agents, workflow automation, data pipelines, cloud DevOps, and API integrations."
                         className="mb-12 sm:mb-14"
                     />
 
-                    <StaggerContainer stagger={0.07} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <StaggerContainer stagger={0.06} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                         {specializedServices.map((service) => (
                             <StaggerItem key={service.slug} y={20}>
                                 <Link
                                     href={`/services/${service.slug}`}
-                                    className="group bg-white border border-line rounded-[24px] p-7 hover:border-forest/25 hover:shadow-card transition-all duration-300 flex flex-col justify-between h-full"
+                                    className="group bg-white border border-line rounded-[24px] p-6 sm:p-7 hover:border-forest/25 hover:shadow-card transition-all duration-300 flex flex-col justify-between h-full"
                                 >
                                     <div>
-                                        <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-2.5 group-hover:text-sage transition-colors">
+                                        <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] mb-2 group-hover:text-sage transition-colors">
                                             {service.title}
                                         </h3>
                                         <p className="text-sm text-ink-muted leading-relaxed mb-5">
-                                            {service.summary}
+                                            {service.tagline || service.summary}
                                         </p>
                                         <ul className="space-y-2 mb-6">
                                             {(service.capabilities || []).slice(0, 3).map((cap) => (
@@ -132,7 +122,7 @@ export default function Services() {
                                     </div>
 
                                     <div className="pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-forest">
-                                        <span>View Capability</span>
+                                        <span>Explore Service</span>
                                         <ArrowRight
                                             className="w-4 h-4 text-ink-muted group-hover:text-forest group-hover:translate-x-1 transition-all"
                                             aria-hidden="true"

@@ -5,10 +5,10 @@ const KEY_PAGES = [
     { path: '/about', titleExpected: 'About Us' },
     { path: '/contact', titleExpected: 'Contact Us' },
     { path: '/services', titleExpected: 'Services' },
-    { path: '/services/software-development', titleExpected: 'Software Development' },
-    { path: '/services/ai-engineering', titleExpected: 'AI Engineering' },
-    { path: '/services/ai-automation', titleExpected: 'AI Automation' },
-    { path: '/services/cloud-engineering', titleExpected: 'Cloud Engineering' },
+    { path: '/services/product-software-engineering', titleExpected: 'Product & Software Engineering' },
+    { path: '/services/ai-machine-learning', titleExpected: 'AI & Machine Learning' },
+    { path: '/services/business-process-automation', titleExpected: 'Business Process Automation' },
+    { path: '/services/data-cloud-infrastructure', titleExpected: 'Data & Cloud Infrastructure' },
     { path: '/case-studies', titleExpected: 'Case Studies' },
     { path: '/case-studies/neonmarket', titleExpected: 'NeonMarket' },
     { path: '/process', titleExpected: 'Development Process' },
@@ -77,10 +77,10 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
         const menu = page.locator('#desktop-services-menu');
         await expect(menu).toBeVisible();
-        await expect(menu.locator('a[href="/services/software-development"]')).toBeVisible();
-        await expect(menu.locator('a[href="/services/ai-engineering"]')).toBeVisible();
-        await expect(menu.locator('a[href="/services/ai-automation"]')).toBeVisible();
-        await expect(menu.locator('a[href="/services/cloud-engineering"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/product-software-engineering"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/ai-machine-learning"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/business-process-automation"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/data-cloud-infrastructure"]')).toBeVisible();
 
         await servicesLink.click();
         await expect(page).toHaveURL(/\/services$/);
@@ -91,10 +91,10 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('section[aria-label="Core engineering capabilities"]')).toHaveCount(0);
 
         const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
-        await expect(servicesSection.locator('a[href="/services/software-development"]')).toBeVisible();
-        await expect(servicesSection.locator('a[href="/services/ai-automation"]')).toBeVisible();
-        await expect(servicesSection.locator('a[href="/services/devops-cloud"]')).toBeVisible();
-        await expect(servicesSection.locator('a[href="/services/ai-engineering"]')).toHaveCount(0);
+        await expect(servicesSection.locator('a[href="/services/product-software-engineering"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/business-process-automation"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/cloud-devops"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/ai-machine-learning"]')).toHaveCount(0);
         await expect(servicesSection.locator('img[src*="web-architecture.webp"]')).toBeVisible();
         await expect(servicesSection.locator('img[src*="ai.webp"]')).toBeVisible();
         await expect(servicesSection.locator('img[src*="devops.webp"]')).toBeVisible();
@@ -328,10 +328,10 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
     test('Service detail pages render 3 image-backed Related Showcases cleanly', async ({ page }) => {
         const serviceSlugs = [
-            '/services/web-architecture',
-            '/services/software-development',
-            '/services/ai-engineering',
-            '/services/growth-marketing',
+            '/services/product-software-engineering',
+            '/services/ai-machine-learning',
+            '/services/web-saas-development',
+            '/services/cloud-devops',
         ];
 
         for (const route of serviceSlugs) {
@@ -546,7 +546,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         const routesToCheck = [
             '/',
             '/services',
-            '/services/ai-engineering',
+            '/services/ai-machine-learning',
             '/case-studies',
             '/process',
             '/internship',

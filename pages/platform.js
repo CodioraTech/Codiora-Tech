@@ -132,8 +132,8 @@ export default function Platform() {
                         <Button href="/case-studies" variant="primary" size="md" arrow>
                             Explore Case Studies
                         </Button>
-                        <Button href="/services/cloud-engineering" variant="secondary" size="md">
-                            Cloud Engineering
+                        <Button href="/services/data-cloud-infrastructure" variant="secondary" size="md">
+                            Data &amp; Cloud Infrastructure
                         </Button>
                     </>
                 }

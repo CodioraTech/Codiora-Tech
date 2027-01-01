@@ -65,7 +65,7 @@ function AnimatedRim({ layoutId, active, reducedMotion }) {
  * service pages delivers genuinely tailored technical depth.
  */
 function ServiceUniqueModule({ slug, service }) {
-    if (slug === 'software-development' && service.businessProblems) {
+    if (slug === 'product-software-engineering' && service.businessProblems) {
         return (
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-y border-line">
                 <div className="max-w-7xl mx-auto">
@@ -100,7 +100,7 @@ function ServiceUniqueModule({ slug, service }) {
         );
     }
 
-    if (slug === 'ai-engineering' && service.modelStrategyComparison) {
+    if (slug === 'ai-machine-learning' && service.modelStrategyComparison) {
         const { heading, intro, options } = service.modelStrategyComparison;
         return (
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#17221B] text-white">
@@ -150,7 +150,7 @@ function ServiceUniqueModule({ slug, service }) {
         );
     }
 
-    if (slug === 'ai-automation') {
+    if (slug === 'business-process-automation') {
         const safeguards = [
             {
                 icon: Sliders,
@@ -202,7 +202,7 @@ function ServiceUniqueModule({ slug, service }) {
         );
     }
 
-    if (slug === 'cloud-engineering') {
+    if (slug === 'data-cloud-infrastructure') {
         const pillars = [
             {
                 icon: Layers,

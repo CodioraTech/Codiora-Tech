@@ -40,6 +40,116 @@ const nextConfig = {
                 permanent: true,
             },
             {
+                source: '/services/software-development',
+                destination: '/services/product-software-engineering',
+                permanent: true,
+            },
+            {
+                source: '/services/software-development/:sub',
+                destination: '/services/product-software-engineering',
+                permanent: true,
+            },
+            {
+                source: '/services/ai-engineering',
+                destination: '/services/ai-machine-learning',
+                permanent: true,
+            },
+            {
+                source: '/services/ai-engineering/:sub',
+                destination: '/services/ai-machine-learning',
+                permanent: true,
+            },
+            {
+                source: '/services/ai-automation',
+                destination: '/services/business-process-automation',
+                permanent: true,
+            },
+            {
+                source: '/services/ai-automation/:sub',
+                destination: '/services/business-process-automation',
+                permanent: true,
+            },
+            {
+                source: '/services/cloud-engineering',
+                destination: '/services/data-cloud-infrastructure',
+                permanent: true,
+            },
+            {
+                source: '/services/cloud-engineering/:sub',
+                destination: '/services/data-cloud-infrastructure',
+                permanent: true,
+            },
+            {
+                source: '/services/enterprise-apps',
+                destination: '/services/web-saas-development',
+                permanent: true,
+            },
+            {
+                source: '/services/enterprise-apps/:sub',
+                destination: '/services/web-saas-development',
+                permanent: true,
+            },
+            {
+                source: '/services/web-architecture',
+                destination: '/services/web-saas-development',
+                permanent: true,
+            },
+            {
+                source: '/services/web-architecture/:sub',
+                destination: '/services/web-saas-development',
+                permanent: true,
+            },
+            {
+                source: '/services/mobile-innovation',
+                destination: '/services/mobile-app-development',
+                permanent: true,
+            },
+            {
+                source: '/services/mobile-innovation/:sub',
+                destination: '/services/mobile-app-development',
+                permanent: true,
+            },
+            {
+                source: '/services/web-scraping',
+                destination: '/services/data-engineering',
+                permanent: true,
+            },
+            {
+                source: '/services/web-scraping/:sub',
+                destination: '/services/data-engineering',
+                permanent: true,
+            },
+            {
+                source: '/services/devops-cloud',
+                destination: '/services/cloud-devops',
+                permanent: true,
+            },
+            {
+                source: '/services/devops-cloud/:sub',
+                destination: '/services/cloud-devops',
+                permanent: true,
+            },
+            {
+                source: '/services/immersive-ui-ux',
+                destination: '/services/product-software-engineering',
+                permanent: true,
+            },
+            {
+                source: '/services/immersive-ui-ux/:sub',
+                destination: '/services/product-software-engineering',
+                permanent: true,
+            },
+            {
+                source: '/services/growth-marketing',
+                destination: '/services/web-saas-development',
+                permanent: true,
+            },
+            {
+                source: '/services/growth-marketing/:sub',
+                destination: '/services/web-saas-development',
+                permanent: true,
+            },
+            {
                 source: '/project',
                 destination: '/case-studies',
                 permanent: true,
