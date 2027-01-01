@@ -125,7 +125,7 @@ const INSIGHT_CARD_META = {
             'How tailored portals, booking engines, and workflow apps solve operational bottlenecks across key industries.',
     },
     'erp-pos-inventory-management-guide': {
-        thumb: '/images/blog/erp-pos-inventory-management-architecture.webp',
+        thumb: '/images/blog/erp-pos-cloud-retail-systems.webp',
         shortTitle: 'ERP, POS & Inventory Systems',
         shortSummary:
             'How retail chains and wholesalers unify showroom POS, multi-warehouse stock, and e-commerce orders.',
