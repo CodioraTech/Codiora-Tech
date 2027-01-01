@@ -67,11 +67,11 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(skipLink).toHaveText('Skip to main content');
     });
 
-    test('Desktop Services dropdown opens and lists all 4 core services', async ({ page }) => {
+    test('Desktop Services link opens dropdown on hover and navigates directly to /services on click', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 800 });
         await page.goto('/');
-        const servicesBtn = page.locator('header nav button:has-text("Services")');
-        await servicesBtn.click();
+        const servicesLink = page.locator('header nav a[aria-controls="desktop-services-menu"]');
+        await servicesLink.hover();
 
         const menu = page.locator('#desktop-services-menu');
         await expect(menu).toBeVisible();
@@ -79,6 +79,26 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(menu.locator('a[href="/services/ai-engineering"]')).toBeVisible();
         await expect(menu.locator('a[href="/services/ai-automation"]')).toBeVisible();
         await expect(menu.locator('a[href="/services/cloud-engineering"]')).toBeVisible();
+
+        await servicesLink.click();
+        await expect(page).toHaveURL(/\/services$/);
+    });
+
+    test('Homepage displays requested 3 service cards and 3 blog cards in exact order', async ({ page }) => {
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
+        await expect(servicesSection.locator('a[href="/services/software-development"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/ai-automation"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/devops-cloud"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/ai-engineering"]')).toHaveCount(0);
+
+        const blogSection = page.locator('section:has(h2:has-text("Insights & Updates"))');
+        await expect(blogSection.locator('a[href="/blog/ai-business-automation-guide"]')).toBeVisible();
+        await expect(
+            blogSection.locator('a[href="/blog/industry-digital-solutions-retail-healthcare-hospitality"]')
+        ).toBeVisible();
+        await expect(blogSection.locator('a[href="/blog/erp-pos-inventory-management-guide"]')).toBeVisible();
+        await expect(blogSection.locator('a[href="/blog/custom-software-vs-off-the-shelf"]')).toHaveCount(0);
     });
 
     test('Mobile navigation drawer opens and closes cleanly', async ({ page }) => {

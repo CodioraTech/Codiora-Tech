@@ -29,7 +29,7 @@ import {
     StaggerContainer,
     StaggerItem,
 } from '@/components/ui/MotionPrimitives';
-import { getCoreServices } from '@/lib/services';
+import { servicesData } from '@/lib/services';
 import { portfolioBySlug } from '@/lib/portfolio';
 import { insightsList } from '@/lib/insights';
 import { CLIENT_REVIEWS } from '@/lib/standards';
@@ -98,15 +98,15 @@ const HOME_SERVICE_CARDS = {
         shortSummary:
             'Custom web applications, SaaS platforms, and clean API backends engineered for reliability and long-term scale.',
     },
-    'ai-engineering': {
-        displayTitle: ['AI Engineering', 'Solutions'],
-        shortSummary:
-            'Transform complex data and workflows into grounded LLM applications, RAG pipelines, and intelligent product features.',
-    },
     'ai-automation': {
         displayTitle: ['AI & Business', 'Automation'],
         shortSummary:
             'Intelligent agents, document processing, and connected API workflows that remove repetitive operational bottlenecks.',
+    },
+    'devops-cloud': {
+        displayTitle: ['DevOps & Cloud', 'Operations'],
+        shortSummary:
+            'CI/CD automation, Docker containerization, monitoring, and hardened cloud deployments built for dependable uptime.',
     },
 };
 
@@ -117,14 +117,15 @@ const INSIGHT_CARD_META = {
         shortSummary:
             'Eliminate repetitive CRM, invoice, and triage work using deterministic APIs paired with grounded AI agents.',
     },
-    'custom-software-vs-off-the-shelf': {
-        thumb: '/images/blog/custom-software-vs-off-the-shelf-saas.webp',
-        shortTitle: 'Custom Software vs. Off-the-Shelf',
+    'industry-digital-solutions-retail-healthcare-hospitality': {
+        thumb: '/images/blog/industry-digital-platforms.webp',
+        shortTitle:
+            'Industry-Specific Digital Platforms for Retail, Healthcare, Real Estate & Hospitality',
         shortSummary:
-            'A clear technical and 3-year cost framework for deciding when ready-made SaaS stops fitting your business.',
+            'How tailored portals, booking engines, and workflow apps solve operational bottlenecks across key industries.',
     },
     'erp-pos-inventory-management-guide': {
-        thumb: '/images/blog/erp-pos-inventory-management-systems.webp',
+        thumb: '/images/blog/erp-pos-inventory-management-architecture.webp',
         shortTitle: 'ERP, POS & Inventory Systems',
         shortSummary:
             'How retail chains and wholesalers unify showroom POS, multi-warehouse stock, and e-commerce orders.',
@@ -158,11 +159,19 @@ export default function Home() {
     const prefersReducedMotion = useReducedMotion();
     const heroRef = useRef(null);
     const aboutRef = useRef(null);
-    const featuredServices = getCoreServices().slice(0, 3);
+    const featuredServices = ['software-development', 'ai-automation', 'devops-cloud']
+        .map((slug) => servicesData[slug])
+        .filter(Boolean);
     const showcaseProjects = ['naturae-skincare', 'instavision-ai', 'caremade-telehealth']
         .map((slug) => portfolioBySlug[slug])
         .filter(Boolean);
-    const recentInsights = insightsList.slice(0, 3);
+    const recentInsights = [
+        'ai-business-automation-guide',
+        'industry-digital-solutions-retail-healthcare-hospitality',
+        'erp-pos-inventory-management-guide',
+    ]
+        .map((slug) => insightsList.find((article) => article.slug === slug))
+        .filter(Boolean);
 
     const [openWhy, setOpenWhy] = useState(0);
     const [activeServiceIdx, setActiveServiceIdx] = useState(1);

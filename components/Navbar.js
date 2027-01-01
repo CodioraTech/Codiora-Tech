@@ -14,7 +14,6 @@ export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
     const dropdownRef = useRef(null);
-    const hoverOpenedAtRef = useRef(0);
 
     const isHeroOverlay = router.pathname === '/' && !scrolled;
 
@@ -107,28 +106,16 @@ export default function Navbar() {
                                         key={item.label}
                                         ref={dropdownRef}
                                         className="relative"
-                                        onMouseEnter={() => {
-                                            hoverOpenedAtRef.current = Date.now();
-                                            setServicesOpen(true);
-                                        }}
-                                        onMouseLeave={() => {
-                                            hoverOpenedAtRef.current = 0;
-                                            setServicesOpen(false);
-                                        }}
+                                        onMouseEnter={() => setServicesOpen(true)}
+                                        onMouseLeave={() => setServicesOpen(false)}
                                     >
-                                        <button
-                                            type="button"
+                                        <Link
+                                            href={item.href}
+                                            aria-current={active ? 'page' : undefined}
                                             aria-expanded={servicesOpen}
                                             aria-haspopup="menu"
                                             aria-controls="desktop-services-menu"
-                                            onClick={() => {
-                                                if (Date.now() - hoverOpenedAtRef.current < 350) {
-                                                    hoverOpenedAtRef.current = 0;
-                                                    setServicesOpen(true);
-                                                    return;
-                                                }
-                                                setServicesOpen((prev) => !prev);
-                                            }}
+                                            onClick={() => setServicesOpen(false)}
                                             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[15px] transition-colors ${
                                                 isHeroOverlay
                                                     ? active || servicesOpen
@@ -146,7 +133,7 @@ export default function Navbar() {
                                                 } ${isHeroOverlay ? 'text-white/85' : 'text-ink-muted'}`}
                                                 aria-hidden="true"
                                             />
-                                        </button>
+                                        </Link>
 
                                         <AnimatePresence>
                                             {servicesOpen && (
