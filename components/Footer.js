@@ -3,12 +3,12 @@ import BrandLogo from '@/components/ui/BrandLogo';
 import { FOOTER_COLUMNS, SITE_CONFIG } from '@/lib/siteConfig';
 
 const SERVICE_LINKS = [
-    { label: 'Product & Software Engineering', href: '/services/product-software-engineering' },
-    { label: 'AI & Machine Learning', href: '/services/ai-machine-learning' },
-    { label: 'Business Process Automation', href: '/services/business-process-automation' },
+    { label: 'Custom Software Development', href: '/services/custom-software-development' },
+    { label: 'Applied AI Engineering', href: '/services/applied-ai-engineering' },
+    { label: 'Business Automation', href: '/services/business-automation' },
     { label: 'Data & Cloud Infrastructure', href: '/services/data-cloud-infrastructure' },
-    { label: 'Web & SaaS Development', href: '/services/web-saas-development' },
-    { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+    { label: 'Mobile Engineering', href: '/services/mobile-innovation' },
+    { label: 'Product Design & UI/UX', href: '/services/immersive-ui-ux' },
 ];
 
 const HOW_LINKS = [

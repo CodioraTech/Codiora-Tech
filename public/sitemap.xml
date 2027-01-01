@@ -176,19 +176,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/product-software-engineering</loc>
+    <loc>https://codioratech.com/services/custom-software-development</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/ai-machine-learning</loc>
+    <loc>https://codioratech.com/services/applied-ai-engineering</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/business-process-automation</loc>
+    <loc>https://codioratech.com/services/business-automation</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -200,52 +200,148 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/web-saas-development</loc>
+    <loc>https://codioratech.com/services/enterprise-apps</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/mobile-app-development</loc>
+    <loc>https://codioratech.com/services/enterprise-apps/custom-dashboards</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/enterprise-apps/saas-platforms</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/web-architecture</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/ai-integration</loc>
+    <loc>https://codioratech.com/services/web-architecture/custom-web-applications</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/web-architecture/saas-platforms-legacy</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/web-architecture/pwa-development</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/web-architecture/api-development</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/web-scraping</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/ai-agents</loc>
+    <loc>https://codioratech.com/services/web-scraping/lead-generation</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/web-scraping/market-intelligence</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/devops-cloud</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/business-automation</loc>
+    <loc>https://codioratech.com/services/devops-cloud/cloud-migration</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/devops-cloud/ci-cd-pipelines</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/mobile-innovation</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/data-engineering</loc>
+    <loc>https://codioratech.com/services/mobile-innovation/ios-development</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/mobile-innovation/android-development</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/mobile-innovation/cross-platform</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/immersive-ui-ux</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/cloud-devops</loc>
+    <loc>https://codioratech.com/services/immersive-ui-ux/user-research</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/immersive-ui-ux/wireframing</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/growth-marketing</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://codioratech.com/services/api-system-integration</loc>
+    <loc>https://codioratech.com/services/growth-marketing/technical-seo</loc>
     <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://codioratech.com/services/growth-marketing/cro</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://codioratech.com/case-studies/sseraskin</loc>

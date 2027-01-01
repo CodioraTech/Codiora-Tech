@@ -94,26 +94,26 @@ const WHY_ITEMS = [
 ];
 
 const HOME_SERVICE_CARDS = {
-    'product-software-engineering': {
-        displayTitle: ['Product & Software', 'Engineering'],
+    'custom-software-development': {
+        displayTitle: ['Custom Software', 'Development'],
         image: '/images/services/web-architecture.webp',
         imageAlt: 'Software architecture diagram illustrating modular web services, API gateways, and database nodes',
         shortSummary:
             'Custom software, SaaS platforms, web applications, enterprise systems, and API development.',
     },
-    'business-process-automation': {
-        displayTitle: ['Business Process', 'Automation'],
+    'business-automation': {
+        displayTitle: ['Business', 'Automation'],
         image: '/images/services/ai.webp',
         imageAlt: 'Connected neural network illustration representing applied AI and intelligent workflow automation',
         shortSummary:
             'AI agents, workflow automation, business operations, system integrations, and automated workflows.',
     },
-    'cloud-devops': {
-        displayTitle: ['Cloud & DevOps', 'Operations'],
+    'devops-cloud': {
+        displayTitle: ['DevOps & Cloud', 'Operations'],
         image: '/images/services/devops.webp',
         imageAlt: 'Modern cloud infrastructure server racks representing secure DevOps deployments and operations',
         shortSummary:
-            'AWS, Docker, CI/CD automation, monitoring, and hardened cloud deployments built for dependable uptime.',
+            'CI/CD automation, Docker containerization, monitoring, and hardened cloud deployments built for dependable uptime.',
     },
 };
 
@@ -166,7 +166,7 @@ export default function Home() {
     const prefersReducedMotion = useReducedMotion();
     const heroRef = useRef(null);
     const aboutRef = useRef(null);
-    const featuredServices = ['product-software-engineering', 'business-process-automation', 'cloud-devops']
+    const featuredServices = ['custom-software-development', 'business-automation', 'devops-cloud']
         .map((slug) => servicesData[slug])
         .filter(Boolean);
     const showcaseProjects = ['naturae-skincare', 'instavision-ai', 'caremade-telehealth']

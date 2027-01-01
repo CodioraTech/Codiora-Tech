@@ -34,8 +34,8 @@ export default function Services() {
     return (
         <>
             <SEO
-                title="Services | Product Engineering, AI, Automation & Cloud | Codiora Tech"
-                description="Explore Codiora Tech's four core engineering practices: Product & Software Engineering, AI & Machine Learning, Business Process Automation, and Data & Cloud Infrastructure."
+                title="Services | Custom Software, Applied AI, Automation & Cloud | Codiora Tech"
+                description="Explore Codiora Tech's four core engineering practices: Custom Software Development, Applied AI Engineering, Business Automation, and Data & Cloud Infrastructure."
                 canonicalPath="/services"
                 breadcrumbs={[{ label: 'Services', href: '/services' }]}
             />
@@ -43,7 +43,7 @@ export default function Services() {
             <PageHeader
                 eyebrow="Capabilities"
                 title="Software, AI, and cloud services built for clarity and scale."
-                description="We partner with businesses to design, build, and modernize digital products by combining full-stack software engineering, applied AI integration, operational automation, and resilient cloud infrastructure."
+                description="We partner with businesses to design, build, and modernize digital products by combining custom software development, applied AI engineering, business automation, and resilient cloud infrastructure."
                 breadcrumbs={[{ label: 'Services', href: '/services' }]}
                 actions={
                     <>
@@ -57,7 +57,7 @@ export default function Services() {
                 }
             />
 
-            {/* Core 4 Flagship Services */}
+            {/* Core 4 Practices */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
@@ -81,29 +81,29 @@ export default function Services() {
                 </div>
             </section>
 
-            {/* Specialized Capabilities Directory */}
+            {/* Restored 7 Specialized Services */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Specialized Services"
-                        title="Focused services inside our core practices."
-                        description="Explore targeted capabilities across web and SaaS products, mobile apps, AI integration, autonomous agents, workflow automation, data pipelines, cloud DevOps, and API integrations."
+                        title="Focused engineering capabilities across the lifecycle."
+                        description="Targeted tracks supporting product teams with frontend architecture, data automation, mobile companion apps, UI/UX systems, and technical SEO."
                         className="mb-12 sm:mb-14"
                     />
 
-                    <StaggerContainer stagger={0.06} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <StaggerContainer stagger={0.07} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {specializedServices.map((service) => (
                             <StaggerItem key={service.slug} y={20}>
                                 <Link
                                     href={`/services/${service.slug}`}
-                                    className="group bg-white border border-line rounded-[24px] p-6 sm:p-7 hover:border-forest/25 hover:shadow-card transition-all duration-300 flex flex-col justify-between h-full"
+                                    className="group bg-white border border-line rounded-[24px] p-7 hover:border-forest/25 hover:shadow-card transition-all duration-300 flex flex-col justify-between h-full"
                                 >
                                     <div>
-                                        <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] mb-2 group-hover:text-sage transition-colors">
+                                        <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-[#0D1410] mb-2.5 group-hover:text-sage transition-colors">
                                             {service.title}
                                         </h3>
                                         <p className="text-sm text-ink-muted leading-relaxed mb-5">
-                                            {service.tagline || service.summary}
+                                            {service.summary}
                                         </p>
                                         <ul className="space-y-2 mb-6">
                                             {(service.capabilities || []).slice(0, 3).map((cap) => (
@@ -135,7 +135,7 @@ export default function Services() {
                 </div>
             </section>
 
-            {/* How Engagements Start (Unified Editorial Format) */}
+            {/* Scoping Steps */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader

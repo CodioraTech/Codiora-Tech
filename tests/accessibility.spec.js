@@ -5,7 +5,7 @@ const PAGES_TO_TEST = [
   '/',
   '/about',
   '/contact',
-  '/services/business-process-automation',
+  '/services/business-automation',
   '/case-studies',
   '/case-studies/neonmarket',
   '/faq',

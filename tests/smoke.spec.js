@@ -5,9 +5,9 @@ const KEY_PAGES = [
     { path: '/about', titleExpected: 'About Us' },
     { path: '/contact', titleExpected: 'Contact Us' },
     { path: '/services', titleExpected: 'Services' },
-    { path: '/services/product-software-engineering', titleExpected: 'Product & Software Engineering' },
-    { path: '/services/ai-machine-learning', titleExpected: 'AI & Machine Learning' },
-    { path: '/services/business-process-automation', titleExpected: 'Business Process Automation' },
+    { path: '/services/custom-software-development', titleExpected: 'Custom Software Development' },
+    { path: '/services/applied-ai-engineering', titleExpected: 'Applied AI Engineering' },
+    { path: '/services/business-automation', titleExpected: 'Business Automation' },
     { path: '/services/data-cloud-infrastructure', titleExpected: 'Data & Cloud Infrastructure' },
     { path: '/case-studies', titleExpected: 'Case Studies' },
     { path: '/case-studies/neonmarket', titleExpected: 'NeonMarket' },
@@ -77,9 +77,9 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
         const menu = page.locator('#desktop-services-menu');
         await expect(menu).toBeVisible();
-        await expect(menu.locator('a[href="/services/product-software-engineering"]')).toBeVisible();
-        await expect(menu.locator('a[href="/services/ai-machine-learning"]')).toBeVisible();
-        await expect(menu.locator('a[href="/services/business-process-automation"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/custom-software-development"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/applied-ai-engineering"]')).toBeVisible();
+        await expect(menu.locator('a[href="/services/business-automation"]')).toBeVisible();
         await expect(menu.locator('a[href="/services/data-cloud-infrastructure"]')).toBeVisible();
 
         await servicesLink.click();
@@ -91,10 +91,10 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('section[aria-label="Core engineering capabilities"]')).toHaveCount(0);
 
         const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
-        await expect(servicesSection.locator('a[href="/services/product-software-engineering"]')).toBeVisible();
-        await expect(servicesSection.locator('a[href="/services/business-process-automation"]')).toBeVisible();
-        await expect(servicesSection.locator('a[href="/services/cloud-devops"]')).toBeVisible();
-        await expect(servicesSection.locator('a[href="/services/ai-machine-learning"]')).toHaveCount(0);
+        await expect(servicesSection.locator('a[href="/services/custom-software-development"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/business-automation"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/devops-cloud"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/applied-ai-engineering"]')).toHaveCount(0);
         await expect(servicesSection.locator('img[src*="web-architecture.webp"]')).toBeVisible();
         await expect(servicesSection.locator('img[src*="ai.webp"]')).toBeVisible();
         await expect(servicesSection.locator('img[src*="devops.webp"]')).toBeVisible();
@@ -328,10 +328,10 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
     test('Service detail pages render 3 image-backed Related Showcases cleanly', async ({ page }) => {
         const serviceSlugs = [
-            '/services/product-software-engineering',
-            '/services/ai-machine-learning',
-            '/services/web-saas-development',
-            '/services/cloud-devops',
+            '/services/custom-software-development',
+            '/services/applied-ai-engineering',
+            '/services/web-architecture',
+            '/services/growth-marketing',
         ];
 
         for (const route of serviceSlugs) {
@@ -546,7 +546,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         const routesToCheck = [
             '/',
             '/services',
-            '/services/ai-machine-learning',
+            '/services/applied-ai-engineering',
             '/case-studies',
             '/process',
             '/internship',
