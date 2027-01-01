@@ -9,6 +9,7 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 export default function PartnerApply() {
     const formRef = useRef(null);
     const mountTimestampRef = useRef(Date.now());
+    const lastSuccessAtRef = useRef(0);
     const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -33,6 +34,11 @@ export default function PartnerApply() {
         if (Date.now() - mountTimestampRef.current < 1500) {
             setStatus('error');
             setErrorMessage('Please review your details before submitting.');
+            return;
+        }
+        if (lastSuccessAtRef.current && Date.now() - lastSuccessAtRef.current < 30000) {
+            setStatus('error');
+            setErrorMessage('Your inquiry was just received. Please wait a moment before sending another.');
             return;
         }
 
@@ -77,10 +83,13 @@ export default function PartnerApply() {
                 },
                 { publicKey: PUBLIC_KEY }
             );
+            lastSuccessAtRef.current = Date.now();
             setStatus('success');
             formRef.current.reset();
         } catch (err) {
-            console.error('Partner application EmailJS error:', err);
+            if (process.env.NODE_ENV !== 'production') {
+                console.error('Partner application EmailJS error:', err);
+            }
             setStatus('error');
             setErrorMessage(`Unable to submit right now. Please email ${SITE_CONFIG.contact.partnersEmail} directly.`);
         }

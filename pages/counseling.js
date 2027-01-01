@@ -9,6 +9,7 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 export default function Counseling() {
     const formRef = useRef(null);
     const mountTimestampRef = useRef(Date.now());
+    const lastSuccessAtRef = useRef(0);
     const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -32,6 +33,11 @@ export default function Counseling() {
         if (Date.now() - mountTimestampRef.current < 1500) {
             setStatus('error');
             setErrorMessage('Please review your details before submitting.');
+            return;
+        }
+        if (lastSuccessAtRef.current && Date.now() - lastSuccessAtRef.current < 30000) {
+            setStatus('error');
+            setErrorMessage('Your request was just received. Please wait a moment before sending another.');
             return;
         }
 
@@ -75,10 +81,13 @@ export default function Counseling() {
                 },
                 { publicKey: PUBLIC_KEY }
             );
+            lastSuccessAtRef.current = Date.now();
             setStatus('success');
             formRef.current.reset();
         } catch (err) {
-            console.error('Counseling EmailJS error:', err);
+            if (process.env.NODE_ENV !== 'production') {
+                console.error('Counseling EmailJS error:', err);
+            }
             setStatus('error');
             setErrorMessage(`Unable to send your request right now. Please email ${SITE_CONFIG.contact.email} directly.`);
         }

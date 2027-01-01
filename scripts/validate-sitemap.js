@@ -33,8 +33,9 @@ const buildRoutes = [...new Set([...staticPages, ...prerenderedPages])];
 // Explicitly allowed exemptions: Error pages, 301 redirects, and noindex forms
 const ALLOWED_EXEMPTIONS = new Set([
     '/404',
+    '/500',
     '/career',
-    '/case-studies',
+    '/portfolio',
     '/careers-apply',
     '/partner-apply',
     '/counseling',

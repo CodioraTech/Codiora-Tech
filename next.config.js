@@ -184,6 +184,7 @@ const nextConfig = {
             object-src 'none';
             base-uri 'self';
             form-action 'self' https://api.emailjs.com;
+            upgrade-insecure-requests;
         `.replace(/\s{2,}/g, ' ').trim();
 
         return [
@@ -217,6 +218,10 @@ const nextConfig = {
                     {
                         key: 'Referrer-Policy',
                         value: 'strict-origin-when-cross-origin',
+                    },
+                    {
+                        key: 'Cross-Origin-Opener-Policy',
+                        value: 'same-origin-allow-popups',
                     },
                     {
                         key: 'Permissions-Policy',

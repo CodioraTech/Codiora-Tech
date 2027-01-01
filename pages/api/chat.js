@@ -145,9 +145,14 @@ function isAllowedOrigin(req) {
         return isHttps;
     }
 
-    // Strict same-origin match against Host or trusted edge X-Forwarded-Host
-    // (still blocks any third-party Origin like https://evil.example)
-    if (isHttps && ((hostHeader && originHost === hostHeader) || (forwardedHost && originHost === forwardedHost))) {
+    // Strict same-origin match against Host or trusted Vercel edge X-Forwarded-Host
+    // (never trust spoofable X-Forwarded-Host outside Vercel edge infrastructure)
+    const trustedForwardedHost = process.env.VERCEL === '1' ? forwardedHost : '';
+    if (
+        isHttps &&
+        ((hostHeader && originHost === hostHeader) ||
+            (trustedForwardedHost && originHost === trustedForwardedHost))
+    ) {
         return true;
     }
 
@@ -281,20 +286,18 @@ export default async function handler(req, res) {
         return res.status(415).json({ message: 'Content-Type must be application/json.' });
     }
 
-    // 1. Enforce Daily Global Cap
-    if (!checkDailyGlobalCap()) {
-        logSecurityEvent('daily_cap_hit');
-        return res.status(429).json({
-            message: 'Daily AI assistant quota reached. Please email us directly at contact@codioratech.com.',
-        });
-    }
-
-    // 2. Extract trusted IP and enforce rate limit (Upstash Redis primary, fail-closed fallback)
+    // 1. Extract trusted IP and enforce rate limit (Upstash Redis primary with timeout, fail-closed fallback)
     const ip = getTrustedClientIp(req);
 
     if (upstashRatelimit) {
         try {
-            const { success, limit, remaining, reset } = await upstashRatelimit.limit(ip);
+            const limitResult = await Promise.race([
+                upstashRatelimit.limit(ip),
+                new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error('ratelimit_timeout')), 3000)
+                ),
+            ]);
+            const { success, limit, remaining, reset } = limitResult;
             res.setHeader('X-RateLimit-Limit', limit.toString());
             res.setHeader('X-RateLimit-Remaining', remaining.toString());
             res.setHeader('X-RateLimit-Reset', reset.toString());
@@ -320,7 +323,7 @@ export default async function handler(req, res) {
         });
     }
 
-    // 3. Strict Schema & Prototype-Pollution Input Validation
+    // 2. Strict Schema & Prototype-Pollution Input Validation
     if (!isPlainObject(req.body) || hasForbiddenKey(req.body)) {
         logSecurityEvent('invalid_payload', { reason: 'non_plain_body' });
         return res.status(400).json({ message: 'Invalid JSON request body.' });
@@ -376,6 +379,15 @@ export default async function handler(req, res) {
 
     if (structuredMessages[structuredMessages.length - 1]?.role !== 'user') {
         return res.status(400).json({ message: 'The latest message must be from the user.' });
+    }
+
+    // 3. Check Daily Global Cap AFTER rate limiting & input validation
+    // so invalid or rate-limited requests can never exhaust the daily quota
+    if (!checkDailyGlobalCap()) {
+        logSecurityEvent('daily_cap_hit');
+        return res.status(429).json({
+            message: 'Daily AI assistant quota reached. Please email us directly at contact@codioratech.com.',
+        });
     }
 
     // 4. Gemini API Configuration

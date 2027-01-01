@@ -64,6 +64,7 @@ export default function Contact() {
     const router = useRouter();
     const formRef = useRef(null);
     const mountTimestampRef = useRef(Date.now());
+    const lastSuccessAtRef = useRef(0);
 
     const [status, setStatus] = useState('idle'); // idle | submitting | success | error
     const [errorMessage, setErrorMessage] = useState('');
@@ -107,10 +108,15 @@ export default function Contact() {
             return;
         }
 
-        // 2. Spam protection: automated instant-submit check (< 1.5s)
+        // 2. Spam protection: automated instant-submit check (< 1.5s) and post-submit cooldown (30s)
         if (Date.now() - mountTimestampRef.current < 1500) {
             setStatus('error');
             setErrorMessage('Please review your project details before submitting.');
+            return;
+        }
+        if (lastSuccessAtRef.current && Date.now() - lastSuccessAtRef.current < 30000) {
+            setStatus('error');
+            setErrorMessage('Your inquiry was just received. Please wait a moment before sending another.');
             return;
         }
 
@@ -218,12 +224,15 @@ export default function Contact() {
             await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, {
                 publicKey: PUBLIC_KEY,
             });
+            lastSuccessAtRef.current = Date.now();
             setStatus('success');
             formRef.current.reset();
             setSelectedProjectType('');
             setSelectedHelpOption('');
         } catch (err) {
-            console.error('EmailJS submission error:', err);
+            if (process.env.NODE_ENV !== 'production') {
+                console.error('EmailJS submission error:', err);
+            }
             setStatus('error');
             setErrorMessage(
                 `We could not send your inquiry right now. Please try again or email ${SITE_CONFIG.contact.email} directly.`
