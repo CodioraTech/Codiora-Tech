@@ -98,7 +98,7 @@ export default function Footer() {
                         <div className="lg:col-span-3 space-y-5">
                             <BrandLogo variant="light" size="md" />
 
-                            <p className="text-sm text-ink-muted leading-relaxed max-w-xs">
+                            <p className="text-[15px] text-ink-muted leading-[1.68] max-w-xs">
                                 Codiora Tech empowers businesses to turn complex ideas into dependable software, applied AI systems, and scalable cloud platforms.
                             </p>
 
@@ -122,15 +122,15 @@ export default function Footer() {
                         {/* Right 4 Balanced Navigation Columns */}
                         <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8 lg:pl-6">
                             <div>
-                                <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
+                                <h2 className="font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
                                     What
                                 </h2>
-                                <ul className="space-y-2.5">
+                                <ul className="space-y-3">
                                     {SERVICE_LINKS.map((link) => (
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
+                                                className="group inline-flex items-center gap-2.5 text-[14px] sm:text-[15px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
                                                 <span
                                                     className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
@@ -144,15 +144,15 @@ export default function Footer() {
                             </div>
 
                             <div>
-                                <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
+                                <h2 className="font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
                                     How
                                 </h2>
-                                <ul className="space-y-2.5">
+                                <ul className="space-y-3">
                                     {HOW_LINKS.map((link) => (
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
+                                                className="group inline-flex items-center gap-2.5 text-[14px] sm:text-[15px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
                                                 <span
                                                     className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
@@ -166,15 +166,15 @@ export default function Footer() {
                             </div>
 
                             <div>
-                                <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
+                                <h2 className="font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
                                     Who
                                 </h2>
-                                <ul className="space-y-2.5">
+                                <ul className="space-y-3">
                                     {COMPANY_LINKS.map((link) => (
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
+                                                className="group inline-flex items-center gap-2.5 text-[14px] sm:text-[15px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
                                                 <span
                                                     className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
@@ -188,15 +188,15 @@ export default function Footer() {
                             </div>
 
                             <div>
-                                <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
+                                <h2 className="font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0D1410] pb-3 mb-4 border-b border-line/80">
                                     More
                                 </h2>
-                                <ul className="space-y-2.5">
+                                <ul className="space-y-3">
                                     {MORE_LINKS.map((link) => (
                                         <li key={link.href}>
                                             <Link
                                                 href={link.href}
-                                                className="group inline-flex items-center gap-2 text-xs sm:text-[13.5px] text-ink-muted hover:text-forest transition-colors leading-snug"
+                                                className="group inline-flex items-center gap-2.5 text-[14px] sm:text-[15px] text-ink-muted hover:text-forest transition-colors leading-snug"
                                             >
                                                 <span
                                                     className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] group-hover:bg-forest transition-colors shrink-0"
@@ -213,7 +213,7 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Copyright & Legal Strip Layered Directly Over the Watermark */}
-                <div className="mt-10 sm:mt-14 border-t border-[#17221B]/12 py-6 sm:py-7 sm:pr-32 lg:pr-40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#344038]">
+                <div className="mt-10 sm:mt-14 border-t border-[#17221B]/12 py-6 sm:py-7 sm:pr-32 lg:pr-40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] sm:text-sm text-[#344038]">
                     <p>&copy; 2027 {SITE_CONFIG.name}. All rights reserved.</p>
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                         {FOOTER_COLUMNS.legal.map((item) => (
