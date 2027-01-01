@@ -123,6 +123,9 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 3"]')).toHaveAttribute('aria-selected', 'true');
         await page.waitForTimeout(1200);
         await page.locator('button[aria-label="Next slide"]').click();
+        await expect(page.locator('button[role="tab"][aria-label^="Show slide 4"]')).toHaveAttribute('aria-selected', 'true');
+        await page.waitForTimeout(1200);
+        await page.locator('button[aria-label="Next slide"]').click();
         await page.waitForTimeout(1200);
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 1"]')).toHaveAttribute('aria-selected', 'true');
         await expect(page.locator('button[aria-label="Scroll back to top"]')).toBeVisible();
