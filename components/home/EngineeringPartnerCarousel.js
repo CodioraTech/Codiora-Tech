@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { EDITORIAL_EASE, ScrollReveal } from '@/components/ui/MotionPrimitives';
+import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 
 const PARTNER_SLIDES = [
     {
@@ -81,97 +81,159 @@ const PARTNER_SLIDES = [
 ];
 
 /**
- * Interactive 3-slide peek carousel adapting the "Choose ... as your Software
- * Engineering Partner" reference strictly into Codiora Tech's editorial sage palette.
+ * Interactive 3-slide horizontal scroll-snap carousel matching Codiora Tech's
+ * calm editorial typography and supporting smooth button, dot, and swipe scrolling.
  */
 export default function EngineeringPartnerCarousel() {
     const prefersReducedMotion = useReducedMotion();
+    const trackRef = useRef(null);
+    const slideRefs = useRef([]);
     const [activeIdx, setActiveIdx] = useState(0);
     const total = PARTNER_SLIDES.length;
 
-    const goPrev = () => setActiveIdx((prev) => (prev === 0 ? total - 1 : prev - 1));
-    const goNext = () => setActiveIdx((prev) => (prev === total - 1 ? 0 : prev + 1));
+    const scrollToSlide = (idx) => {
+        const clamped = ((idx % total) + total) % total;
+        setActiveIdx(clamped);
 
-    // Order slides so the active slide appears first and the next slide peeks cleanly on the right
-    const orderedSlides = [
-        PARTNER_SLIDES[activeIdx],
-        PARTNER_SLIDES[(activeIdx + 1) % total],
-    ];
+        const track = trackRef.current;
+        const targetCard = slideRefs.current[clamped];
+        if (!track || !targetCard) return;
+
+        track.scrollTo({
+            left: targetCard.offsetLeft,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+    };
+
+    const goPrev = () => scrollToSlide(activeIdx - 1);
+    const goNext = () => scrollToSlide(activeIdx + 1);
+
+    // Sync active dot when the user scrolls or swipes horizontally
+    useEffect(() => {
+        const track = trackRef.current;
+        if (!track) return;
+
+        let rafId = null;
+        const onScroll = () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => {
+                const currentLeft = track.scrollLeft;
+                let closestIdx = 0;
+                let minDist = Infinity;
+                slideRefs.current.forEach((el, idx) => {
+                    if (!el) return;
+                    const dist = Math.abs(el.offsetLeft - currentLeft);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closestIdx = idx;
+                    }
+                });
+                setActiveIdx(closestIdx);
+            });
+        };
+
+        track.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            track.removeEventListener('scroll', onScroll);
+            if (rafId) cancelAnimationFrame(rafId);
+        };
+    }, []);
 
     return (
         <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line/70 overflow-hidden">
             <div className="max-w-7xl mx-auto">
-                <ScrollReveal y={24} className="mb-10 sm:mb-12 max-w-3xl">
-                    <h2 className="font-heading text-[2.1rem] sm:text-[2.85rem] lg:text-[3.2rem] font-semibold tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
-                        Choose Codiora Tech as your
-                        <br className="hidden sm:block" /> Software Engineering Partner
-                    </h2>
+                <ScrollReveal
+                    y={24}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center mb-12 sm:mb-14"
+                >
+                    <div className="lg:col-span-7">
+                        <h2 className="font-heading text-[2.15rem] sm:text-[2.95rem] lg:text-[3.35rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
+                            <span className="inline-block text-xs sm:text-[15px] font-normal text-ink-muted tracking-normal align-middle mr-6 sm:mr-12">
+                                Why Partner
+                            </span>
+                            Choose Codiora Tech as your Software Engineering Partner
+                        </h2>
+                    </div>
+                    <div className="lg:col-span-5 lg:flex lg:justify-end">
+                        <p className="text-sm sm:text-[15px] text-ink-muted leading-[1.68] max-w-md">
+                            Slide through how our engineers collaborate with your team to deliver maintainable software, practical AI workflows, and dependable cloud systems.
+                        </p>
+                    </div>
                 </ScrollReveal>
 
-                {/* Active Card + Right-Edge Peek Card (matching reference composition cleanly) */}
-                <div className="relative overflow-hidden">
-                    <motion.div
-                        key={activeIdx}
-                        initial={prefersReducedMotion ? false : { opacity: 0.72, x: 24 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
-                        className="flex gap-6 items-stretch"
-                    >
-                        {orderedSlides.map((slide, positionIdx) => {
-                            const isPeek = positionIdx === 1;
-                            return (
-                                <article
-                                    key={slide.id}
-                                    aria-hidden={isPeek || undefined}
-                                    onClick={isPeek ? goNext : undefined}
-                                    className={`shrink-0 rounded-[24px] bg-gradient-to-br from-[#EAF3E4] via-[#F4F8F1] to-[#FFFFFF] border border-[#DCE7D4] p-6 sm:p-8 lg:p-10 shadow-soft flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-10 items-center ${
-                                        isPeek
-                                            ? 'hidden lg:flex lg:w-[78%] opacity-75 cursor-pointer hover:opacity-90 transition-opacity'
-                                            : 'w-full lg:w-[78%]'
-                                    }`}
-                                >
-                                    <div className="relative w-full md:w-[270px] lg:w-[290px] aspect-[4/3] md:aspect-[1/1.02] rounded-[20px] overflow-hidden border border-[#DCE7D4] bg-white shrink-0">
-                                        <Image
-                                            src={slide.image}
-                                            alt={slide.imageAlt}
-                                            fill
-                                            sizes="(max-width: 768px) 100vw, 300px"
-                                            className="object-cover"
-                                        />
-                                    </div>
+                {/* True Smooth Horizontal Scroll-Snap Track */}
+                <div
+                    ref={trackRef}
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'ArrowRight') {
+                            e.preventDefault();
+                            goNext();
+                        } else if (e.key === 'ArrowLeft') {
+                            e.preventDefault();
+                            goPrev();
+                        }
+                    }}
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label="Engineering partnership benefits"
+                    className="relative flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 rounded-[26px]"
+                >
+                    {PARTNER_SLIDES.map((slide, idx) => (
+                        <article
+                            key={slide.id}
+                            ref={(el) => {
+                                slideRefs.current[idx] = el;
+                            }}
+                            onClick={() => {
+                                if (idx !== activeIdx) scrollToSlide(idx);
+                            }}
+                            className={`snap-start shrink-0 w-full lg:w-[78%] rounded-[24px] bg-gradient-to-br from-[#EAF3E4] via-[#F4F8F1] to-[#FFFFFF] border p-6 sm:p-8 lg:p-10 shadow-soft flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-10 items-center transition-all duration-300 ${
+                                idx === activeIdx
+                                    ? 'border-[#C8DAC0] opacity-100'
+                                    : 'border-[#E0E9DA] opacity-80 hover:opacity-100 cursor-pointer'
+                            }`}
+                        >
+                            <div className="relative w-full md:w-[270px] lg:w-[290px] aspect-[4/3] md:aspect-[1/1.02] rounded-[20px] overflow-hidden border border-[#DCE7D4] bg-white shrink-0">
+                                <Image
+                                    src={slide.image}
+                                    alt={slide.imageAlt}
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 300px"
+                                    className="object-cover"
+                                />
+                            </div>
 
-                                    <div className="flex-1 min-w-0 space-y-5">
-                                        <h3 className="font-heading text-xl sm:text-[1.6rem] font-semibold tracking-[-0.02em] text-[#0D1410]">
-                                            {slide.title}
-                                        </h3>
+                            <div className="flex-1 min-w-0 space-y-5">
+                                <h3 className="font-heading text-xl sm:text-[1.6rem] font-medium tracking-[-0.02em] text-[#0D1410]">
+                                    {slide.title}
+                                </h3>
 
-                                        <ul className="space-y-4">
-                                            {slide.points.map((pt, i) => (
-                                                <li
-                                                    key={i}
-                                                    className="flex items-start gap-3 text-sm sm:text-[15px] text-ink-secondary leading-[1.62]"
-                                                >
-                                                    <CheckCircle2
-                                                        className="w-5 h-5 text-sage shrink-0 mt-0.5 stroke-[1.8]"
-                                                        aria-hidden="true"
-                                                    />
-                                                    <span>
-                                                        {pt.lead}
-                                                        {pt.strong && (
-                                                            <strong className="font-semibold text-[#0D1410]">
-                                                                {pt.strong}
-                                                            </strong>
-                                                        )}
-                                                        {pt.tail}
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </article>
-                            );
-                        })}
-                    </motion.div>
+                                <ul className="space-y-4">
+                                    {slide.points.map((pt, i) => (
+                                        <li
+                                            key={i}
+                                            className="flex items-start gap-3 text-sm sm:text-[15px] text-ink-secondary leading-[1.62]"
+                                        >
+                                            <CheckCircle2
+                                                className="w-5 h-5 text-sage shrink-0 mt-0.5 stroke-[1.8]"
+                                                aria-hidden="true"
+                                            />
+                                            <span>
+                                                {pt.lead}
+                                                {pt.strong && (
+                                                    <strong className="font-semibold text-[#0D1410]">
+                                                        {pt.strong}
+                                                    </strong>
+                                                )}
+                                                {pt.tail}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </article>
+                    ))}
                 </div>
 
                 {/* Controls Row: Centered Pagination Dots + Right Prev/Next Arrows */}
@@ -188,7 +250,7 @@ export default function EngineeringPartnerCarousel() {
                                     role="tab"
                                     aria-selected={isActive}
                                     aria-label={`Show slide ${idx + 1}: ${slide.title}`}
-                                    onClick={() => setActiveIdx(idx)}
+                                    onClick={() => scrollToSlide(idx)}
                                     className={`h-2.5 rounded-full transition-all duration-200 ${
                                         isActive
                                             ? 'w-7 bg-forest'
@@ -223,7 +285,7 @@ export default function EngineeringPartnerCarousel() {
                 <div className="mt-7 sm:mt-8">
                     <Link
                         href="/contact"
-                        className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-lime-brand hover:bg-[#CDE6B5] text-forest text-sm font-semibold transition-colors shadow-soft"
+                        className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-semibold transition-colors"
                     >
                         Book A Call
                     </Link>
