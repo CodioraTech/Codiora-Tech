@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 
@@ -80,64 +80,89 @@ const PARTNER_SLIDES = [
     },
 ];
 
+const CARD_GAP_PX = 24; // Tailwind `gap-6`
+const SOFT_EASE = [0.22, 1, 0.36, 1];
+const LOOP_SLIDES = [
+    ...PARTNER_SLIDES,
+    { ...PARTNER_SLIDES[0], id: `${PARTNER_SLIDES[0].id}-clone`, isClone: true },
+];
+
 /**
- * Interactive 3-slide horizontal scroll-snap carousel matching Codiora Tech's
- * calm editorial typography and supporting smooth button, dot, and swipe scrolling.
+ * Silky-smooth GPU-composited infinite-looping carousel.
+ * Slide 3 peeks Slide 1 cleanly on its right edge, and advancing past Slide 3
+ * glides softly forward into the cloned Slide 1 before silently resetting to index 0.
  */
 export default function EngineeringPartnerCarousel() {
     const prefersReducedMotion = useReducedMotion();
-    const trackRef = useRef(null);
-    const slideRefs = useRef([]);
-    const [activeIdx, setActiveIdx] = useState(0);
+    const firstCardRef = useRef(null);
+    const [cardStep, setCardStep] = useState(0);
+    const [displayIdx, setDisplayIdx] = useState(0);
+    const [instant, setInstant] = useState(false);
+    const isAnimatingRef = useRef(false);
     const total = PARTNER_SLIDES.length;
 
-    const scrollToSlide = (idx) => {
-        const clamped = ((idx % total) + total) % total;
-        setActiveIdx(clamped);
+    const activeDotIdx = displayIdx % total;
 
-        const track = trackRef.current;
-        const targetCard = slideRefs.current[clamped];
-        if (!track || !targetCard) return;
+    useEffect(() => {
+        const el = firstCardRef.current;
+        if (!el) return;
 
-        track.scrollTo({
-            left: targetCard.offsetLeft,
-            behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        });
+        const updateStep = () => {
+            setCardStep(el.getBoundingClientRect().width + CARD_GAP_PX);
+        };
+        updateStep();
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const observer = new ResizeObserver(updateStep);
+            observer.observe(el);
+            return () => observer.disconnect();
+        }
+        window.addEventListener('resize', updateStep);
+        return () => window.removeEventListener('resize', updateStep);
+    }, []);
+
+    const goTo = (targetIdx) => {
+        setInstant(false);
+        setDisplayIdx(targetIdx);
     };
 
-    const goPrev = () => scrollToSlide(activeIdx - 1);
-    const goNext = () => scrollToSlide(activeIdx + 1);
+    const goNext = () => {
+        if (isAnimatingRef.current) return;
+        isAnimatingRef.current = true;
+        setInstant(false);
+        setDisplayIdx((prev) => (prev >= total ? 1 : prev + 1));
+    };
 
-    // Sync active dot when the user scrolls or swipes horizontally
-    useEffect(() => {
-        const track = trackRef.current;
-        if (!track) return;
-
-        let rafId = null;
-        const onScroll = () => {
-            if (rafId) cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(() => {
-                const currentLeft = track.scrollLeft;
-                let closestIdx = 0;
-                let minDist = Infinity;
-                slideRefs.current.forEach((el, idx) => {
-                    if (!el) return;
-                    const dist = Math.abs(el.offsetLeft - currentLeft);
-                    if (dist < minDist) {
-                        minDist = dist;
-                        closestIdx = idx;
-                    }
+    const goPrev = () => {
+        if (isAnimatingRef.current) return;
+        if (displayIdx === 0) {
+            // Silently jump to clone position (showing Slide 1) then glide smoothly back to Slide 3
+            setInstant(true);
+            setDisplayIdx(total);
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    isAnimatingRef.current = true;
+                    setInstant(false);
+                    setDisplayIdx(total - 1);
                 });
-                setActiveIdx(closestIdx);
             });
-        };
+            return;
+        }
+        isAnimatingRef.current = true;
+        setInstant(false);
+        setDisplayIdx((prev) => prev - 1);
+    };
 
-        track.addEventListener('scroll', onScroll, { passive: true });
-        return () => {
-            track.removeEventListener('scroll', onScroll);
-            if (rafId) cancelAnimationFrame(rafId);
-        };
-    }, []);
+    const handleAnimationComplete = () => {
+        isAnimatingRef.current = false;
+        // Silently rewind from cloned Slide 1 back to real Slide 1 with zero visual jump
+        if (displayIdx === total) {
+            setInstant(true);
+            setDisplayIdx(0);
+        }
+    };
+
+    const translateX = cardStep > 0 ? -(displayIdx * cardStep) : 0;
 
     return (
         <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line/70 overflow-hidden">
@@ -161,9 +186,11 @@ export default function EngineeringPartnerCarousel() {
                     </div>
                 </ScrollReveal>
 
-                {/* True Smooth Horizontal Scroll-Snap Track */}
+                {/* Clipped GPU-composited infinite sliding viewport */}
                 <div
-                    ref={trackRef}
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label="Engineering partnership benefits"
                     tabIndex={0}
                     onKeyDown={(e) => {
                         if (e.key === 'ArrowRight') {
@@ -174,66 +201,76 @@ export default function EngineeringPartnerCarousel() {
                             goPrev();
                         }
                     }}
-                    role="region"
-                    aria-roledescription="carousel"
-                    aria-label="Engineering partnership benefits"
-                    className="relative flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2 rounded-[26px]"
+                    className="relative overflow-hidden rounded-[26px]"
                 >
-                    {PARTNER_SLIDES.map((slide, idx) => (
-                        <article
-                            key={slide.id}
-                            ref={(el) => {
-                                slideRefs.current[idx] = el;
-                            }}
-                            onClick={() => {
-                                if (idx !== activeIdx) scrollToSlide(idx);
-                            }}
-                            className={`snap-start shrink-0 w-full lg:w-[78%] rounded-[24px] bg-gradient-to-br from-[#EAF3E4] via-[#F4F8F1] to-[#FFFFFF] border p-6 sm:p-8 lg:p-10 shadow-soft flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-10 items-center transition-all duration-300 ${
-                                idx === activeIdx
-                                    ? 'border-[#C8DAC0] opacity-100'
-                                    : 'border-[#E0E9DA] opacity-80 hover:opacity-100 cursor-pointer'
-                            }`}
-                        >
-                            <div className="relative w-full md:w-[270px] lg:w-[290px] aspect-[4/3] md:aspect-[1/1.02] rounded-[20px] overflow-hidden border border-[#DCE7D4] bg-white shrink-0">
-                                <Image
-                                    src={slide.image}
-                                    alt={slide.imageAlt}
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, 300px"
-                                    className="object-cover"
-                                />
-                            </div>
+                    <motion.div
+                        animate={{ x: translateX }}
+                        transition={
+                            instant || prefersReducedMotion
+                                ? { duration: 0 }
+                                : { duration: 0.78, ease: SOFT_EASE }
+                        }
+                        onAnimationComplete={handleAnimationComplete}
+                        className="flex gap-6 will-change-transform"
+                    >
+                        {LOOP_SLIDES.map((slide, idx) => {
+                            const isCurrent = idx === displayIdx || (displayIdx === total && idx === 0);
+                            return (
+                                <article
+                                    key={slide.id}
+                                    ref={idx === 0 ? firstCardRef : undefined}
+                                    aria-hidden={slide.isClone || undefined}
+                                    onClick={() => {
+                                        if (!isCurrent) goNext();
+                                    }}
+                                    className={`shrink-0 w-full lg:w-[78%] rounded-[24px] bg-gradient-to-br from-[#EAF3E4] via-[#F4F8F1] to-[#FFFFFF] border p-6 sm:p-8 lg:p-10 shadow-soft flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-10 items-center transition-[opacity,border-color] duration-500 ${
+                                        isCurrent
+                                            ? 'border-[#C8DAC0] opacity-100'
+                                            : 'border-[#E0E9DA] opacity-75 hover:opacity-95 cursor-pointer'
+                                    }`}
+                                >
+                                    <div className="relative w-full md:w-[270px] lg:w-[290px] aspect-[4/3] md:aspect-[1/1.02] rounded-[20px] overflow-hidden border border-[#DCE7D4] bg-white shrink-0">
+                                        <Image
+                                            src={slide.image}
+                                            alt={slide.imageAlt}
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 300px"
+                                            className="object-cover"
+                                        />
+                                    </div>
 
-                            <div className="flex-1 min-w-0 space-y-5">
-                                <h3 className="font-heading text-xl sm:text-[1.6rem] font-medium tracking-[-0.02em] text-[#0D1410]">
-                                    {slide.title}
-                                </h3>
+                                    <div className="flex-1 min-w-0 space-y-5">
+                                        <h3 className="font-heading text-xl sm:text-[1.6rem] font-medium tracking-[-0.02em] text-[#0D1410]">
+                                            {slide.title}
+                                        </h3>
 
-                                <ul className="space-y-4">
-                                    {slide.points.map((pt, i) => (
-                                        <li
-                                            key={i}
-                                            className="flex items-start gap-3 text-sm sm:text-[15px] text-ink-secondary leading-[1.62]"
-                                        >
-                                            <CheckCircle2
-                                                className="w-5 h-5 text-sage shrink-0 mt-0.5 stroke-[1.8]"
-                                                aria-hidden="true"
-                                            />
-                                            <span>
-                                                {pt.lead}
-                                                {pt.strong && (
-                                                    <strong className="font-semibold text-[#0D1410]">
-                                                        {pt.strong}
-                                                    </strong>
-                                                )}
-                                                {pt.tail}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </article>
-                    ))}
+                                        <ul className="space-y-4">
+                                            {slide.points.map((pt, i) => (
+                                                <li
+                                                    key={i}
+                                                    className="flex items-start gap-3 text-sm sm:text-[15px] text-ink-secondary leading-[1.62]"
+                                                >
+                                                    <CheckCircle2
+                                                        className="w-5 h-5 text-sage shrink-0 mt-0.5 stroke-[1.8]"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>
+                                                        {pt.lead}
+                                                        {pt.strong && (
+                                                            <strong className="font-semibold text-[#0D1410]">
+                                                                {pt.strong}
+                                                            </strong>
+                                                        )}
+                                                        {pt.tail}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </motion.div>
                 </div>
 
                 {/* Controls Row: Centered Pagination Dots + Right Prev/Next Arrows */}
@@ -242,7 +279,7 @@ export default function EngineeringPartnerCarousel() {
 
                     <div className="flex items-center gap-2.5" role="tablist" aria-label="Partner slides">
                         {PARTNER_SLIDES.map((slide, idx) => {
-                            const isActive = idx === activeIdx;
+                            const isActive = idx === activeDotIdx;
                             return (
                                 <button
                                     key={slide.id}
@@ -250,8 +287,8 @@ export default function EngineeringPartnerCarousel() {
                                     role="tab"
                                     aria-selected={isActive}
                                     aria-label={`Show slide ${idx + 1}: ${slide.title}`}
-                                    onClick={() => scrollToSlide(idx)}
-                                    className={`h-2.5 rounded-full transition-all duration-200 ${
+                                    onClick={() => goTo(idx)}
+                                    className={`h-2.5 rounded-full transition-all duration-300 ${
                                         isActive
                                             ? 'w-7 bg-forest'
                                             : 'w-2.5 bg-[#C5D3BD] hover:bg-sage'

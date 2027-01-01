@@ -86,6 +86,12 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
     test('Homepage displays requested 3 service cards and 3 blog cards in exact order', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
+        const marquee = page.locator('section[aria-label="Core engineering delivery models"]');
+        await expect(marquee).toContainText('End-to-end Solution Development');
+        await expect(marquee).toContainText('Remote DevOps Team');
+        await expect(marquee).toContainText('Resource Augmentation');
+        await expect(marquee).toContainText('Managed Services');
+
         const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
         await expect(servicesSection.locator('a[href="/services/software-development"]')).toBeVisible();
         await expect(servicesSection.locator('a[href="/services/ai-automation"]')).toBeVisible();
@@ -109,9 +115,13 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 1"]')).toHaveAttribute('aria-selected', 'true');
         await page.locator('button[aria-label="Next slide"]').click();
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 2"]')).toHaveAttribute('aria-selected', 'true');
-        await page.waitForTimeout(500);
-        const scrollLeft = await page.locator('[aria-roledescription="carousel"]').evaluate((el) => el.scrollLeft);
-        expect(scrollLeft).toBeGreaterThan(100);
+        await page.waitForTimeout(850);
+        await page.locator('button[aria-label="Next slide"]').click();
+        await expect(page.locator('button[role="tab"][aria-label^="Show slide 3"]')).toHaveAttribute('aria-selected', 'true');
+        await page.waitForTimeout(850);
+        await page.locator('button[aria-label="Next slide"]').click();
+        await page.waitForTimeout(900);
+        await expect(page.locator('button[role="tab"][aria-label^="Show slide 1"]')).toHaveAttribute('aria-selected', 'true');
     });
 
     test('Mobile navigation drawer opens and closes cleanly', async ({ page }) => {

@@ -1,37 +1,39 @@
 import Link from 'next/link';
-import { Building2, ChevronRight, Rocket } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const TRACKS = [
     {
         id: 'startups',
+        label: '01 · Early-Stage Teams',
         title: 'For Startups',
-        icon: Rocket,
         href: '/contact?service=software-development',
-        summary: 'Move from idea to dependable MVP and scalable product architecture without bloated overhead.',
+        summary:
+            'Launch a focused first release with clean architecture your team can extend as real users arrive.',
         points: [
-            'Deploy modern tech stacks quickly & cost-efficiently',
-            'Launch products & MVPs faster',
-            'Scale applications cleanly as growth accelerates',
+            'Move from product spec to working MVP on a practical stack',
+            'Prioritize core features so budget goes where it matters most',
+            'Build modular APIs and schemas ready for future iterations',
         ],
     },
     {
         id: 'enterprises',
+        label: '02 · Established Operations',
         title: 'For Enterprises',
-        icon: Building2,
         href: '/contact?service=ai-automation',
-        summary: 'Modernize internal systems and automate high-friction workflows with maintainable engineering.',
+        summary:
+            'Upgrade aging internal tools and connect manual workflows into dependable software your staff relies on.',
         points: [
-            'Transform legacy systems into agile platforms',
-            'Automate operations & maximize engineering ROI',
-            'Accelerate speed to market with AI-ready architecture',
+            'Refactor legacy systems incrementally without disrupting operations',
+            'Automate repetitive reporting, intake, and cross-tool syncing',
+            'Apply API validation, role-based access, and full documentation',
         ],
     },
 ];
 
 /**
- * Clean light editorial Startups-to-Enterprises section matching Codiora Tech's
- * site-wide typography, inline eyebrow format, and calm surface hierarchy.
+ * Clean, grounded editorial Startups-to-Enterprises section matching Codiora Tech's
+ * typography and calm card hierarchy without decorative icons.
  */
 export default function StartupsEnterprisesSection() {
     return (
@@ -51,60 +53,57 @@ export default function StartupsEnterprisesSection() {
                     </div>
                     <div className="lg:col-span-5 lg:flex lg:justify-end">
                         <p className="text-sm sm:text-[15px] text-ink-muted leading-[1.68] max-w-md">
-                            Leverage our hands-on software and AI engineering expertise to build custom digital platforms that streamline operations, automate manual work, and grow cleanly around your unique business goals.
+                            Practical software and AI engineering shaped around your current stage, whether you are validating a first product or modernizing systems your team runs every day.
                         </p>
                     </div>
                 </ScrollReveal>
 
                 <StaggerContainer stagger={0.1} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {TRACKS.map((track) => {
-                        const Icon = track.icon;
-                        return (
-                            <StaggerItem key={track.id} y={24}>
-                                <div className="h-full rounded-[24px] bg-[#F9FAF8] border border-line p-7 sm:p-9 lg:p-10 flex flex-col justify-between shadow-soft transition-colors hover:border-[#C9DBC0]">
-                                    <div>
-                                        <div className="w-12 h-12 rounded-full bg-[#9BB08E] text-white flex items-center justify-center mb-7">
-                                            <Icon className="w-5 h-5 stroke-[1.85]" aria-hidden="true" />
-                                        </div>
+                    {TRACKS.map((track) => (
+                        <StaggerItem key={track.id} y={24}>
+                            <div className="h-full rounded-[24px] bg-[#F9FAF8] border border-line p-7 sm:p-9 lg:p-10 flex flex-col justify-between shadow-soft transition-colors hover:border-[#C9DBC0]">
+                                <div>
+                                    <p className="text-xs font-medium text-sage tracking-[0.04em] mb-3">
+                                        {track.label}
+                                    </p>
 
-                                        <h3 className="font-heading text-2xl sm:text-[1.75rem] font-medium tracking-[-0.025em] text-[#0D1410] mb-3">
-                                            {track.title}
-                                        </h3>
+                                    <h3 className="font-heading text-2xl sm:text-[1.75rem] font-medium tracking-[-0.025em] text-[#0D1410] mb-3">
+                                        {track.title}
+                                    </h3>
 
-                                        <p className="text-sm text-ink-muted leading-[1.65] mb-6 max-w-md">
-                                            {track.summary}
-                                        </p>
+                                    <p className="text-sm text-ink-muted leading-[1.65] mb-6 max-w-md">
+                                        {track.summary}
+                                    </p>
 
-                                        <ul className="space-y-3 mb-8">
-                                            {track.points.map((point) => (
-                                                <li
-                                                    key={point}
-                                                    className="flex items-start gap-2.5 text-sm text-ink-secondary leading-[1.55]"
+                                    <ul className="space-y-3 mb-8">
+                                        {track.points.map((point) => (
+                                            <li
+                                                key={point}
+                                                className="flex items-start gap-2.5 text-sm text-ink-secondary leading-[1.55]"
+                                            >
+                                                <span
+                                                    className="w-5 h-5 rounded-full bg-[#E6F0DF] text-forest inline-flex items-center justify-center shrink-0 mt-0.5"
+                                                    aria-hidden="true"
                                                 >
-                                                    <span
-                                                        className="w-5 h-5 rounded-full bg-[#E6F0DF] text-forest inline-flex items-center justify-center shrink-0 mt-0.5"
-                                                        aria-hidden="true"
-                                                    >
-                                                        <ChevronRight className="w-3.5 h-3.5 stroke-[2.2]" />
-                                                    </span>
-                                                    <span>{point}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-
-                                    <div>
-                                        <Link
-                                            href={track.href}
-                                            className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
-                                        >
-                                            Get in Touch
-                                        </Link>
-                                    </div>
+                                                    <ChevronRight className="w-3.5 h-3.5 stroke-[2.2]" />
+                                                </span>
+                                                <span>{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
-                            </StaggerItem>
-                        );
-                    })}
+
+                                <div>
+                                    <Link
+                                        href={track.href}
+                                        className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-xs sm:text-sm font-semibold transition-colors"
+                                    >
+                                        Get in Touch
+                                    </Link>
+                                </div>
+                            </div>
+                        </StaggerItem>
+                    ))}
                 </StaggerContainer>
             </div>
         </section>
