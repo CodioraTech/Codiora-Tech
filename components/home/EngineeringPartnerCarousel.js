@@ -7,6 +7,30 @@ import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 
 const PARTNER_SLIDES = [
     {
+        id: 'efficiency-without-compromise',
+        title: 'Efficiency Without Compromise',
+        image: '/images/why-partner/efficiency-without-compromise.webp',
+        imageAlt: 'Quality check badge graphic over a team meeting reviewing engineering documents and charts',
+        points: [
+            {
+                lead: 'Leverage modern technologies and efficient development practices to reduce unnecessary costs without lowering standards.',
+                strong: '',
+                tail: '',
+            },
+            {
+                lead: 'We deliver ',
+                strong:
+                    'reliable, scalable, and maintainable solutions that minimize technical debt and protect the long-term value of your investment.',
+                tail: '',
+            },
+            {
+                lead: 'Every build is carefully engineered for performance, security, and long-term reliability with zero shortcuts.',
+                strong: '',
+                tail: '',
+            },
+        ],
+    },
+    {
         id: 'software-development',
         title: 'Elevate Your Software Development',
         image: '/images/why-partner/elevate-software-development.webp',
@@ -75,31 +99,6 @@ const PARTNER_SLIDES = [
                 lead: 'Built on proven open-source stacks so your internal team can extend and scale without vendor lock-in.',
                 strong: '',
                 tail: '',
-            },
-        ],
-    },
-    {
-        id: 'efficiency-without-compromise',
-        title: 'Efficiency Without Compromise.',
-        subtitle:
-            'Achieve exceptional results through smarter engineering, efficient execution, and solutions built for long-term value.',
-        image: '/images/why-partner/efficiency-without-compromise.webp',
-        imageAlt: 'Quality check badge graphic over a team meeting reviewing engineering documents and charts',
-        points: [
-            {
-                lead: '',
-                strong: 'Smart Resource Optimization:',
-                tail: ' We leverage modern technologies and efficient development practices to reduce unnecessary costs while maintaining high standards.',
-            },
-            {
-                lead: '',
-                strong: 'Built for Long-Term Value:',
-                tail: ' We create reliable, scalable, and maintainable solutions that minimize technical debt and maximize your investment.',
-            },
-            {
-                lead: '',
-                strong: 'Quality Without Shortcuts:',
-                tail: ' Every solution is carefully engineered with a focus on performance, security, and long-term reliability.',
             },
         ],
     },
@@ -265,16 +264,9 @@ export default function EngineeringPartnerCarousel() {
                                     </div>
 
                                     <div className="flex-1 min-w-0 space-y-5">
-                                        <div className="space-y-2.5">
-                                            <h3 className="font-heading text-xl sm:text-[1.6rem] font-medium tracking-[-0.02em] text-[#0D1410]">
-                                                {slide.title}
-                                            </h3>
-                                            {slide.subtitle && (
-                                                <p className="text-sm sm:text-[15px] text-ink-muted leading-[1.62] max-w-2xl">
-                                                    {slide.subtitle}
-                                                </p>
-                                            )}
-                                        </div>
+                                        <h3 className="font-heading text-xl sm:text-[1.6rem] font-medium tracking-[-0.02em] text-[#0D1410]">
+                                            {slide.title}
+                                        </h3>
 
                                         <ul className="space-y-4">
                                             {slide.points.map((pt, i) => (
