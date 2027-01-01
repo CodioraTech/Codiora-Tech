@@ -35,8 +35,8 @@ const EVALUATION_PATHS = [
         icon: Eye,
         title: 'Inspect Our Work Showcase',
         desc: 'Review real interface architectures, full-stack systems, and applied AI concepts across web, mobile, and automation domains.',
-        href: '/portfolio',
-        cta: 'Explore Portfolio',
+        href: '/case-studies',
+        cta: 'Explore Case Studies',
     },
     {
         step: '02',
@@ -73,8 +73,8 @@ export default function Testimonials() {
                 breadcrumbs={[{ label: 'Testimonials', href: '/testimonials' }]}
                 actions={
                     <>
-                        <Button href="/portfolio" variant="primary" size="md" arrow>
-                            Explore Our Work
+                        <Button href="/case-studies" variant="primary" size="md" arrow>
+                            Explore Case Studies
                         </Button>
                         <Button
                             href={`mailto:${SITE_CONFIG.contact.email}?subject=Client%20Feedback%20for%20Codiora%20Tech`}

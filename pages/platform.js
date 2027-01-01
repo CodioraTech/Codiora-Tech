@@ -129,8 +129,8 @@ export default function Platform() {
                 breadcrumbs={[{ label: 'Platform Architecture', href: '/platform' }]}
                 actions={
                     <>
-                        <Button href="/portfolio" variant="primary" size="md" arrow>
-                            Explore Our Work
+                        <Button href="/case-studies" variant="primary" size="md" arrow>
+                            Explore Case Studies
                         </Button>
                         <Button href="/services/cloud-engineering" variant="secondary" size="md">
                             Cloud Engineering

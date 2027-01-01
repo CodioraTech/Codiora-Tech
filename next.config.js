@@ -41,17 +41,22 @@ const nextConfig = {
             },
             {
                 source: '/project',
-                destination: '/portfolio',
+                destination: '/case-studies',
                 permanent: true,
             },
             {
                 source: '/projects',
-                destination: '/portfolio',
+                destination: '/case-studies',
                 permanent: true,
             },
             {
-                source: '/case-studies',
-                destination: '/portfolio',
+                source: '/portfolio',
+                destination: '/case-studies',
+                permanent: true,
+            },
+            {
+                source: '/portfolio/:slug',
+                destination: '/case-studies/:slug',
                 permanent: true,
             },
             {
@@ -61,7 +66,7 @@ const nextConfig = {
             },
             {
                 source: '/work',
-                destination: '/portfolio',
+                destination: '/case-studies',
                 permanent: true,
             },
             {

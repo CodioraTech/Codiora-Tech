@@ -8,7 +8,7 @@ export default function ProjectCard({ project, priority = false }) {
 
     return (
         <Link
-            href={`/portfolio/${project.slug}`}
+            href={`/case-studies/${project.slug}`}
             className="group flex flex-col bg-white border border-line rounded-3xl overflow-hidden shadow-soft hover:border-forest/25 hover:shadow-card transition-all duration-300"
         >
             {/* Consistent 4:3 Visual Frame */}

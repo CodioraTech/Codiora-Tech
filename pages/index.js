@@ -97,22 +97,22 @@ const WHY_ITEMS = [
 const HOME_SERVICE_CARDS = {
     'software-development': {
         displayTitle: ['Software', 'Development'],
-        image: '/images/editorial/blog-custom-software.webp',
-        imageAlt: 'Engineer building custom software architecture on a studio workstation',
+        image: '/images/services/web-architecture.webp',
+        imageAlt: 'Software architecture diagram illustrating modular web services, API gateways, and database nodes',
         shortSummary:
             'Custom web applications, SaaS platforms, and clean API backends engineered for reliability and long-term scale.',
     },
     'ai-automation': {
         displayTitle: ['AI & Business', 'Automation'],
-        image: '/images/editorial/blog-ai-chatbots.webp',
-        imageAlt: 'Developer configuring intelligent AI automation workflows on a widescreen monitor',
+        image: '/images/services/ai.webp',
+        imageAlt: 'Connected neural network illustration representing applied AI and intelligent workflow automation',
         shortSummary:
             'Intelligent agents, document processing, and connected API workflows that remove repetitive operational bottlenecks.',
     },
     'devops-cloud': {
         displayTitle: ['DevOps & Cloud', 'Operations'],
-        image: '/images/editorial/blog-cloud-systems.jpg',
-        imageAlt: 'Modern cloud infrastructure corridor representing secure DevOps deployments',
+        image: '/images/services/devops.webp',
+        imageAlt: 'Modern cloud infrastructure server racks representing secure DevOps deployments and operations',
         shortSummary:
             'CI/CD automation, Docker containerization, monitoring, and hardened cloud deployments built for dependable uptime.',
     },
@@ -605,7 +605,7 @@ export default function Home() {
                                                             alt={cardCopy.imageAlt || service.title}
                                                             fill
                                                             sizes="(max-width: 768px) 100vw, 33vw"
-                                                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                                            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                                                         />
                                                     </div>
                                                 ) : (
@@ -648,7 +648,7 @@ export default function Home() {
                                 href="/services"
                                 className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
-                                View all
+                                Explore All Services
                             </Link>
                         </ScrollReveal>
                     </div>
@@ -766,7 +766,7 @@ export default function Home() {
                                 return (
                                     <StaggerItem key={project.slug} y={24}>
                                         <Link
-                                            href={`/portfolio/${project.slug}`}
+                                            href={`/case-studies/${project.slug}`}
                                             onMouseEnter={() => setActiveWorkIdx(idx)}
                                             onFocus={() => setActiveWorkIdx(idx)}
                                             className={`group relative rounded-[24px] transition-transform duration-300 block ${
@@ -810,12 +810,12 @@ export default function Home() {
                             })}
                         </StaggerContainer>
 
-                        <ScrollReveal y={16} delay={0.12} className="mt-10 sm:mt-12 text-center">
+                        <ScrollReveal y={16} delay={0.12} className="mt-10 sm:mt-12">
                             <Link
-                                href="/portfolio"
+                                href="/case-studies"
                                 className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
-                                View all
+                                Explore Case Studies
                             </Link>
                         </ScrollReveal>
                     </div>
@@ -927,12 +927,12 @@ export default function Home() {
                             })}
                         </StaggerContainer>
 
-                        <ScrollReveal y={16} delay={0.12} className="mt-10 sm:mt-12 text-center">
+                        <ScrollReveal y={16} delay={0.12} className="mt-10 sm:mt-12">
                             <Link
                                 href="/standards"
                                 className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
-                                View all
+                                Read All Reviews
                             </Link>
                         </ScrollReveal>
                     </div>
@@ -1001,12 +1001,12 @@ export default function Home() {
                             })}
                         </StaggerContainer>
 
-                        <ScrollReveal y={16} delay={0.12} className="mt-11 sm:mt-14 text-center">
+                        <ScrollReveal y={16} delay={0.12} className="mt-11 sm:mt-14">
                             <Link
                                 href="/blog"
                                 className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
-                                View all
+                                Browse All Insights
                             </Link>
                         </ScrollReveal>
                     </div>

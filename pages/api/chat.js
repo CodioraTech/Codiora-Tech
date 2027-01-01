@@ -216,13 +216,13 @@ VERIFIED CODIORA TECH KNOWLEDGE:
   - Databases: PostgreSQL, MongoDB, MySQL, Redis
   - AI: Large Language Models, AI API Integration, AI Agents, Machine Learning Integration, Intelligent Automation
   - Infrastructure: Docker, AWS, Vercel, Cloud Services
-- **Selected Showcases & Prototypes** ([/portfolio](/portfolio)):
-  - **MediBot AI** ([/portfolio/medibot-ai](/portfolio/medibot-ai)): Internal RAG-grounded health intake prototype.
-  - **Explorer Nature** ([/portfolio/explorer-nature](/portfolio/explorer-nature)): Travel discovery and booking web platform showcase.
-  - **AutoSupport** ([/portfolio/autosupport](/portfolio/autosupport)): Internal support triage and escalation assistant prototype.
-  - **NeonMarket** ([/portfolio/neonmarket](/portfolio/neonmarket)): Real-time marketplace interface architecture showcase.
-  - **SmartSync** ([/portfolio/smartsync](/portfolio/smartsync)): Connected device telemetry and MQTT ingestion architecture prototype.
-  - **Orbital Agency** ([/portfolio/orbital-agency](/portfolio/orbital-agency)): Interactive WebGL / Three.js frontend concept.
+- **Selected Case Studies & Showcases** ([/case-studies](/case-studies)):
+  - **MediBot AI** ([/case-studies/medibot-ai](/case-studies/medibot-ai)): Internal RAG-grounded health intake prototype.
+  - **Explorer Nature** ([/case-studies/explorer-nature](/case-studies/explorer-nature)): Travel discovery and booking web platform showcase.
+  - **AutoSupport** ([/case-studies/autosupport](/case-studies/autosupport)): Internal support triage and escalation assistant prototype.
+  - **NeonMarket** ([/case-studies/neonmarket](/case-studies/neonmarket)): Real-time marketplace interface architecture showcase.
+  - **SmartSync** ([/case-studies/smartsync](/case-studies/smartsync)): Connected device telemetry and MQTT ingestion architecture prototype.
+  - **Orbital Agency** ([/case-studies/orbital-agency](/case-studies/orbital-agency)): Interactive WebGL / Three.js frontend concept.
 - **Development Process** ([/process](/process)): Discovery → Planning → Design → Development → AI Integration → Quality Assurance → Deployment → Continuous Improvement.
 - **Other Pages**: [About Us](/about), [Insights](/blog), [Careers](/careers), [FAQ](/faq), [Contact](/contact).
 - **Direct Contact**:

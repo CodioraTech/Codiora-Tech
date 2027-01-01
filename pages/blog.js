@@ -404,7 +404,7 @@ export default function Insights() {
                                     : `No published articles in ${activeCategory} yet`
                             }
                             description="Try another keyword or explore all published guides across our 10 software, AI, and cloud categories."
-                            actionLabel="View All Insights"
+                            actionLabel="Browse All Insights"
                             onAction={() => {
                                 setActiveCategory('All');
                                 setSearchQuery('');

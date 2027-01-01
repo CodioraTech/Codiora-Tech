@@ -341,8 +341,8 @@ export default function ServicePage({ service, slug }) {
                         >
                             Discuss {service.shortTitle || service.title}
                         </Button>
-                        <Button href="/portfolio" variant="secondary" size="lg">
-                            View Selected Work
+                        <Button href="/case-studies" variant="secondary" size="lg">
+                            Explore Case Studies
                         </Button>
                     </>
                 }
@@ -549,7 +549,7 @@ export default function ServicePage({ service, slug }) {
                                     return (
                                         <StaggerItem key={project.slug} y={22}>
                                             <Link
-                                                href={`/portfolio/${project.slug}`}
+                                                href={`/case-studies/${project.slug}`}
                                                 onMouseEnter={() => setActiveWorkIdx(idx)}
                                                 onFocus={() => setActiveWorkIdx(idx)}
                                                 className={`group relative rounded-[24px] transition-transform duration-300 block h-full ${
@@ -597,12 +597,12 @@ export default function ServicePage({ service, slug }) {
                                 })}
                             </StaggerContainer>
 
-                            <ScrollReveal y={14} delay={0.1} className="mt-10 text-center">
+                            <ScrollReveal y={14} delay={0.1} className="mt-10">
                                 <Link
-                                    href="/portfolio"
+                                    href="/case-studies"
                                     className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                                 >
-                                    View all
+                                    Explore Case Studies
                                 </Link>
                             </ScrollReveal>
                         </div>

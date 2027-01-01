@@ -5,7 +5,7 @@ import Button from '@/components/ui/Button';
 
 const QUICK_ROUTES = [
     { label: 'Services', href: '/services' },
-    { label: 'Our Work', href: '/portfolio' },
+    { label: 'Case Studies', href: '/case-studies' },
     { label: 'Development Process', href: '/process' },
     { label: 'About Us', href: '/about' },
     { label: 'Insights', href: '/blog' },

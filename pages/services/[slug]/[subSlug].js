@@ -158,7 +158,7 @@ export default function SubServicePage({ service, subService, slug }) {
                             {relatedShowcases.map((project) => (
                                 <Link
                                     key={project.slug}
-                                    href={`/portfolio/${project.slug}`}
+                                    href={`/case-studies/${project.slug}`}
                                     className="group rounded-[22px] overflow-hidden bg-[#F9FAF8] border border-line hover:bg-white hover:border-forest/25 hover:shadow-card transition-all flex flex-col"
                                 >
                                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">

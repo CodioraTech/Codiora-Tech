@@ -184,7 +184,7 @@ export default function Navbar() {
                                                                 onClick={() => setServicesOpen(false)}
                                                                 className="text-xs font-semibold text-forest hover:text-sage inline-flex items-center gap-1.5 transition-colors"
                                                             >
-                                                                <span>View all services &amp; capabilities</span>
+                                                                <span>Explore all services &amp; capabilities</span>
                                                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                                                             </Link>
                                                             <Link
@@ -233,7 +233,7 @@ export default function Navbar() {
                             size="md"
                             className="px-5 py-2.5 text-[14px]"
                         >
-                            Get Started
+                            Contact Us
                         </Button>
                     </div>
 
@@ -358,7 +358,7 @@ export default function Navbar() {
                                                                         onClick={() => setMobileOpen(false)}
                                                                         className="block px-3 py-2.5 rounded-xl text-xs font-semibold text-forest hover:bg-canvas transition-colors"
                                                                     >
-                                                                        View all services →
+                                                                        Explore all services →
                                                                     </Link>
                                                                 </div>
                                                             </motion.div>
@@ -418,7 +418,7 @@ export default function Navbar() {
                                     onClick={() => setMobileOpen(false)}
                                     className="w-full"
                                 >
-                                    Start a Project
+                                    Contact Us
                                 </Button>
                             </div>
                         </motion.div>

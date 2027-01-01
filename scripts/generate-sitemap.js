@@ -22,7 +22,7 @@ async function generate() {
         { loc: '/', priority: '1.0', changefreq: 'weekly' },
         { loc: '/about', priority: '0.8', changefreq: 'monthly' },
         { loc: '/services', priority: '0.9', changefreq: 'weekly' },
-        { loc: '/portfolio', priority: '0.9', changefreq: 'weekly' },
+        { loc: '/case-studies', priority: '0.9', changefreq: 'weekly' },
         { loc: '/contact', priority: '0.9', changefreq: 'monthly' },
         { loc: '/process', priority: '0.8', changefreq: 'monthly' },
         { loc: '/platform', priority: '0.7', changefreq: 'monthly' },
@@ -69,7 +69,7 @@ async function generate() {
     });
 
     const portfolioRoutes = portfolioProjects.map((project) => ({
-        loc: `/portfolio/${project.slug}`,
+        loc: `/case-studies/${project.slug}`,
         priority: '0.8',
         changefreq: 'monthly',
         image: project.image

@@ -16,7 +16,7 @@ const SITEMAP_SECTIONS = [
         links: [
             { label: 'Home', href: '/' },
             { label: 'Services Overview', href: '/services' },
-            { label: 'Our Work', href: '/portfolio' },
+            { label: 'Case Studies', href: '/case-studies' },
             { label: 'About Codiora Tech', href: '/about' },
             { label: 'Development Process', href: '/process' },
             { label: 'Insights', href: '/blog' },
@@ -147,7 +147,7 @@ export default function Sitemap() {
                         <div className="lg:col-span-6 bg-white border border-line rounded-[24px] p-6 sm:p-8 shadow-soft">
                             <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-line">
                                 <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410]">
-                                    Portfolio &amp; Case Studies
+                                    Case Studies
                                 </h3>
                                 <span className="px-2.5 py-0.5 rounded-full bg-[#EEF4E9] text-forest text-xs font-semibold">
                                     {portfolioProjects.length}
@@ -157,7 +157,7 @@ export default function Sitemap() {
                                 {portfolioProjects.map((project) => (
                                     <li key={project.slug}>
                                         <Link
-                                            href={`/portfolio/${project.slug}`}
+                                            href={`/case-studies/${project.slug}`}
                                             className="group inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-forest transition-colors"
                                         >
                                             <span>{project.title}</span>

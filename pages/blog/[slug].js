@@ -391,7 +391,7 @@ export default function InsightArticle({ post, related = [], slug }) {
                                         {post.relatedPortfolio.map((proj) => (
                                             <Link
                                                 key={proj.slug}
-                                                href={`/portfolio/${proj.slug}`}
+                                                href={`/case-studies/${proj.slug}`}
                                                 className="group bg-white border border-line rounded-2xl p-4 hover:border-forest/30 hover:shadow-soft transition-all flex items-center justify-between gap-3"
                                             >
                                                 <div className="min-w-0">

@@ -9,8 +9,8 @@ const KEY_PAGES = [
     { path: '/services/ai-engineering', titleExpected: 'AI Engineering' },
     { path: '/services/ai-automation', titleExpected: 'AI Automation' },
     { path: '/services/cloud-engineering', titleExpected: 'Cloud Engineering' },
-    { path: '/portfolio', titleExpected: 'Case Studies' },
-    { path: '/portfolio/neonmarket', titleExpected: 'NeonMarket' },
+    { path: '/case-studies', titleExpected: 'Case Studies' },
+    { path: '/case-studies/neonmarket', titleExpected: 'NeonMarket' },
     { path: '/process', titleExpected: 'Development Process' },
     { path: '/why-us', titleExpected: 'Why Codiora Tech' },
     { path: '/standards', titleExpected: 'Standards' },
@@ -70,6 +70,8 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
     test('Desktop Services link opens dropdown on hover and navigates directly to /services on click', async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 800 });
         await page.goto('/');
+        await expect(page.locator('header nav a[href="/contact"]')).toHaveCount(0);
+        await expect(page.locator('header a[href="/contact"]:has-text("Contact Us")')).toBeVisible();
         const servicesLink = page.locator('header nav a[aria-controls="desktop-services-menu"]');
         await servicesLink.hover();
 
@@ -86,15 +88,15 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
     test('Homepage displays requested 3 service cards and 3 blog cards in exact order', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
-        const marquee = page.locator('section[aria-label="Core engineering delivery models"]');
+        const marquee = page.locator('section[aria-label="Core engineering capabilities"]');
         await expect(marquee).toContainText('Custom Software Engineering');
         await expect(marquee).toContainText('Applied AI & Automation');
         await expect(marquee).toContainText('Cloud & Security Architecture');
         await expect(marquee).toContainText('Full Code & IP Ownership');
-        await expect(marquee).toContainText('End-to-end Solution Development');
-        await expect(marquee).toContainText('Remote DevOps Team');
-        await expect(marquee).toContainText('Resource Augmentation');
-        await expect(marquee).toContainText('Managed Services');
+        await expect(marquee).not.toContainText('End-to-end Solution Development');
+        await expect(marquee).not.toContainText('Remote DevOps Team');
+        await expect(marquee).not.toContainText('Resource Augmentation');
+        await expect(marquee).not.toContainText('Managed Services');
         await expect(marquee.locator('a')).toHaveCount(0);
 
         const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
@@ -102,6 +104,10 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(servicesSection.locator('a[href="/services/ai-automation"]')).toBeVisible();
         await expect(servicesSection.locator('a[href="/services/devops-cloud"]')).toBeVisible();
         await expect(servicesSection.locator('a[href="/services/ai-engineering"]')).toHaveCount(0);
+        await expect(servicesSection.locator('img[src*="web-architecture.webp"]')).toBeVisible();
+        await expect(servicesSection.locator('img[src*="ai.webp"]')).toBeVisible();
+        await expect(servicesSection.locator('img[src*="devops.webp"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services"]:has-text("Explore All Services")')).toBeVisible();
 
         const blogSection = page.locator('section:has(h2:has-text("Insights & Updates"))');
         await expect(blogSection.locator('a[href="/blog/ai-business-automation-guide"]')).toBeVisible();
@@ -121,12 +127,12 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('button[aria-label="Scroll back to top"]')).toBeVisible();
         await page.locator('button[aria-label="Next slide"]').click();
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 2"]')).toHaveAttribute('aria-selected', 'true');
-        await page.waitForTimeout(850);
+        await page.waitForTimeout(1200);
         await page.locator('button[aria-label="Next slide"]').click();
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 3"]')).toHaveAttribute('aria-selected', 'true');
-        await page.waitForTimeout(850);
+        await page.waitForTimeout(1200);
         await page.locator('button[aria-label="Next slide"]').click();
-        await page.waitForTimeout(900);
+        await page.waitForTimeout(1200);
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 1"]')).toHaveAttribute('aria-selected', 'true');
         await expect(page.locator('button[aria-label="Scroll back to top"]')).toBeVisible();
     });
@@ -141,24 +147,27 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
         const drawer = page.locator('#mobile-navigation-drawer');
         await expect(drawer).toBeVisible();
-        await expect(drawer.locator('a[href="/portfolio"]')).toBeVisible();
+        await expect(drawer.locator('a[href="/case-studies"]')).toBeVisible();
 
         const closeBtn = drawer.locator('button[aria-label="Close navigation menu"]');
         await closeBtn.click();
         await expect(drawer).not.toBeVisible();
     });
 
-    test('Portfolio filtering and case study navigation work', async ({ page }) => {
-        await page.goto('/portfolio');
+    test('Case Studies filtering and detail navigation work', async ({ page }) => {
+        await page.goto('/case-studies');
         await page.locator('button[role="tab"]:has-text("AI Engineering")').click();
-        const cardLink = page.locator('main a[href="/portfolio/medibot-ai"]:has-text("Learn more about this case study")');
+        const cardLink = page.locator('main a[href="/case-studies/medibot-ai"]:has-text("Learn more about this case study")');
         await expect(cardLink).toBeVisible();
         await cardLink.click();
-        await expect(page).toHaveURL(/\/portfolio\/medibot-ai$/);
+        await expect(page).toHaveURL(/\/case-studies\/medibot-ai$/);
         await expect(page.locator('h1')).toContainText('MediBot AI');
+        await expect(page.locator('h2:has-text("System Architecture Breakdown")')).toBeVisible();
+        await expect(page.locator('h2:has-text("Engineering Deliverables")')).toBeVisible();
+        await expect(page.locator('h2:has-text("Quality, Accessibility & Security")')).toBeVisible();
     });
 
-    test('All newly added portfolio showcases render HTTP 200 with zero runtime errors', async ({ page }) => {
+    test('All newly added case study showcases render HTTP 200 with zero runtime errors', async ({ page }) => {
         const newSlugs = [
             'fots-furniture',
             'keyly-real-estate',
@@ -174,7 +183,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         page.on('pageerror', (err) => pageErrors.push(err.message));
 
         for (const slug of newSlugs) {
-            const res = await page.goto(`/portfolio/${slug}`, { waitUntil: 'domcontentloaded' });
+            const res = await page.goto(`/case-studies/${slug}`, { waitUntil: 'domcontentloaded' });
             expect(res.status()).toBe(200);
             await expect(page.locator('h1')).toHaveCount(1);
             await expect(page.locator('main img').first()).toBeVisible();
@@ -215,8 +224,8 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
 
         const searchInput = page.locator('input[type="search"]');
         await searchInput.fill('zzznonexistentquery');
-        await expect(page.locator('button:has-text("View All Insights")')).toBeVisible();
-        await page.locator('button:has-text("View All Insights")').click();
+        await expect(page.locator('button:has-text("Browse All Insights")')).toBeVisible();
+        await page.locator('button:has-text("Browse All Insights")').click();
         await expect(page.locator('a[href="/blog/ai-business-automation-guide"]').first()).toBeVisible();
     });
 
@@ -297,17 +306,20 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('a:has-text("Apply for January")')).toHaveCount(0);
     });
 
-    test('Homepage Our Standards shows 5 stars, client review portraits, InstaVision AI showcase, and View all navigates to /standards', async ({ page }) => {
+    test('Homepage Our Standards shows 5 stars, client review portraits, InstaVision AI showcase, and Read All Reviews navigates to /standards', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-        await expect(page.locator('main a[href="/portfolio/instavision-ai"]')).toBeVisible();
-        await expect(page.locator('main a[href="/portfolio/freud-ai-wellness"]')).toHaveCount(0);
+        await expect(page.locator('main a[href="/case-studies/instavision-ai"]')).toBeVisible();
+        await expect(page.locator('main a[href="/case-studies/freud-ai-wellness"]')).toHaveCount(0);
 
         const starGroups = page.locator('[aria-label="5 out of 5 client rating"]');
         await expect(starGroups).toHaveCount(3);
         await expect(starGroups.first().locator('svg')).toHaveCount(5);
 
-        const viewStandards = page.locator('main a[href="/standards"]:has-text("View all")');
+        await expect(page.locator('main a[href="/case-studies"]:has-text("Explore Case Studies")')).toBeVisible();
+        await expect(page.locator('main a[href="/blog"]:has-text("Browse All Insights")')).toBeVisible();
+
+        const viewStandards = page.locator('main a[href="/standards"]:has-text("Read All Reviews")');
         await expect(viewStandards).toBeVisible();
         await viewStandards.click();
         await expect(page).toHaveURL(/\/standards$/);
@@ -335,7 +347,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             expect(res.status()).toBe(200);
             const showcaseSection = page.locator('[data-testid="related-showcases"]');
             await expect(showcaseSection).toBeVisible();
-            const cards = showcaseSection.locator('a[href^="/portfolio/"]');
+            const cards = showcaseSection.locator('a[href^="/case-studies/"]');
             await expect(cards).toHaveCount(3);
             await expect(showcaseSection.locator('img')).toHaveCount(3);
         }
@@ -539,7 +551,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             '/',
             '/services',
             '/services/ai-engineering',
-            '/portfolio',
+            '/case-studies',
             '/process',
             '/internship',
             '/blog/advanced-rag',

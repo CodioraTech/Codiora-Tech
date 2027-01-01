@@ -183,8 +183,8 @@ export default function Services() {
                 description="Tell us what you are building and we will help map a clear, realistic engineering plan."
                 primaryLabel="Discuss Your Project"
                 primaryHref="/contact"
-                secondaryLabel="View Our Work"
-                secondaryHref="/portfolio"
+                secondaryLabel="Explore Case Studies"
+                secondaryHref="/case-studies"
             />
         </>
     );

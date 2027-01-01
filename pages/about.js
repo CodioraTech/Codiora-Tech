@@ -322,8 +322,8 @@ export default function About() {
                 description="Let's discuss your product goals, technical challenges, and how we can help move them forward."
                 primaryLabel="Get in Touch"
                 primaryHref="/contact"
-                secondaryLabel="Explore Our Work"
-                secondaryHref="/portfolio"
+                secondaryLabel="Explore Case Studies"
+                secondaryHref="/case-studies"
             />
         </>
     );
