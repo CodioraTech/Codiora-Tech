@@ -81,8 +81,8 @@ const PARTNER_SLIDES = [
     {
         id: 'cloud-security',
         title: 'Built for Security, Scale & Full Ownership',
-        image: '/images/editorial/blog-cloud-systems.jpg',
-        imageAlt: 'Modern cloud infrastructure aisle representing secure, resilient server deployments',
+        image: '/images/why-partner/security-scale-ownership-v2.webp',
+        imageAlt: 'Engineering leader shaking hands with a client across a clean office desk',
         points: [
             {
                 lead: 'Reproducible Docker builds, CI/CD automation, and hardened API boundaries included as standard practice.',
