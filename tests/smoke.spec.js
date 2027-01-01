@@ -99,6 +99,16 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         ).toBeVisible();
         await expect(blogSection.locator('a[href="/blog/erp-pos-inventory-management-guide"]')).toBeVisible();
         await expect(blogSection.locator('a[href="/blog/custom-software-vs-off-the-shelf"]')).toHaveCount(0);
+
+        await expect(
+            page.locator('h2:has-text("From Startups to Enterprises: Your Trusted Software Partner")')
+        ).toBeVisible();
+        await expect(
+            page.locator('h2:has-text("Choose Codiora Tech as your")')
+        ).toBeVisible();
+        await expect(page.locator('h3:has-text("Elevate Your Software Development")')).toBeVisible();
+        await page.locator('button[aria-label="Next slide"]').click();
+        await expect(page.locator('h3:has-text("Accelerate with Applied AI & Automation")')).toBeVisible();
     });
 
     test('Mobile navigation drawer opens and closes cleanly', async ({ page }) => {

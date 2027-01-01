@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import SEO from '@/components/SEO';
 import TrustCapabilityStrip from '@/components/home/TrustCapabilityStrip';
+import StartupsEnterprisesSection from '@/components/home/StartupsEnterprisesSection';
+import EngineeringPartnerCarousel from '@/components/home/EngineeringPartnerCarousel';
 import CtaSection from '@/components/ui/CtaSection';
 import {
     AnimatedCounter,
@@ -800,6 +802,16 @@ export default function Home() {
                         </ScrollReveal>
                     </div>
                 </section>
+
+                {/* ============================================================
+                    6B. STARTUPS TO ENTERPRISES PARTNER BANNER
+                ============================================================ */}
+                <StartupsEnterprisesSection />
+
+                {/* ============================================================
+                    6C. CHOOSE CODIORA TECH PARTNER CAROUSEL
+                ============================================================ */}
+                <EngineeringPartnerCarousel />
 
                 {/* ============================================================
                     7. OUR STANDARDS — STAGGERED SCROLL REVEAL + ANIMATED RIM
