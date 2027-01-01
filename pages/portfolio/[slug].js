@@ -1,8 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, Layers, Wrench } from 'lucide-react';
+import {
+    ArrowLeft,
+    ArrowRight,
+    CheckCircle2,
+    Cpu,
+    Layers,
+    Lightbulb,
+    Search,
+    ShieldCheck,
+    Wrench,
+} from 'lucide-react';
 import SEO from '@/components/SEO';
-import PageHeader from '@/components/ui/PageHeader';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import TechBadge from '@/components/ui/TechBadge';
 import ProjectCard from '@/components/ui/ProjectCard';
 import Button from '@/components/ui/Button';
@@ -31,13 +41,26 @@ export async function getStaticProps({ params }) {
     };
 }
 
-export default function ProjectDetailPage({ project, related = [], slug }) {
+function splitToBullets(text) {
+    if (!text || typeof text !== 'string') return [];
+    return text
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 10);
+}
+
+export default function CaseStudyDetailPage({ project, related = [], slug }) {
     if (!project) return null;
 
     const breadcrumbs = [
-        { label: 'Our Work', href: '/portfolio' },
+        { label: 'Case Studies', href: '/portfolio' },
         { label: project.title, href: `/portfolio/${slug}` },
     ];
+
+    const painPoints = splitToBullets(project.challenges);
+    const solutionPoints = (project.features || []).slice(0, 6);
+    const secondaryShot = project.gallery?.[0] || null;
+    const extraGallery = (project.gallery || []).slice(1);
 
     return (
         <>
@@ -49,136 +72,265 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
                 breadcrumbs={breadcrumbs}
             />
 
-            <PageHeader
-                eyebrow={`${project.category} · ${project.projectType}`}
-                title={project.title}
-                description={project.tagline}
-                breadcrumbs={breadcrumbs}
-                meta={
-                    <>
-                        <TechBadge variant="lime">{project.projectType}</TechBadge>
-                        <TechBadge variant="white">{project.category}</TechBadge>
-                    </>
-                }
-                actions={
-                    <>
+            {/* Clean Editorial Case Study Hero (Matching Reference Structure in Codiora Palette) */}
+            <section className="pt-28 sm:pt-36 pb-12 sm:pb-16 px-5 sm:px-6 lg:px-8 bg-white">
+                <div className="max-w-5xl mx-auto">
+                    <div className="mb-6">
+                        <Breadcrumbs items={breadcrumbs} />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 mb-5">
+                        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EEF4E9] border border-[#D4E3CC] text-xs font-medium text-forest">
+                            {project.category}
+                        </span>
+                        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F9FAF8] border border-line text-xs font-medium text-ink-muted">
+                            {project.projectType}
+                        </span>
+                    </div>
+
+                    <h1 className="font-heading text-[2.25rem] sm:text-[3.1rem] lg:text-[3.65rem] font-medium tracking-[-0.03em] leading-[1.08] text-[#0D1410] max-w-4xl">
+                        {project.title}
+                    </h1>
+
+                    <p className="mt-5 text-base sm:text-[17px] text-ink-secondary leading-[1.7] max-w-3xl">
+                        {project.tagline}
+                    </p>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-3.5">
                         <Button href="/contact" variant="primary" size="md" arrow>
                             Build Something Similar
                         </Button>
                         <Link
                             href="/portfolio"
-                            className="inline-flex items-center gap-2 text-sm font-semibold text-ink-muted hover:text-forest transition-colors px-3 py-2"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F9FAF8] hover:bg-[#EEF4E9] border border-line text-sm font-medium text-forest transition-colors"
                         >
                             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                            <span>All Work</span>
+                            <span>All Case Studies</span>
                         </Link>
-                    </>
-                }
-            />
+                    </div>
+                </div>
+            </section>
 
-            {/* Main Visual & Overview */}
-            <section className="py-14 sm:py-20 px-5 sm:px-6 lg:px-8 bg-canvas">
-                <div className="max-w-6xl mx-auto space-y-14">
-                    {/* Screenshot Showcase */}
-                    <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full rounded-[2rem] overflow-hidden border border-line bg-surface-muted shadow-card">
+            {/* Full-Width Case Study Visual */}
+            <section className="pb-14 sm:pb-20 px-5 sm:px-6 lg:px-8 bg-white">
+                <div className="max-w-5xl mx-auto">
+                    <div className="relative aspect-[16/10] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card">
                         <Image
                             src={project.image}
                             alt={`${project.title}: ${project.tagline}`}
                             fill
                             priority
-                            sizes="(max-width: 1200px) 100vw, 1152px"
+                            sizes="(max-width: 1024px) 100vw, 1024px"
                             className={`object-cover ${
                                 project.imagePosition === 'center' ? 'object-center' : 'object-top'
                             }`}
                         />
                     </div>
+                </div>
+            </section>
 
-                    {/* Overview + Tech Stack Sidebar */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                        <div className="lg:col-span-8 bg-white border border-line rounded-3xl p-7 sm:p-10 shadow-soft space-y-6">
-                            <div>
-                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-                                    Project Overview
-                                </span>
-                                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2 mb-3">
-                                    Context &amp; Scope
-                                </h2>
-                                <p className="text-base text-ink-secondary leading-relaxed">
-                                    {project.overview}
-                                </p>
-                            </div>
+            {/* Structured Editorial Narrative */}
+            <section className="py-12 sm:py-16 px-5 sm:px-6 lg:px-8 bg-white border-t border-line/70">
+                <div className="max-w-5xl mx-auto space-y-14 sm:space-y-16">
+                    {/* 01. Background & Problem Statement */}
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-xl bg-[#EEF4E9] border border-[#D4E3CC] text-forest inline-flex items-center justify-center shrink-0">
+                                <Lightbulb className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
+                            </span>
+                            <h2 className="font-heading text-2xl sm:text-[1.9rem] font-medium tracking-[-0.025em] text-[#0D1410]">
+                                Background and Problem Statement
+                            </h2>
+                        </div>
+                        <p className="text-[15.5px] sm:text-base text-ink-secondary leading-[1.78] max-w-4xl">
+                            {project.overview}
+                        </p>
+                        {project.objective && (
+                            <p className="text-[15px] text-ink-muted leading-[1.74] max-w-4xl">
+                                {project.objective}
+                            </p>
+                        )}
+                    </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-line">
-                                <div>
-                                    <h3 className="font-heading text-lg font-bold text-forest mb-2">
-                                        Problem &amp; Objective
-                                    </h3>
-                                    <p className="text-sm text-ink-muted leading-relaxed">
-                                        {project.objective}
-                                    </p>
-                                </div>
-                                <div>
-                                    <h3 className="font-heading text-lg font-bold text-forest mb-2">
-                                        Engineered Solution
-                                    </h3>
-                                    <p className="text-sm text-ink-muted leading-relaxed">
-                                        {project.solution}
-                                    </p>
-                                </div>
-                            </div>
+                    {/* 02. Soft-Sage Callout Panel: Key Pain Points & Constraints */}
+                    <div className="rounded-[26px] bg-gradient-to-br from-[#F2F7EE] via-[#F7FAF5] to-[#ECF3E7] border border-[#DCE7D4] p-7 sm:p-10 space-y-5">
+                        <div className="flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-xl bg-white border border-[#D4E3CC] text-forest inline-flex items-center justify-center shrink-0">
+                                <Search className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
+                            </span>
+                            <h2 className="font-heading text-xl sm:text-[1.65rem] font-medium tracking-[-0.02em] text-[#0D1410]">
+                                Key Engineering Constraints
+                            </h2>
                         </div>
 
-                        <div className="lg:col-span-4 space-y-6">
-                            <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
-                                <h2 className="font-heading text-base font-bold text-forest mb-4">
-                                    Technology Stack
-                                </h2>
-                                <div className="flex flex-wrap gap-2">
-                                    {project.technologies.map((tech) => (
-                                        <TechBadge key={tech} variant="light">
-                                            {tech}
-                                        </TechBadge>
-                                    ))}
-                                </div>
+                        <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                            Before designing the implementation, the following technical requirements shaped our architecture:
+                        </p>
+
+                        <ul className="space-y-3">
+                            {(painPoints.length > 0 ? painPoints : [project.challenges]).map((item, i) => (
+                                <li
+                                    key={i}
+                                    className="flex items-start gap-3 text-sm sm:text-[15px] text-forest leading-[1.62]"
+                                >
+                                    <span
+                                        className="w-1.5 h-1.5 rounded-full bg-sage shrink-0 mt-2.5"
+                                        aria-hidden="true"
+                                    />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* 03. Our Approach & Solution (2-Column Split) */}
+                    <div className="space-y-6">
+                        <div className="flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-xl bg-[#EEF4E9] border border-[#D4E3CC] text-forest inline-flex items-center justify-center shrink-0">
+                                <ShieldCheck className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
+                            </span>
+                            <h2 className="font-heading text-2xl sm:text-[1.9rem] font-medium tracking-[-0.025em] text-[#0D1410]">
+                                Our Approach &amp; Solution
+                            </h2>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                            <div className="lg:col-span-7 space-y-5">
+                                <p className="text-[15.5px] text-ink-secondary leading-[1.75]">
+                                    {project.solution}
+                                </p>
+
+                                {solutionPoints.length > 0 && (
+                                    <div className="space-y-3 pt-1">
+                                        <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.08em] text-sage">
+                                            Key Capabilities Implemented
+                                        </h3>
+                                        <ul className="space-y-2.5">
+                                            {solutionPoints.map((feature) => (
+                                                <li
+                                                    key={feature}
+                                                    className="flex items-start gap-2.5 text-sm sm:text-[15px] text-[#0D1410] leading-[1.6]"
+                                                >
+                                                    <CheckCircle2
+                                                        className="w-4 h-4 text-sage shrink-0 mt-1"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>{feature}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
                             </div>
 
-                            <div className="bg-sage-subtle border border-sage-light rounded-3xl p-6">
-                                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-sage mb-1.5">
-                                    Product Domain
-                                </p>
-                                <p className="font-heading text-base font-bold text-forest mb-2">
-                                    {project.projectType}
-                                </p>
-                                <p className="text-xs text-ink-muted leading-relaxed">
-                                    Designed and engineered by Codiora Tech with modular architecture, responsive interfaces, and production-ready engineering standards.
-                                </p>
+                            <div className="lg:col-span-5 space-y-5">
+                                {secondaryShot ? (
+                                    <figure className="rounded-[22px] overflow-hidden border border-line bg-surface-muted shadow-soft">
+                                        <div className="relative aspect-[4/3] w-full">
+                                            <Image
+                                                src={secondaryShot.src}
+                                                alt={secondaryShot.alt}
+                                                fill
+                                                sizes="(max-width: 1024px) 100vw, 400px"
+                                                className="object-cover object-top"
+                                            />
+                                        </div>
+                                        {secondaryShot.caption && (
+                                            <figcaption className="px-4 py-3 text-xs text-ink-muted bg-[#FAFBF8] border-t border-line">
+                                                {secondaryShot.caption}
+                                            </figcaption>
+                                        )}
+                                    </figure>
+                                ) : (
+                                    <div className="rounded-[22px] bg-[#FAFBF8] border border-line p-6 sm:p-7 space-y-4">
+                                        <h3 className="font-heading text-base font-medium text-[#0D1410]">
+                                            Engagement Snapshot
+                                        </h3>
+                                        <dl className="space-y-3 text-sm">
+                                            <div className="flex items-center justify-between gap-4 pb-2.5 border-b border-line/80">
+                                                <dt className="text-ink-muted">Discipline</dt>
+                                                <dd className="font-medium text-[#0D1410] text-right">{project.category}</dd>
+                                            </div>
+                                            <div className="flex items-center justify-between gap-4 pb-2.5 border-b border-line/80">
+                                                <dt className="text-ink-muted">Domain</dt>
+                                                <dd className="font-medium text-[#0D1410] text-right">{project.projectType}</dd>
+                                            </div>
+                                            <div className="flex items-center justify-between gap-4 pb-2.5 border-b border-line/80">
+                                                <dt className="text-ink-muted">Ownership</dt>
+                                                <dd className="font-medium text-[#0D1410] text-right">Full Code &amp; IP</dd>
+                                            </div>
+                                            <div className="flex items-center justify-between gap-4">
+                                                <dt className="text-ink-muted">Delivery</dt>
+                                                <dd className="font-medium text-[#0D1410] text-right">Direct Engineers</dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
 
-                    {/* Additional Interface Views Gallery */}
-                    {project.gallery && project.gallery.length > 0 && (
-                        <div className="space-y-6">
-                            <div>
-                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-                                    Interface Walkthrough
-                                </span>
-                                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2">
-                                    Additional Screens &amp; Layout Detail
-                                </h2>
+                    {/* 04. Architecture, Implementation & Tech Stack */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                        <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-7">
+                            <div className="w-10 h-10 rounded-xl bg-white border border-line text-forest flex items-center justify-center mb-4">
+                                <Layers className="w-5 h-5" aria-hidden="true" />
                             </div>
+                            <h3 className="font-heading text-lg font-medium text-[#0D1410] mb-2">
+                                Technical Architecture
+                            </h3>
+                            <p className="text-sm text-ink-muted leading-relaxed">
+                                {project.architecture}
+                            </p>
+                        </div>
+
+                        <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-7">
+                            <div className="w-10 h-10 rounded-xl bg-white border border-line text-forest flex items-center justify-center mb-4">
+                                <Wrench className="w-5 h-5" aria-hidden="true" />
+                            </div>
+                            <h3 className="font-heading text-lg font-medium text-[#0D1410] mb-2">
+                                Implementation Detail
+                            </h3>
+                            <p className="text-sm text-ink-muted leading-relaxed">
+                                {project.implementation}
+                            </p>
+                        </div>
+
+                        <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-7">
+                            <div className="w-10 h-10 rounded-xl bg-white border border-line text-forest flex items-center justify-center mb-4">
+                                <Cpu className="w-5 h-5" aria-hidden="true" />
+                            </div>
+                            <h3 className="font-heading text-lg font-medium text-[#0D1410] mb-3">
+                                Core Stack
+                            </h3>
+                            <div className="flex flex-wrap gap-2">
+                                {project.technologies.map((tech) => (
+                                    <TechBadge key={tech} variant="white">
+                                        {tech}
+                                    </TechBadge>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Additional Interface Walkthrough Views */}
+                    {extraGallery.length > 0 && (
+                        <div className="space-y-6 pt-2">
+                            <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                Additional Interface Views
+                            </h2>
                             <div className="grid grid-cols-1 gap-6">
-                                {project.gallery.map((shot) => (
+                                {extraGallery.map((shot) => (
                                     <figure
                                         key={shot.src}
-                                        className="bg-white border border-line rounded-[2rem] overflow-hidden shadow-soft"
+                                        className="bg-white border border-line rounded-[24px] overflow-hidden shadow-soft"
                                     >
-                                        <div className="relative aspect-[4/3] w-full bg-surface-muted">
+                                        <div className="relative aspect-[16/10] w-full bg-surface-muted">
                                             <Image
                                                 src={shot.src}
                                                 alt={shot.alt}
                                                 fill
-                                                sizes="(max-width: 1200px) 100vw, 1152px"
+                                                sizes="(max-width: 1024px) 100vw, 1024px"
                                                 className="object-cover object-top"
                                             />
                                         </div>
@@ -193,79 +345,14 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
                         </div>
                     )}
 
-                    {/* Key Features */}
-                    <div className="bg-white border border-line rounded-3xl p-7 sm:p-10 shadow-soft">
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-                            Capabilities Built
-                        </span>
-                        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest mt-2 mb-6">
-                            Key features
-                        </h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            {project.features.map((feature) => (
-                                <div
-                                    key={feature}
-                                    className="flex items-start gap-3 p-4 rounded-2xl bg-canvas border border-line"
-                                >
-                                    <CheckCircle2
-                                        className="w-4 h-4 text-sage shrink-0 mt-0.5"
-                                        aria-hidden="true"
-                                    />
-                                    <span className="text-sm text-forest leading-relaxed">
-                                        {feature}
-                                    </span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Technical Architecture, Challenges, Implementation */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
-                            <div className="w-10 h-10 rounded-2xl bg-lime-soft border border-lime-border text-forest flex items-center justify-center mb-5">
-                                <Layers className="w-5 h-5" aria-hidden="true" />
-                            </div>
-                            <h3 className="font-heading text-lg font-bold text-forest mb-2.5">
-                                Technical Architecture
-                            </h3>
-                            <p className="text-sm text-ink-muted leading-relaxed">
-                                {project.architecture}
-                            </p>
-                        </div>
-
-                        <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
-                            <div className="w-10 h-10 rounded-2xl bg-surface-muted border border-line text-forest flex items-center justify-center mb-5">
-                                <Cpu className="w-5 h-5" aria-hidden="true" />
-                            </div>
-                            <h3 className="font-heading text-lg font-bold text-forest mb-2.5">
-                                Development Challenges
-                            </h3>
-                            <p className="text-sm text-ink-muted leading-relaxed">
-                                {project.challenges}
-                            </p>
-                        </div>
-
-                        <div className="bg-white border border-line rounded-3xl p-7 shadow-soft">
-                            <div className="w-10 h-10 rounded-2xl bg-surface-muted border border-line text-forest flex items-center justify-center mb-5">
-                                <Wrench className="w-5 h-5" aria-hidden="true" />
-                            </div>
-                            <h3 className="font-heading text-lg font-bold text-forest mb-2.5">
-                                Implementation Details
-                            </h3>
-                            <p className="text-sm text-ink-muted leading-relaxed">
-                                {project.implementation}
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Related Service Banner */}
+                    {/* Related Capability Callout */}
                     {project.relatedService && (
-                        <div className="bg-forest text-white rounded-3xl p-7 sm:p-9 border border-forest-soft flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                        <div className="rounded-[26px] bg-forest text-white p-7 sm:p-9 border border-forest-soft flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                             <div>
-                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-lime-brand">
+                                <span className="text-xs font-medium text-lime-brand tracking-[0.04em]">
                                     Related Capability
                                 </span>
-                                <h2 className="font-heading text-2xl font-bold text-white mt-1.5">
+                                <h2 className="font-heading text-2xl font-medium text-white mt-1.5">
                                     {project.relatedService.title}
                                 </h2>
                                 <p className="text-sm text-white/75 mt-1 max-w-xl">
@@ -286,13 +373,13 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
                 </div>
             </section>
 
-            {/* Related Projects */}
+            {/* Related Case Studies */}
             {related.length > 0 && (
-                <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
+                <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line">
                     <div className="max-w-7xl mx-auto">
                         <div className="flex items-center justify-between gap-4 mb-10">
-                            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest">
-                                Related showcases
+                            <h2 className="font-heading text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                Related case studies
                             </h2>
                             <Link
                                 href="/portfolio"
@@ -312,11 +399,12 @@ export default function ProjectDetailPage({ project, related = [], slug }) {
             )}
 
             <CtaSection
+                eyebrow="Case Studies"
                 title="Have a similar architecture in mind?"
                 description="Tell us about your software or AI goals and we will help you scope the right technical path."
-                primaryLabel="Start a Conversation"
+                primaryLabel="Get a Free Consultation"
                 primaryHref="/contact"
-                secondaryLabel="Back to Our Work"
+                secondaryLabel="Back to Case Studies"
                 secondaryHref="/portfolio"
             />
         </>

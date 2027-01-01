@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
-import ProjectCard from '@/components/ui/ProjectCard';
+import TechBadge from '@/components/ui/TechBadge';
 import { EmptyState } from '@/components/ui/States';
 import CtaSection from '@/components/ui/CtaSection';
-import { StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
+import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 import { PORTFOLIO_CATEGORIES, portfolioProjects } from '@/lib/portfolio';
 
 const ENGINEERING_COMMITMENTS = [
@@ -23,7 +25,7 @@ const ENGINEERING_COMMITMENTS = [
     {
         number: '03',
         title: 'Transparent Engineering Scope',
-        desc: 'Every portfolio entry outlines the real technical architecture, feature set, and stack powering each digital product.',
+        desc: 'Every case study documents the real problem, architectural choices, feature set, and stack behind each digital product.',
     },
     {
         number: '04',
@@ -32,7 +34,7 @@ const ENGINEERING_COMMITMENTS = [
     },
 ];
 
-export default function Portfolio() {
+export default function CaseStudiesPage() {
     const [activeCategory, setActiveCategory] = useState('All');
 
     const filteredProjects =
@@ -43,34 +45,34 @@ export default function Portfolio() {
     return (
         <>
             <SEO
-                title="Our Work & Portfolio | Codiora Tech"
-                description="Explore Codiora Tech's portfolio across software development, AI engineering, mobile apps, automation, and cloud architecture."
+                title="Case Studies | Software & AI Engineering | Codiora Tech"
+                description="Explore Codiora Tech case studies covering custom software development, applied AI engineering, automation pipelines, mobile apps, and cloud architecture."
                 canonicalPath="/portfolio"
-                breadcrumbs={[{ label: 'Our Work', href: '/portfolio' }]}
+                breadcrumbs={[{ label: 'Case Studies', href: '/portfolio' }]}
             />
 
             <PageHeader
-                eyebrow="Our Work"
-                title="Selected portfolio & digital products."
-                description="A structured look at the web platforms, mobile applications, AI-powered assistants, automation pipelines, and cloud systems designed and engineered by Codiora Tech."
-                breadcrumbs={[{ label: 'Our Work', href: '/portfolio' }]}
+                eyebrow="Case Studies"
+                title="Case Studies: Showcasing Our Engineering Work"
+                description="Explore detailed architectural breakdowns of web platforms, AI assistants, automation pipelines, and cloud-ready digital products crafted by Codiora Tech."
+                breadcrumbs={[{ label: 'Case Studies', href: '/portfolio' }]}
             />
 
-            {/* Filter & Project Discovery Grid */}
+            {/* Editorial Case Studies Listing (2-Column Horizontal Rows) */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
-                        eyebrow="Work Showcase"
-                        title="Explore builds by engineering discipline."
-                        description="Filter across full-stack web software, AI engineering, business automation, mobile applications, and cloud systems."
+                        eyebrow="Selected Builds"
+                        title="Architecture breakdowns by discipline."
+                        description="Filter across software engineering, applied AI, business automation, mobile apps, and cloud systems."
                         className="mb-10 sm:mb-12"
                     />
 
                     {/* Category Filter Bar */}
                     <div
                         role="tablist"
-                        aria-label="Filter projects by category"
-                        className="flex flex-wrap items-center gap-2.5 mb-12"
+                        aria-label="Filter case studies by category"
+                        className="flex flex-wrap items-center gap-2.5 mb-12 sm:mb-16"
                     >
                         {PORTFOLIO_CATEGORIES.map((category) => {
                             const count =
@@ -107,52 +109,131 @@ export default function Portfolio() {
                         })}
                     </div>
 
-                    {/* Grid or Empty State */}
+                    {/* Horizontal Editorial Case Study Rows */}
                     {filteredProjects.length > 0 ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                        <div className="divide-y divide-line border-t border-b border-line">
                             {filteredProjects.map((project, idx) => (
-                                <ProjectCard
-                                    key={project.slug}
-                                    project={project}
-                                    priority={idx < 2}
-                                />
+                                <ScrollReveal key={project.slug} y={20} amount={0.1}>
+                                    <article className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center group">
+                                        {/* Left Editorial Text Column */}
+                                        <div className="lg:col-span-6 space-y-4">
+                                            <div className="flex flex-wrap items-center gap-2.5">
+                                                <span className="text-xs font-medium text-sage tracking-[0.02em]">
+                                                    {project.category}
+                                                </span>
+                                                <span className="text-[#CBD6C5]" aria-hidden="true">
+                                                    /
+                                                </span>
+                                                <span className="text-xs text-ink-muted">
+                                                    {project.projectType}
+                                                </span>
+                                            </div>
+
+                                            <h2 className="font-heading text-2xl sm:text-[2.15rem] lg:text-[2.35rem] font-medium tracking-[-0.028em] leading-[1.15] text-[#0D1410]">
+                                                <Link
+                                                    href={`/portfolio/${project.slug}`}
+                                                    className="hover:text-sage transition-colors"
+                                                >
+                                                    {project.title}
+                                                </Link>
+                                            </h2>
+
+                                            <p className="text-sm sm:text-[15.5px] text-ink-secondary leading-[1.68] max-w-xl">
+                                                {project.overview || project.tagline}
+                                            </p>
+
+                                            <p className="text-sm text-ink-muted leading-[1.65] max-w-xl">
+                                                {project.solution || project.objective}
+                                            </p>
+
+                                            {project.technologies?.length > 0 && (
+                                                <div className="flex flex-wrap gap-2 pt-1">
+                                                    {project.technologies.slice(0, 4).map((tech) => (
+                                                        <TechBadge key={tech} variant="light">
+                                                            {tech}
+                                                        </TechBadge>
+                                                    ))}
+                                                </div>
+                                            )}
+
+                                            <div className="pt-2">
+                                                <Link
+                                                    href={`/portfolio/${project.slug}`}
+                                                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-sage transition-colors"
+                                                >
+                                                    <span className="underline decoration-[#B8E986] decoration-2 underline-offset-4">
+                                                        Learn more about this case study
+                                                    </span>
+                                                    <ArrowUpRight
+                                                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                </Link>
+                                            </div>
+                                        </div>
+
+                                        {/* Right Large Rounded Showcase Image */}
+                                        <div className="lg:col-span-6">
+                                            <Link
+                                                href={`/portfolio/${project.slug}`}
+                                                aria-label={`Read ${project.title} case study`}
+                                                className="block relative aspect-[16/10] w-full rounded-[24px] overflow-hidden border border-line bg-surface-muted shadow-soft"
+                                            >
+                                                <Image
+                                                    src={project.image}
+                                                    alt={`${project.title}: ${project.tagline}`}
+                                                    fill
+                                                    priority={idx < 2}
+                                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                                    className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                                                        project.imagePosition === 'center'
+                                                            ? 'object-center'
+                                                            : 'object-top'
+                                                    }`}
+                                                />
+                                            </Link>
+                                        </div>
+                                    </article>
+                                </ScrollReveal>
                             ))}
                         </div>
                     ) : (
                         <EmptyState
-                            title="No showcases in this category yet"
-                            description="Try selecting another category or view all published showcases."
-                            actionLabel="View All Work"
+                            title="No case studies in this category"
+                            description="Try selecting a different engineering discipline to inspect more builds."
+                            actionLabel="View All Case Studies"
                             onAction={() => setActiveCategory('All')}
                         />
                     )}
                 </div>
             </section>
 
-            {/* Engineering Commitments */}
-            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line">
+            {/* Engineering Principles Band */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Delivery Standards"
-                        title="What stays consistent across every build."
-                        description="Clear engineering defaults that keep your codebase transparent, portable, and ready for real growth."
-                        className="mb-12 sm:mb-14"
+                        title="How every case study is engineered."
+                        description="Consistent architecture habits we bring to client builds, internal prototypes, and modernization initiatives."
+                        className="mb-12"
                     />
 
                     <StaggerContainer stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {ENGINEERING_COMMITMENTS.map((item) => (
                             <StaggerItem key={item.number} y={20}>
-                                <div className="bg-white border border-line rounded-[24px] p-7 h-full">
+                                <div className="h-full bg-white border border-line rounded-[24px] p-7 shadow-soft">
                                     <div className="flex items-center justify-between mb-5">
-                                        <span className="font-heading text-xs font-bold text-sage tracking-wider">
+                                        <span className="font-heading text-xs font-semibold text-sage">
                                             {item.number}
                                         </span>
                                         <CheckCircle2 className="w-4 h-4 text-sage" aria-hidden="true" />
                                     </div>
-                                    <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mb-2">
+                                    <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] mb-2">
                                         {item.title}
                                     </h3>
-                                    <p className="text-sm text-ink-muted leading-relaxed">{item.desc}</p>
+                                    <p className="text-sm text-ink-muted leading-relaxed">
+                                        {item.desc}
+                                    </p>
                                 </div>
                             </StaggerItem>
                         ))}
@@ -161,13 +242,11 @@ export default function Portfolio() {
             </section>
 
             <CtaSection
-                eyebrow="Start a Project"
-                title="Planning a custom software or AI project?"
-                description="Share your product concept or workflow challenge and let's map out the architecture together."
-                primaryLabel="Start a Project"
+                eyebrow="Start Building"
+                title="Ready to Build Something Dependable?"
+                description="Share your product requirements or modernization goals and our engineers will outline a clear technical roadmap."
+                primaryLabel="Get a Free Consultation"
                 primaryHref="/contact"
-                secondaryLabel="Explore Services"
-                secondaryHref="/services"
             />
         </>
     );

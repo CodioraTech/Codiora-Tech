@@ -9,7 +9,7 @@ const KEY_PAGES = [
     { path: '/services/ai-engineering', titleExpected: 'AI Engineering' },
     { path: '/services/ai-automation', titleExpected: 'AI Automation' },
     { path: '/services/cloud-engineering', titleExpected: 'Cloud Engineering' },
-    { path: '/portfolio', titleExpected: 'Our Work' },
+    { path: '/portfolio', titleExpected: 'Case Studies' },
     { path: '/portfolio/neonmarket', titleExpected: 'NeonMarket' },
     { path: '/process', titleExpected: 'Development Process' },
     { path: '/why-us', titleExpected: 'Why Codiora Tech' },
@@ -87,10 +87,15 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
     test('Homepage displays requested 3 service cards and 3 blog cards in exact order', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         const marquee = page.locator('section[aria-label="Core engineering delivery models"]');
+        await expect(marquee).toContainText('Custom Software Engineering');
+        await expect(marquee).toContainText('Applied AI & Automation');
+        await expect(marquee).toContainText('Cloud & Security Architecture');
+        await expect(marquee).toContainText('Full Code & IP Ownership');
         await expect(marquee).toContainText('End-to-end Solution Development');
         await expect(marquee).toContainText('Remote DevOps Team');
         await expect(marquee).toContainText('Resource Augmentation');
         await expect(marquee).toContainText('Managed Services');
+        await expect(marquee.locator('a')).toHaveCount(0);
 
         const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
         await expect(servicesSection.locator('a[href="/services/software-development"]')).toBeVisible();
@@ -146,7 +151,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
     test('Portfolio filtering and case study navigation work', async ({ page }) => {
         await page.goto('/portfolio');
         await page.locator('button[role="tab"]:has-text("AI Engineering")').click();
-        const cardLink = page.locator('main a[href="/portfolio/medibot-ai"]');
+        const cardLink = page.locator('main a[href="/portfolio/medibot-ai"]:has-text("Learn more about this case study")');
         await expect(cardLink).toBeVisible();
         await cardLink.click();
         await expect(page).toHaveURL(/\/portfolio\/medibot-ai$/);

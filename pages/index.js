@@ -47,7 +47,7 @@ const SERVICE_ICONS = {
 const HERO_AVATARS = [
     { src: '/images/review/review-2.webp', alt: 'Daniel Cho, Co-Founder and CTO' },
     { src: '/images/review/review-4.webp', alt: 'Hannah Lindstrom, Founder and CEO' },
-    { src: '/images/review/review-8.webp', alt: 'Carlos Mendez, VP of Engineering' },
+    { src: '/images/review/review-8.webp', alt: 'Anshul Sidola, Founder at Avansh Lifestyle' },
 ];
 
 const HIGHLIGHTS = [
@@ -97,16 +97,22 @@ const WHY_ITEMS = [
 const HOME_SERVICE_CARDS = {
     'software-development': {
         displayTitle: ['Software', 'Development'],
+        image: '/images/editorial/blog-custom-software.webp',
+        imageAlt: 'Engineer building custom software architecture on a studio workstation',
         shortSummary:
             'Custom web applications, SaaS platforms, and clean API backends engineered for reliability and long-term scale.',
     },
     'ai-automation': {
         displayTitle: ['AI & Business', 'Automation'],
+        image: '/images/editorial/blog-ai-chatbots.webp',
+        imageAlt: 'Developer configuring intelligent AI automation workflows on a widescreen monitor',
         shortSummary:
             'Intelligent agents, document processing, and connected API workflows that remove repetitive operational bottlenecks.',
     },
     'devops-cloud': {
         displayTitle: ['DevOps & Cloud', 'Operations'],
+        image: '/images/editorial/blog-cloud-systems.jpg',
+        imageAlt: 'Modern cloud infrastructure corridor representing secure DevOps deployments',
         shortSummary:
             'CI/CD automation, Docker containerization, monitoring, and hardened cloud deployments built for dependable uptime.',
     },
@@ -592,11 +598,23 @@ export default function Home() {
                                             />
 
                                             <div className="relative z-10">
-                                                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#9BB08E] text-white flex items-center justify-center mb-14 sm:mb-20 transition-transform duration-300 group-hover:scale-105">
-                                                    <Icon className="w-6 h-6" aria-hidden="true" />
-                                                </div>
+                                                {cardCopy?.image ? (
+                                                    <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-line bg-surface-muted mb-7">
+                                                        <Image
+                                                            src={cardCopy.image}
+                                                            alt={cardCopy.imageAlt || service.title}
+                                                            fill
+                                                            sizes="(max-width: 768px) 100vw, 33vw"
+                                                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                                        />
+                                                    </div>
+                                                ) : (
+                                                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#9BB08E] text-white flex items-center justify-center mb-10 transition-transform duration-300 group-hover:scale-105">
+                                                        <Icon className="w-6 h-6" aria-hidden="true" />
+                                                    </div>
+                                                )}
 
-                                                <h3 className="font-heading text-2xl sm:text-[1.85rem] font-medium tracking-[-0.025em] leading-[1.18] text-[#0D1410] mb-4">
+                                                <h3 className="font-heading text-2xl sm:text-[1.75rem] font-medium tracking-[-0.025em] leading-[1.18] text-[#0D1410] mb-3.5">
                                                     {cardCopy ? (
                                                         <>
                                                             {cardCopy.displayTitle[0]}

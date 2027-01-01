@@ -12,7 +12,7 @@ const SERVICE_LINKS = [
 ];
 
 const HOW_LINKS = [
-    { label: 'Portfolio', href: '/portfolio' },
+    { label: 'Case Studies', href: '/portfolio' },
     { label: 'Process', href: '/process' },
     { label: 'Platform', href: '/platform' },
     { label: 'Expertise', href: '/expertise' },
