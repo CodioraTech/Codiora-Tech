@@ -1,15 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import emailjs from '@emailjs/browser';
 import {
     AlertCircle,
-    ArrowRight,
     Check,
     CheckCircle2,
     Copy,
-    FileCheck2,
     Loader2,
     Mail,
     MapPin,
@@ -23,7 +20,6 @@ import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
 import StaticWorldMap from '@/components/StaticWorldMap';
-import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const Globe3D = dynamic(() => import('@/components/Globe3D'), {
@@ -254,7 +250,7 @@ export default function Contact() {
         <>
             <SEO
                 title="Contact Us | Start a Project | Codiora Tech"
-                description="Contact Codiora Tech in Dhaka, Bangladesh to discuss custom software development, AI engineering, business automation, cloud engineering, or Mutual NDA scoping."
+                description="Contact Codiora Tech in Dhaka, Bangladesh to discuss custom software development, AI engineering, business automation, and cloud engineering."
                 canonicalPath="/contact"
                 breadcrumbs={[{ label: 'Contact', href: '/contact' }]}
             />
@@ -278,8 +274,8 @@ export default function Contact() {
                     />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                        {/* Left Column: Clean Project Brief Form + Mutual NDA Card Directly Underneath */}
-                        <div className="lg:col-span-7 space-y-8">
+                        {/* Left Column: Clean Project Brief Form */}
+                        <div className="lg:col-span-7">
                             <div className="bg-[#F9FAF8] border border-line rounded-[28px] p-6 sm:p-10 shadow-soft">
                                 {status === 'success' ? (
                                     <div
@@ -516,54 +512,6 @@ export default function Contact() {
                                     </form>
                                 )}
                             </div>
-
-                            {/* Mutual NDA Protection Card (Email NDA Desk button removed per request) */}
-                            <ScrollReveal y={18}>
-                                <div className="rounded-[28px] bg-gradient-to-br from-[#EEF4E9] via-[#F6F9F3] to-[#E2EDD9] border border-[#D4E3CC] p-7 sm:p-8 shadow-soft space-y-5">
-                                    <div className="flex items-start gap-3.5">
-                                        <div className="w-11 h-11 rounded-2xl bg-forest text-lime-brand flex items-center justify-center shrink-0">
-                                            <FileCheck2 className="w-5 h-5" aria-hidden="true" />
-                                        </div>
-                                        <div>
-                                            <span className="text-xs font-medium text-sage">
-                                                Confidentiality Guarantee
-                                            </span>
-                                            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410] mt-0.5">
-                                                Mutual NDA Protection
-                                            </h3>
-                                        </div>
-                                    </div>
-
-                                    <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
-                                        Protecting your product concept, source code, and proprietary datasets comes first. We sign Mutual NDAs prior to reviewing repositories, business logic, or AI training documents.
-                                    </p>
-
-                                    <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-[13px] text-forest">
-                                        <li className="flex items-start gap-2 bg-white/80 border border-[#D4E3CC] rounded-2xl p-3.5">
-                                            <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
-                                            <span>Mutual protection for specs, code, and business models</span>
-                                        </li>
-                                        <li className="flex items-start gap-2 bg-white/80 border border-[#D4E3CC] rounded-2xl p-3.5">
-                                            <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
-                                            <span>Zero client data ever used to train public AI models</span>
-                                        </li>
-                                        <li className="flex items-start gap-2 bg-white/80 border border-[#D4E3CC] rounded-2xl p-3.5">
-                                            <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
-                                            <span>Codiora NDA or your legal team&apos;s template accepted</span>
-                                        </li>
-                                    </ul>
-
-                                    <div className="pt-1 flex flex-wrap items-center gap-3">
-                                        <Link
-                                            href="/nda"
-                                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-forest hover:bg-sage text-white text-xs font-semibold transition-colors"
-                                        >
-                                            <span>Full NDA Policy (A to Z)</span>
-                                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                        </Link>
-                                    </div>
-                                </div>
-                            </ScrollReveal>
                         </div>
 
                         {/* Right Column: Direct Channels (Moved Down Cleanly), Onboarding Steps & Globe */}
@@ -680,7 +628,7 @@ export default function Contact() {
                                         <div>
                                             <p className="font-semibold text-[#0D1410]">Direct Engineering Review</p>
                                             <p className="text-xs sm:text-sm text-ink-muted mt-0.5 leading-relaxed">
-                                                Our architects review your brief and prepare a Mutual NDA whenever requested.
+                                                Our architects review your brief and map out the right technical approach.
                                             </p>
                                         </div>
                                     </li>

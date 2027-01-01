@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUp } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/MotionPrimitives';
 
 /**
@@ -21,6 +21,12 @@ export default function CtaSection({
     const titleWords = typeof title === 'string' ? title.trim().split(/\s+/) : [];
     const lastWord = titleWords.length > 0 ? titleWords.pop() : '';
     const leadingTitle = titleWords.join(' ');
+
+    const scrollToTop = () => {
+        if (typeof window === 'undefined') return;
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    };
 
     return (
         <section className="relative bg-white pt-6 sm:pt-8 pb-4 sm:pb-6">
@@ -91,6 +97,15 @@ export default function CtaSection({
                                     {secondaryLabel}
                                 </Link>
                             )}
+                            <button
+                                type="button"
+                                onClick={scrollToTop}
+                                aria-label="Scroll back to top"
+                                title="Back to top"
+                                className="w-12 h-12 rounded-full border border-white/75 bg-white/15 hover:bg-white text-white hover:text-[#0D1410] inline-flex items-center justify-center transition-all duration-200 backdrop-blur-sm shrink-0"
+                            >
+                                <ArrowUp className="w-5 h-5 stroke-[1.9]" aria-hidden="true" />
+                            </button>
                         </div>
                     </ScrollReveal>
                 </div>

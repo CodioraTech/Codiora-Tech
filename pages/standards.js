@@ -160,7 +160,7 @@ export default function Standards() {
                                                         {[0, 1, 2, 3, 4].map((starIdx) => (
                                                             <Star
                                                                 key={starIdx}
-                                                                className="w-4 h-4 fill-[#8EA580] text-[#8EA580]"
+                                                                className="w-4 h-4 fill-[#F5B301] text-[#F5B301]"
                                                                 aria-hidden="true"
                                                             />
                                                         ))}

@@ -113,6 +113,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             page.locator('h2:has-text("Choose Codiora Tech as your Software Engineering Partner")')
         ).toBeVisible();
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 1"]')).toHaveAttribute('aria-selected', 'true');
+        await expect(page.locator('button[aria-label="Scroll back to top"]')).toBeVisible();
         await page.locator('button[aria-label="Next slide"]').click();
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 2"]')).toHaveAttribute('aria-selected', 'true');
         await page.waitForTimeout(850);
@@ -122,6 +123,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await page.locator('button[aria-label="Next slide"]').click();
         await page.waitForTimeout(900);
         await expect(page.locator('button[role="tab"][aria-label^="Show slide 1"]')).toHaveAttribute('aria-selected', 'true');
+        await expect(page.locator('button[aria-label="Scroll back to top"]')).toBeVisible();
     });
 
     test('Mobile navigation drawer opens and closes cleanly', async ({ page }) => {
@@ -398,8 +400,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('#contact_message')).toBeVisible();
         await expect(page.locator('button[type="submit"]')).toBeVisible();
         await expect(page.locator('input[name="website_check"]')).toHaveCount(1);
-        await expect(page.locator('main:has-text("Mutual NDA Protection")')).toBeVisible();
-        await expect(page.locator('main a[href="/nda"]:has-text("Full NDA Policy (A to Z)")')).toBeVisible();
+        await expect(page.locator('main:has-text("Mutual NDA Protection")')).toHaveCount(0);
         await expect(page.locator('main a:has-text("Email NDA Desk")')).toHaveCount(0);
 
         // Submitting empty form must surface validation error and NOT fake success

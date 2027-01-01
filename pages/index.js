@@ -47,7 +47,7 @@ const SERVICE_ICONS = {
 const HERO_AVATARS = [
     { src: '/images/review/review-2.webp', alt: 'Daniel Cho, Co-Founder and CTO' },
     { src: '/images/review/review-4.webp', alt: 'Hannah Lindstrom, Founder and CEO' },
-    { src: '/images/review/review-3.webp', alt: 'Carlos Mendez, VP of Engineering' },
+    { src: '/images/review/review-8.webp', alt: 'Carlos Mendez, VP of Engineering' },
 ];
 
 const HIGHLIGHTS = [
@@ -872,7 +872,7 @@ export default function Home() {
                                                     {[0, 1, 2, 3, 4].map((starIdx) => (
                                                         <Star
                                                             key={starIdx}
-                                                            className="w-4 h-4 fill-[#8EA580] text-[#8EA580]"
+                                                            className="w-4 h-4 fill-[#F5B301] text-[#F5B301]"
                                                             aria-hidden="true"
                                                         />
                                                     ))}

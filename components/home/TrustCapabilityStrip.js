@@ -19,89 +19,30 @@ const CAPABILITY_ITEMS = [
     },
 ];
 
-// Repeat the 4-item set inside each animated segment so even ultrawide
-// displays never see a gap or jump during infinite seamless scrolling.
-const SEGMENT_ITEMS = [
-    ...CAPABILITY_ITEMS,
-    ...CAPABILITY_ITEMS,
-    ...CAPABILITY_ITEMS,
-];
-
-function MarqueeItem({ item, isClone = false }) {
-    const labelNode = (
-        <span className="font-heading text-sm sm:text-[15.5px] font-medium tracking-[-0.015em] text-[#17221B]/85 hover:text-[#0D1410] transition-colors whitespace-nowrap">
-            {item.label}
-        </span>
-    );
-
-    const dot = (
-        <span
-            aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full bg-[#9BB08E] shrink-0 mx-7 sm:mx-10"
-        />
-    );
-
-    if (isClone) {
-        return (
-            <div aria-hidden="true" className="flex items-center shrink-0">
-                {labelNode}
-                {dot}
-            </div>
-        );
-    }
-
-    return (
-        <div className="flex items-center shrink-0">
-            <Link href={item.href} className="focus-visible:rounded">
-                {labelNode}
-            </Link>
-            {dot}
-        </div>
-    );
-}
-
 export default function TrustCapabilityStrip() {
     return (
         <section
             aria-label="Core engineering delivery models"
             className="bg-white border-b border-line"
         >
-            <div className="relative overflow-hidden py-6 sm:py-7 editorial-marquee-group">
-                {/* Soft Edge Fade Masks */}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-white via-white/90 to-transparent z-10"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-white via-white/90 to-transparent z-10"
-                />
-
-                <div className="editorial-marquee-viewport">
-                    {/* Primary Segment */}
-                    <div className="editorial-marquee-segment">
-                        {SEGMENT_ITEMS.map((item, idx) => (
-                            <MarqueeItem
-                                key={`seg1-${idx}-${item.label}`}
-                                item={item}
-                                isClone={idx >= CAPABILITY_ITEMS.length}
-                            />
-                        ))}
-                    </div>
-
-                    {/* Seamless Infinite Loop Clone Segment */}
-                    <div
-                        className="editorial-marquee-segment editorial-marquee-segment-clone"
-                        aria-hidden="true"
-                    >
-                        {SEGMENT_ITEMS.map((item, idx) => (
-                            <MarqueeItem
-                                key={`seg2-${idx}-${item.label}`}
-                                item={item}
-                                isClone
-                            />
-                        ))}
-                    </div>
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-7 sm:py-8">
+                <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-8 lg:gap-x-10 gap-y-3">
+                    {CAPABILITY_ITEMS.map((item, idx) => (
+                        <div key={item.label} className="inline-flex items-center">
+                            <Link
+                                href={item.href}
+                                className="font-heading text-[15px] sm:text-[17px] lg:text-[18px] font-bold tracking-[-0.02em] text-[#0D1410] hover:text-sage transition-colors whitespace-nowrap focus-visible:rounded"
+                            >
+                                {item.label}
+                            </Link>
+                            {idx < CAPABILITY_ITEMS.length - 1 && (
+                                <span
+                                    aria-hidden="true"
+                                    className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-[#9BB08E] ml-8 lg:ml-10 shrink-0"
+                                />
+                            )}
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>
