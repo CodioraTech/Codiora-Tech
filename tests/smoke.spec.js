@@ -145,9 +145,9 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(drawer).not.toBeVisible();
     });
 
-    test('Case Studies filtering and detail navigation work', async ({ page }) => {
+    test('Case Studies list and detail navigation work cleanly without filter tabs', async ({ page }) => {
         await page.goto('/case-studies');
-        await page.locator('button[role="tab"]:has-text("AI Engineering")').click();
+        await expect(page.locator('button[role="tab"]')).toHaveCount(0);
         const cardLink = page.locator('main a[href="/case-studies/medibot-ai"]:has-text("Learn more about this case study")');
         await expect(cardLink).toBeVisible();
         await cardLink.click();
@@ -349,16 +349,22 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         const footer = page.locator('footer');
 
+        await expect(footer.locator('a[href="/services/custom-software-development"]')).toBeVisible();
+        await expect(footer.locator('a[href="/services/applied-ai-engineering"]')).toBeVisible();
+        await expect(footer.locator('a[href="/services/business-automation"]')).toBeVisible();
+        await expect(footer.locator('a[href="/services/data-cloud-infrastructure"]')).toBeVisible();
         await expect(footer.locator('a[href="/standards"]')).toBeVisible();
         await expect(footer.locator('a[href="/nda"]')).toHaveText('NDA');
         await expect(footer.locator('a[href="/partners"]')).toBeVisible();
-        await expect(footer.locator('a[href="/platform"]')).toBeVisible();
-        await expect(footer.locator('a[href="/expertise"]')).toBeVisible();
-        await expect(footer.locator('a[href="/codecamp"]')).toBeVisible();
-        await expect(footer.locator('a[href="/internship"]')).toBeVisible();
         await expect(footer.locator('a[href="/faq"]')).toBeVisible();
 
         // Removed from footer only (pages remain live)
+        await expect(footer.locator('a[href="/platform"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/expertise"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/codecamp"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/internship"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/services/mobile-innovation"]')).toHaveCount(0);
+        await expect(footer.locator('a[href="/services/immersive-ui-ux"]')).toHaveCount(0);
         await expect(footer.locator('a[href="/history"]')).toHaveCount(0);
         await expect(footer.locator('a[href="/team"]')).toHaveCount(0);
         await expect(footer.locator('a[href="/culture"]')).toHaveCount(0);

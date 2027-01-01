@@ -7,15 +7,11 @@ const SERVICE_LINKS = [
     { label: 'Applied AI Engineering', href: '/services/applied-ai-engineering' },
     { label: 'Business Automation', href: '/services/business-automation' },
     { label: 'Data & Cloud Infrastructure', href: '/services/data-cloud-infrastructure' },
-    { label: 'Mobile Engineering', href: '/services/mobile-innovation' },
-    { label: 'Product Design & UI/UX', href: '/services/immersive-ui-ux' },
 ];
 
 const HOW_LINKS = [
     { label: 'Case Studies', href: '/case-studies' },
     { label: 'Process', href: '/process' },
-    { label: 'Platform', href: '/platform' },
-    { label: 'Expertise', href: '/expertise' },
     { label: 'Our Standards', href: '/standards' },
     { label: 'NDA', href: '/nda' },
 ];
@@ -25,13 +21,11 @@ const COMPANY_LINKS = [
     { label: 'Why Codiora Tech', href: '/why-us' },
     { label: 'Partners', href: '/partners' },
     { label: 'Careers', href: '/careers' },
-    { label: 'Internship', href: '/internship' },
 ];
 
 const MORE_LINKS = [
     { label: 'Contact Us', href: '/contact' },
     { label: 'Insights', href: '/blog' },
-    { label: 'CodeCamp', href: '/codecamp' },
     { label: 'FAQ', href: '/faq' },
 ];
 

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
@@ -6,10 +5,9 @@ import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
 import TechBadge from '@/components/ui/TechBadge';
-import { EmptyState } from '@/components/ui/States';
 import CtaSection from '@/components/ui/CtaSection';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
-import { PORTFOLIO_CATEGORIES, portfolioProjects } from '@/lib/portfolio';
+import { portfolioProjects } from '@/lib/portfolio';
 
 const ENGINEERING_COMMITMENTS = [
     {
@@ -35,18 +33,11 @@ const ENGINEERING_COMMITMENTS = [
 ];
 
 export default function CaseStudiesPage() {
-    const [activeCategory, setActiveCategory] = useState('All');
-
-    const filteredProjects =
-        activeCategory === 'All'
-            ? portfolioProjects
-            : portfolioProjects.filter((project) => project.category === activeCategory);
-
     return (
         <>
             <SEO
                 title="Case Studies | Software & AI Engineering | Codiora Tech"
-                description="Explore Codiora Tech case studies covering custom software development, applied AI engineering, automation pipelines, mobile apps, and cloud architecture."
+                description="Explore Codiora Tech case studies covering custom software development, applied AI engineering, business automation, mobile apps, and cloud architecture."
                 canonicalPath="/case-studies"
                 breadcrumbs={[{ label: 'Case Studies', href: '/case-studies' }]}
             />
@@ -63,148 +54,98 @@ export default function CaseStudiesPage() {
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Selected Builds"
-                        title="Architecture breakdowns by discipline."
-                        description="Filter across software engineering, applied AI, business automation, mobile apps, and cloud systems."
-                        className="mb-10 sm:mb-12"
+                        title="Architecture breakdowns across our builds."
+                        description="Inspect real layouts, architecture choices, delivery checklists, and diverse technology stacks across web, AI, automation, mobile, and cloud systems."
+                        className="mb-12 sm:mb-14"
                     />
 
-                    {/* Category Filter Bar */}
-                    <div
-                        role="tablist"
-                        aria-label="Filter case studies by category"
-                        className="flex flex-wrap items-center gap-2.5 mb-12 sm:mb-16"
-                    >
-                        {PORTFOLIO_CATEGORIES.map((category) => {
-                            const count =
-                                category === 'All'
-                                    ? portfolioProjects.length
-                                    : portfolioProjects.filter((p) => p.category === category).length;
-                            const active = activeCategory === category;
-
-                            return (
-                                <button
-                                    key={category}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={active}
-                                    onClick={() => setActiveCategory(category)}
-                                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all ${
-                                        active
-                                            ? 'bg-forest text-white border-forest shadow-soft'
-                                            : 'bg-[#F9FAF8] text-ink-muted border-line hover:border-forest/30 hover:text-forest'
-                                    }`}
-                                >
-                                    <span>{category}</span>
-                                    <span
-                                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                                            active
-                                                ? 'bg-lime-brand text-forest'
-                                                : 'bg-white text-ink-muted border border-line'
-                                        }`}
-                                    >
-                                        {count}
-                                    </span>
-                                </button>
-                            );
-                        })}
-                    </div>
-
                     {/* Horizontal Editorial Case Study Rows */}
-                    {filteredProjects.length > 0 ? (
-                        <div className="divide-y divide-line border-t border-b border-line">
-                            {filteredProjects.map((project, idx) => (
-                                <ScrollReveal key={project.slug} y={20} amount={0.1}>
-                                    <article className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center group">
-                                        {/* Left Editorial Text Column */}
-                                        <div className="lg:col-span-6 space-y-4">
-                                            <div className="flex flex-wrap items-center gap-2.5">
-                                                <span className="text-xs font-medium text-sage tracking-[0.02em]">
-                                                    {project.category}
-                                                </span>
-                                                <span className="text-[#CBD6C5]" aria-hidden="true">
-                                                    /
-                                                </span>
-                                                <span className="text-xs text-ink-muted">
-                                                    {project.projectType}
-                                                </span>
-                                            </div>
-
-                                            <h2 className="font-heading text-2xl sm:text-[2.15rem] lg:text-[2.35rem] font-medium tracking-[-0.028em] leading-[1.15] text-[#0D1410]">
-                                                <Link
-                                                    href={`/case-studies/${project.slug}`}
-                                                    className="hover:text-sage transition-colors"
-                                                >
-                                                    {project.title}
-                                                </Link>
-                                            </h2>
-
-                                            <p className="text-sm sm:text-[15.5px] text-ink-secondary leading-[1.68] max-w-xl">
-                                                {project.shortDescription || project.tagline}
-                                            </p>
-
-                                            <p className="text-sm text-ink-muted leading-[1.65] max-w-xl">
-                                                {project.solution || project.objective}
-                                            </p>
-
-                                            {project.technologies?.length > 0 && (
-                                                <div className="flex flex-wrap gap-2 pt-1">
-                                                    {project.technologies.slice(0, 4).map((tech) => (
-                                                        <TechBadge key={tech} variant="light">
-                                                            {tech}
-                                                        </TechBadge>
-                                                    ))}
-                                                </div>
-                                            )}
-
-                                            <div className="pt-2">
-                                                <Link
-                                                    href={`/case-studies/${project.slug}`}
-                                                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-sage transition-colors"
-                                                >
-                                                    <span className="underline decoration-[#B8E986] decoration-2 underline-offset-4">
-                                                        Learn more about this case study
-                                                    </span>
-                                                    <ArrowUpRight
-                                                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                                        aria-hidden="true"
-                                                    />
-                                                </Link>
-                                            </div>
+                    <div className="divide-y divide-line border-t border-b border-line">
+                        {portfolioProjects.map((project, idx) => (
+                            <ScrollReveal key={project.slug} y={20} amount={0.1}>
+                                <article className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center group">
+                                    {/* Left Editorial Text Column */}
+                                    <div className="lg:col-span-6 space-y-4">
+                                        <div className="flex flex-wrap items-center gap-2.5">
+                                            <span className="text-xs font-medium text-sage tracking-[0.02em]">
+                                                {project.category}
+                                            </span>
+                                            <span className="text-[#CBD6C5]" aria-hidden="true">
+                                                /
+                                            </span>
+                                            <span className="text-xs text-ink-muted">
+                                                {project.projectType}
+                                            </span>
                                         </div>
 
-                                        {/* Right Large Rounded Showcase Image */}
-                                        <div className="lg:col-span-6">
+                                        <h2 className="font-heading text-2xl sm:text-[2.15rem] lg:text-[2.35rem] font-medium tracking-[-0.028em] leading-[1.15] text-[#0D1410]">
                                             <Link
                                                 href={`/case-studies/${project.slug}`}
-                                                aria-label={`Read ${project.title} case study`}
-                                                className="block relative aspect-[16/10] w-full rounded-[24px] overflow-hidden border border-line bg-surface-muted shadow-soft"
+                                                className="hover:text-sage transition-colors"
                                             >
-                                                <Image
-                                                    src={project.image}
-                                                    alt={`${project.title}: ${project.tagline}`}
-                                                    fill
-                                                    priority={idx < 2}
-                                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                                    className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-                                                        project.imagePosition === 'center'
-                                                            ? 'object-center'
-                                                            : 'object-top'
-                                                    }`}
+                                                {project.title}
+                                            </Link>
+                                        </h2>
+
+                                        <p className="text-sm sm:text-[15.5px] text-ink-secondary leading-[1.68] max-w-xl">
+                                            {project.shortDescription || project.tagline}
+                                        </p>
+
+                                        <p className="text-sm text-ink-muted leading-[1.65] max-w-xl">
+                                            {project.solution || project.objective}
+                                        </p>
+
+                                        {project.technologies?.length > 0 && (
+                                            <div className="flex flex-wrap gap-2 pt-1">
+                                                {project.technologies.slice(0, 4).map((tech) => (
+                                                    <TechBadge key={tech} variant="light">
+                                                        {tech}
+                                                    </TechBadge>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        <div className="pt-2">
+                                            <Link
+                                                href={`/case-studies/${project.slug}`}
+                                                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-sage transition-colors"
+                                            >
+                                                <span className="underline decoration-[#B8E986] decoration-2 underline-offset-4">
+                                                    Learn more about this case study
+                                                </span>
+                                                <ArrowUpRight
+                                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                    aria-hidden="true"
                                                 />
                                             </Link>
                                         </div>
-                                    </article>
-                                </ScrollReveal>
-                            ))}
-                        </div>
-                    ) : (
-                        <EmptyState
-                            title="No case studies in this category"
-                            description="Try selecting a different engineering discipline to inspect more builds."
-                            actionLabel="Explore All Case Studies"
-                            onAction={() => setActiveCategory('All')}
-                        />
-                    )}
+                                    </div>
+
+                                    {/* Right Large Rounded Showcase Image */}
+                                    <div className="lg:col-span-6">
+                                        <Link
+                                            href={`/case-studies/${project.slug}`}
+                                            aria-label={`Read ${project.title} case study`}
+                                            className="block relative aspect-[16/10] w-full rounded-[24px] overflow-hidden border border-line bg-surface-muted shadow-soft"
+                                        >
+                                            <Image
+                                                src={project.image}
+                                                alt={`${project.title}: ${project.tagline}`}
+                                                fill
+                                                priority={idx < 2}
+                                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                                className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                                                    project.imagePosition === 'center'
+                                                        ? 'object-center'
+                                                        : 'object-top'
+                                                }`}
+                                            />
+                                        </Link>
+                                    </div>
+                                </article>
+                            </ScrollReveal>
+                        ))}
+                    </div>
                 </div>
             </section>
 

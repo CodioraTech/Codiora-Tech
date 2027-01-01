@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
 import { CheckCircle2, Star } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
@@ -45,28 +43,7 @@ const RELEASE_GATES = [
     },
 ];
 
-function AnimatedRim({ active, reducedMotion }) {
-    if (!active) return null;
-    return (
-        <motion.div
-            layoutId={reducedMotion ? undefined : 'standards-page-rim'}
-            aria-hidden="true"
-            transition={
-                reducedMotion
-                    ? { duration: 0.15 }
-                    : { type: 'spring', stiffness: 300, damping: 28 }
-            }
-            className="pointer-events-none absolute -inset-[2px] rounded-[25px] p-[2px] bg-[linear-gradient(135deg,rgba(255,255,255,0.65)_0%,#C7D3C4_22%,#8F9F8B_50%,#EFF3EE_78%,#B7C4B4_100%)] shadow-[0_24px_46px_-24px_rgba(92,118,88,0.34)] z-0"
-        >
-            <div className="w-full h-full rounded-[23px] bg-gradient-to-b from-[#F5F9F2] via-[#F9FBF7] to-[#F4F8F1]" />
-        </motion.div>
-    );
-}
-
 export default function Standards() {
-    const prefersReducedMotion = useReducedMotion();
-    const [activeIdx, setActiveIdx] = useState(0);
-
     return (
         <>
             <SEO
@@ -79,7 +56,7 @@ export default function Standards() {
             <PageHeader
                 eyebrow="Our Standards"
                 title="Standards that speak volumes across every client build."
-                description="Read what CTOs, founders, and operations directors say about working directly with our engineering team across custom software, applied AI, ERP systems, and cloud infrastructure."
+                description="Read what CTOs, founders, and operations directors say about working directly with our engineering team across custom software, applied AI, automation, and cloud infrastructure."
                 breadcrumbs={[{ label: 'Our Standards', href: '/standards' }]}
                 actions={
                     <>
@@ -105,10 +82,10 @@ export default function Standards() {
                             y={14}
                             className={idx > 0 ? 'lg:pl-8' : ''}
                         >
-                            <div className="font-heading text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#0D1410]">
+                            <div className="font-heading text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0D1410]">
                                 {item.value}
                             </div>
-                            <p className="mt-1.5 text-xs sm:text-sm text-ink-muted">
+                            <p className="mt-1.5 text-xs sm:text-sm text-[#455048]">
                                 {item.label}
                             </p>
                         </StaggerItem>
@@ -116,108 +93,96 @@ export default function Standards() {
                 </StaggerContainer>
             </section>
 
-            {/* All 7 Detailed Client Reviews & Delivery Standards */}
+            {/* Case-Studies-Style Editorial Cards (Horizontal 2-Column Card Stack) */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8]">
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Client Feedback"
                         title="Direct reviews from founders, CTOs, and product leaders."
-                        description="Every engagement is built around clear engineering standards, direct communication, and clean handover."
+                        description="Each card highlights the engagement focus, verified feedback, and concrete engineering standards delivered."
                         className="mb-12 sm:mb-14"
                     />
 
-                    <StaggerContainer
-                        stagger={0.08}
-                        className="grid grid-cols-1 md:grid-cols-2 gap-6"
-                        onMouseLeave={() => setActiveIdx(0)}
-                    >
-                        {CLIENT_REVIEWS.map((review, idx) => {
-                            const isHighlighted = activeIdx === idx;
-
-                            return (
-                                <StaggerItem key={review.slug} y={22}>
-                                    <article
-                                        onMouseEnter={() => setActiveIdx(idx)}
-                                        className={`relative rounded-[24px] p-7 sm:p-9 flex flex-col justify-between h-full transition-transform duration-300 ${
-                                            isHighlighted
-                                                ? '-translate-y-1'
-                                                : 'bg-white border border-line'
-                                        }`}
-                                    >
-                                        <AnimatedRim
-                                            active={isHighlighted}
-                                            reducedMotion={prefersReducedMotion}
-                                        />
-
-                                        <div className="relative z-10 flex flex-col justify-between h-full">
-                                            <div>
-                                                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                                                    <div
-                                                        role="img"
-                                                        className="flex items-center gap-1"
-                                                        aria-label="5 out of 5 client rating"
-                                                    >
-                                                        {[0, 1, 2, 3, 4].map((starIdx) => (
-                                                            <Star
-                                                                key={starIdx}
-                                                                className="w-4 h-4 fill-[#F5B301] text-[#F5B301]"
-                                                                aria-hidden="true"
-                                                            />
-                                                        ))}
-                                                    </div>
-                                                    <TechBadge variant="lime">{review.service}</TechBadge>
-                                                </div>
-
-                                                <p className="text-sm sm:text-[15px] text-[#3E4A42] leading-[1.72] mb-6">
-                                                    &ldquo;{review.statement}&rdquo;
-                                                </p>
-
-                                                <div className="pt-5 border-t border-line mb-6">
-                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-3">
-                                                        Delivery Highlights
-                                                    </p>
-                                                    <ul className="space-y-2.5">
-                                                        {review.checklist.map((item) => (
-                                                            <li
-                                                                key={item}
-                                                                className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-secondary leading-relaxed"
-                                                            >
-                                                                <CheckCircle2
-                                                                    className="w-4 h-4 text-sage shrink-0 mt-0.5"
-                                                                    aria-hidden="true"
-                                                                />
-                                                                <span>{item}</span>
-                                                            </li>
-                                                        ))}
-                                                    </ul>
+                    <div className="space-y-6 sm:space-y-7">
+                        {CLIENT_REVIEWS.map((review, idx) => (
+                            <ScrollReveal key={review.slug} y={20} amount={0.1}>
+                                <article className="bg-white border border-line rounded-[26px] p-6 sm:p-8 lg:p-10 shadow-soft hover:border-forest/25 hover:shadow-card transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                                    {/* Left Editorial Quote & Reviewer Column */}
+                                    <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+                                        <div className="space-y-5">
+                                            <div className="flex flex-wrap items-center gap-3">
+                                                <span className="font-heading text-xs font-semibold text-sage tracking-[0.1em]">
+                                                    {String(idx + 1).padStart(2, '0')}
+                                                </span>
+                                                <span className="text-[#CBD6C5]" aria-hidden="true">
+                                                    /
+                                                </span>
+                                                <TechBadge variant="lime">{review.service}</TechBadge>
+                                                <div
+                                                    role="img"
+                                                    className="flex items-center gap-0.5 ml-auto sm:ml-1"
+                                                    aria-label="5 out of 5 client rating"
+                                                >
+                                                    {[0, 1, 2, 3, 4].map((starIdx) => (
+                                                        <Star
+                                                            key={starIdx}
+                                                            className="w-4 h-4 fill-[#F5B301] text-[#F5B301]"
+                                                            aria-hidden="true"
+                                                        />
+                                                    ))}
                                                 </div>
                                             </div>
 
-                                            <div className="pt-4 border-t border-line/80 flex items-center gap-3.5">
-                                                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#D4E3CC] bg-surface-muted shrink-0">
-                                                    <Image
-                                                        src={review.avatar}
-                                                        alt={`${review.name}, ${review.role}`}
-                                                        fill
-                                                        sizes="48px"
-                                                        className="object-cover object-top"
-                                                    />
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <h2 className="font-heading text-base font-semibold text-[#0D1410] truncate">
-                                                        {review.name}
-                                                    </h2>
-                                                    <p className="text-xs text-ink-muted truncate mt-0.5">
-                                                        {review.role}
-                                                    </p>
-                                                </div>
+                                            <blockquote className="text-[15.5px] sm:text-[17px] text-[#26312A] leading-[1.72] max-w-[62ch]">
+                                                &ldquo;{review.statement}&rdquo;
+                                            </blockquote>
+                                        </div>
+
+                                        <div className="pt-5 border-t border-line flex items-center gap-4">
+                                            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#D4E3CC] bg-surface-muted shrink-0">
+                                                <Image
+                                                    src={review.avatar}
+                                                    alt={`${review.name}, ${review.role}`}
+                                                    fill
+                                                    sizes="48px"
+                                                    className="object-cover object-top"
+                                                />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <h2 className="font-heading text-base font-semibold text-[#0D1410] truncate">
+                                                    {review.name}
+                                                </h2>
+                                                <p className="text-xs sm:text-[13px] text-[#455048] truncate mt-0.5">
+                                                    {review.role}
+                                                </p>
                                             </div>
                                         </div>
-                                    </article>
-                                </StaggerItem>
-                            );
-                        })}
-                    </StaggerContainer>
+                                    </div>
+
+                                    {/* Right Inset Soft-Sage Delivery Highlights Card */}
+                                    <div className="lg:col-span-5 rounded-[20px] bg-gradient-to-br from-[#F2F7EE] via-[#F7FAF5] to-[#ECF3E7] border border-[#DCE7D4] p-6 sm:p-7 flex flex-col justify-center">
+                                        <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-4">
+                                            Delivery Highlights
+                                        </p>
+                                        <ul className="space-y-3">
+                                            {review.checklist.map((item) => (
+                                                <li
+                                                    key={item}
+                                                    className="flex items-start gap-2.5 text-[14px] text-[#17221B] leading-[1.6]"
+                                                >
+                                                    <CheckCircle2
+                                                        className="w-[18px] h-[18px] text-sage shrink-0 mt-0.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </article>
+                            </ScrollReveal>
+                        ))}
+                    </div>
                 </div>
             </section>
 
@@ -231,7 +196,7 @@ export default function Standards() {
                                     <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-lime-brand mb-3">
                                         Release Protocol
                                     </span>
-                                    <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-[-0.03em] leading-[1.1] text-white">
+                                    <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.1] text-white">
                                         How every release gets verified before launch.
                                     </h2>
                                 </div>
