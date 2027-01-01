@@ -65,32 +65,46 @@ export function resolveRelatedShowcases(service) {
 
 const DEFAULT_HERO_IMAGES = {
     'enterprise-apps': {
-        src: '/images/blog/erp-pos-cloud-retail-systems.webp',
-        alt: 'Enterprise SaaS application and dashboard architecture',
+        src: '/images/services/enterprise-web-saas-applications.webp',
+        alt: 'Enterprise SaaS architecture illustrating cloud, database, privacy, and connected software services',
+        fit: 'contain',
+        bg: '#2068b4',
     },
     'web-architecture': {
-        src: '/images/blog/custom-web-application-development.webp',
-        alt: 'Modern web architecture and frontend engineering',
+        src: '/images/services/web-architecture-frontend-engineering.webp',
+        alt: 'Web architecture diagram connecting frontend interface, security layer, microservices, cloud, and database',
+        fit: 'contain',
+        bg: '#FFFFFF',
     },
     'web-scraping': {
-        src: '/images/blog/ai-business-process-automation.webp',
-        alt: 'Structured data ingestion and automated ETL workflows',
+        src: '/images/services/enterprise-data-automation-integration.webp',
+        alt: 'Enterprise data automation and integration isometric illustration with servers and analytics teams',
+        fit: 'contain',
+        bg: '#FFFFFF',
     },
     'devops-cloud': {
-        src: '/images/services/devops.webp',
-        alt: 'Modern cloud infrastructure and DevOps operations',
+        src: '/images/services/devops-cloud-operations.webp',
+        alt: 'DevOps and Cloud illustration featuring interconnected gears inside a cloud outline',
+        fit: 'contain',
+        bg: '#6ab8cb',
     },
     'mobile-innovation': {
-        src: '/images/services/mobile.webp',
-        alt: 'Cross-platform mobile application screens and ergonomics',
+        src: '/images/services/mobile-application-engineering.webp',
+        alt: 'Cross-platform mobile application engineering showing iOS UI, Android UI, and Flutter build pipeline',
+        fit: 'contain',
+        bg: '#030d23',
     },
     'immersive-ui-ux': {
-        src: '/images/services/uiux.webp',
-        alt: 'Wireframe user flows and modular UI/UX design systems',
+        src: '/images/services/product-design-uiux-systems.webp',
+        alt: 'UX and UI design systems diagram covering research, wireframes, typography, layouts, and styleguides',
+        fit: 'contain',
+        bg: '#FFFFFF',
     },
     'growth-marketing': {
-        src: '/images/blog/industry-digital-platforms.webp',
-        alt: 'Technical SEO architecture and performance analytics',
+        src: '/images/services/technical-seo-web-performance.webp',
+        alt: 'Technical SEO and web performance visual with analytics charts, crawler icon, and search interface',
+        fit: 'cover',
+        bg: '#09121b',
     },
 };
 
@@ -143,22 +157,38 @@ function buildValueCards(service, heroImage) {
         return service.valueCards;
     }
     const fallbacks = [
-        heroImage.src,
-        '/images/blog/custom-web-application-development.webp',
-        '/images/services/devops.webp',
+        heroImage,
+        {
+            src: '/images/services/custom-software-development.webp',
+            fit: 'contain',
+            bg: '#FFFFFF',
+        },
+        {
+            src: '/images/services/devops-cloud-operations.webp',
+            fit: 'contain',
+            bg: '#6ab8cb',
+        },
     ];
     if (Array.isArray(service.subServices) && service.subServices.length > 0) {
-        const cards = service.subServices.slice(0, 3).map((sub, idx) => ({
-            title: sub.name,
-            desc: sub.desc,
-            image: fallbacks[idx % fallbacks.length],
-            href: `/services/${service.slug}/${sub.id}`,
-        }));
+        const cards = service.subServices.slice(0, 3).map((sub, idx) => {
+            const media = fallbacks[idx % fallbacks.length];
+            return {
+                title: sub.name,
+                desc: sub.desc,
+                image: media.src,
+                fit: media.fit || 'cover',
+                bg: media.bg || undefined,
+                href: `/services/${service.slug}/${sub.id}`,
+            };
+        });
         while (cards.length < 3) {
+            const media = fallbacks[cards.length % fallbacks.length];
             cards.push({
                 title: service.capabilities?.[cards.length] || 'Architecture & QA',
                 desc: 'Structured code reviews, validation checks, and reliable cloud readiness.',
-                image: fallbacks[cards.length % fallbacks.length],
+                image: media.src,
+                fit: media.fit || 'cover',
+                bg: media.bg || undefined,
                 href: `/contact?service=${encodeURIComponent(service.title)}`,
             });
         }
@@ -168,19 +198,25 @@ function buildValueCards(service, heroImage) {
         {
             title: 'Architecture & Scoping',
             desc: 'Clear system design, API contracts, and data models aligned before building.',
-            image: fallbacks[0],
+            image: fallbacks[0].src,
+            fit: fallbacks[0].fit || 'cover',
+            bg: fallbacks[0].bg || undefined,
             href: `/contact?service=${encodeURIComponent(service.title)}`,
         },
         {
             title: 'Iterative Delivery',
             desc: 'Working milestones delivered in staging with direct engineering communication.',
-            image: fallbacks[1],
+            image: fallbacks[1].src,
+            fit: fallbacks[1].fit || 'cover',
+            bg: fallbacks[1].bg || undefined,
             href: '/process',
         },
         {
             title: 'Quality & Readiness',
             desc: 'Automated builds, responsive QA, security checks, and clean documentation.',
-            image: fallbacks[2],
+            image: fallbacks[2].src,
+            fit: fallbacks[2].fit || 'cover',
+            bg: fallbacks[2].bg || undefined,
             href: '/standards',
         },
     ];
@@ -199,10 +235,17 @@ export default function ServicePage({ service, slug }) {
     const overviewPoints = buildOverviewPoints(service);
     const partnerPillars = getServicePartnerPillars(slug);
     const heroImage = service.heroImage
-        ? { src: service.heroImage, alt: service.heroImageAlt || service.title }
+        ? {
+              src: service.heroImage,
+              alt: service.heroImageAlt || service.title,
+              fit: service.heroImageFit || 'cover',
+              bg: service.heroImageBg || undefined,
+          }
         : DEFAULT_HERO_IMAGES[slug] || {
-              src: '/images/services/web-architecture.webp',
+              src: '/images/services/custom-software-development.webp',
               alt: `${service.title} architecture visual`,
+              fit: 'contain',
+              bg: '#FFFFFF',
           };
     const valueCards = buildValueCards(service, heroImage);
     const breadcrumbs = [
@@ -263,14 +306,23 @@ export default function ServicePage({ service, slug }) {
             <section className="py-14 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <div className="lg:col-span-6">
-                        <div className="relative aspect-[4/3.35] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card">
+                        <div
+                            className="relative aspect-[4/3.35] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card"
+                            style={heroImage.bg ? { backgroundColor: heroImage.bg } : undefined}
+                        >
                             <Image
                                 src={heroImage.src}
                                 alt={heroImage.alt}
                                 fill
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"
-                                className="object-cover object-center"
+                                className={
+                                    heroImage.fit === 'contain'
+                                        ? heroImage.bg === '#FFFFFF'
+                                            ? 'object-contain object-center p-4 sm:p-6'
+                                            : 'object-contain object-center'
+                                        : 'object-cover object-center'
+                                }
                             />
                         </div>
                     </div>
@@ -421,13 +473,22 @@ export default function ServicePage({ service, slug }) {
                                     className="group bg-white rounded-[22px] border border-[#DCE7D4] overflow-hidden flex flex-col justify-between hover:shadow-card transition-all duration-300"
                                 >
                                     <div>
-                                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted border-b border-line">
+                                        <div
+                                            className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted border-b border-line"
+                                            style={card.bg ? { backgroundColor: card.bg } : undefined}
+                                        >
                                             <Image
                                                 src={card.image}
                                                 alt={card.title}
                                                 fill
                                                 sizes="(max-width: 768px) 100vw, 33vw"
-                                                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                                                className={
+                                                    card.fit === 'contain'
+                                                        ? card.bg === '#FFFFFF'
+                                                            ? 'object-contain object-center p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                                                            : 'object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                                                        : 'object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105'
+                                                }
                                             />
                                         </div>
                                         <div className="p-6 pb-4">
@@ -538,13 +599,22 @@ export default function ServicePage({ service, slug }) {
                                 <div key={pillar.title} className="w-full shrink-0 pr-1">
                                     <div className="rounded-[26px] bg-gradient-to-br from-[#EEF4E9] via-[#F5F9F2] to-[#E5EFE0] border border-[#D4E3CC] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                                         <div className="lg:col-span-4">
-                                            <div className="relative aspect-[4/3] w-full rounded-[18px] overflow-hidden border border-white shadow-sm">
+                                            <div
+                                                className="relative aspect-[4/3] w-full rounded-[18px] overflow-hidden border border-white shadow-sm bg-white"
+                                                style={pillar.imageBg ? { backgroundColor: pillar.imageBg } : undefined}
+                                            >
                                                 <Image
                                                     src={pillar.image}
                                                     alt={pillar.alt}
                                                     fill
                                                     sizes="(max-width: 1024px) 100vw, 35vw"
-                                                    className="object-cover object-top"
+                                                    className={
+                                                        pillar.imageFit === 'contain'
+                                                            ? pillar.imageBg === '#FFFFFF'
+                                                                ? 'object-contain object-center p-3'
+                                                                : 'object-contain object-center'
+                                                            : 'object-cover object-top'
+                                                    }
                                                 />
                                             </div>
                                         </div>

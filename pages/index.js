@@ -96,22 +96,28 @@ const WHY_ITEMS = [
 const HOME_SERVICE_CARDS = {
     'custom-software-development': {
         displayTitle: ['Custom Software', 'Development'],
-        image: '/images/services/web-architecture.webp',
-        imageAlt: 'Software architecture diagram illustrating modular web services, API gateways, and database nodes',
+        image: '/images/services/custom-software-development.webp',
+        imageAlt: 'Custom software development lifecycle covering sprint planning, design, development, testing, staging, and maintenance',
+        imageFit: 'contain',
+        imageBg: '#FFFFFF',
         shortSummary:
             'Custom software, SaaS platforms, web applications, enterprise systems, and API development.',
     },
     'business-automation': {
         displayTitle: ['Business', 'Automation'],
-        image: '/images/services/ai.webp',
-        imageAlt: 'Connected neural network illustration representing applied AI and intelligent workflow automation',
+        image: '/images/services/business-automation.webp',
+        imageAlt: 'AI in business automation diagram linking finance, HR, operations, customer service, legal, and IT',
+        imageFit: 'contain',
+        imageBg: '#FFFFFF',
         shortSummary:
             'AI agents, workflow automation, business operations, system integrations, and automated workflows.',
     },
     'devops-cloud': {
         displayTitle: ['DevOps & Cloud', 'Operations'],
-        image: '/images/services/devops.webp',
-        imageAlt: 'Modern cloud infrastructure server racks representing secure DevOps deployments and operations',
+        image: '/images/services/devops-cloud-operations.webp',
+        imageAlt: 'DevOps and Cloud illustration featuring interconnected gears inside a cloud outline',
+        imageFit: 'contain',
+        imageBg: '#6ab8cb',
         shortSummary:
             'CI/CD automation, Docker containerization, monitoring, and hardened cloud deployments built for dependable uptime.',
     },
@@ -593,13 +599,22 @@ export default function Home() {
 
                                             <div className="relative z-10">
                                                 {cardCopy?.image ? (
-                                                    <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-line bg-surface-muted mb-7">
+                                                    <div
+                                                        className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-line bg-surface-muted mb-7"
+                                                        style={cardCopy.imageBg ? { backgroundColor: cardCopy.imageBg } : undefined}
+                                                    >
                                                         <Image
                                                             src={cardCopy.image}
                                                             alt={cardCopy.imageAlt || service.title}
                                                             fill
                                                             sizes="(max-width: 768px) 100vw, 33vw"
-                                                            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                                                            className={
+                                                                cardCopy.imageFit === 'contain'
+                                                                    ? cardCopy.imageBg === '#FFFFFF'
+                                                                        ? 'object-contain object-center p-2.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                                                                        : 'object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                                                                    : 'object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105'
+                                                            }
                                                         />
                                                     </div>
                                                 ) : (
