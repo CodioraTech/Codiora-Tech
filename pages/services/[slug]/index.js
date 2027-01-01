@@ -83,10 +83,10 @@ const DEFAULT_HERO_IMAGES = {
         bg: '#FFFFFF',
     },
     'devops-cloud': {
-        src: '/images/services/devops-cloud-operations.webp',
-        alt: 'DevOps and Cloud illustration featuring interconnected gears inside a cloud outline',
-        fit: 'contain',
-        bg: '#6ab8cb',
+        src: '/images/services/devops-cloud-operations-v2.webp',
+        alt: 'Engineer typing beneath holographic DevOps workflow and deployment overlays',
+        fit: 'cover',
+        bg: '#020612',
     },
     'mobile-innovation': {
         src: '/images/services/mobile-application-engineering.webp',
@@ -159,14 +159,14 @@ function buildValueCards(service, heroImage) {
     const fallbacks = [
         heroImage,
         {
-            src: '/images/services/custom-software-development.webp',
-            fit: 'contain',
-            bg: '#FFFFFF',
+            src: '/images/services/custom-software-development-v2.webp',
+            fit: 'cover',
+            bg: '#131416',
         },
         {
-            src: '/images/services/devops-cloud-operations.webp',
-            fit: 'contain',
-            bg: '#6ab8cb',
+            src: '/images/services/devops-cloud-operations-v2.webp',
+            fit: 'cover',
+            bg: '#020612',
         },
     ];
     if (Array.isArray(service.subServices) && service.subServices.length > 0) {
@@ -242,10 +242,10 @@ export default function ServicePage({ service, slug }) {
               bg: service.heroImageBg || undefined,
           }
         : DEFAULT_HERO_IMAGES[slug] || {
-              src: '/images/services/custom-software-development.webp',
+              src: '/images/services/custom-software-development-v2.webp',
               alt: `${service.title} architecture visual`,
-              fit: 'contain',
-              bg: '#FFFFFF',
+              fit: 'cover',
+              bg: '#131416',
           };
     const valueCards = buildValueCards(service, heroImage);
     const breadcrumbs = [

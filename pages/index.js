@@ -96,28 +96,28 @@ const WHY_ITEMS = [
 const HOME_SERVICE_CARDS = {
     'custom-software-development': {
         displayTitle: ['Custom Software', 'Development'],
-        image: '/images/services/custom-software-development.webp',
-        imageAlt: 'Custom software development lifecycle covering sprint planning, design, development, testing, staging, and maintenance',
-        imageFit: 'contain',
-        imageBg: '#FFFFFF',
+        image: '/images/services/custom-software-development-v2.webp',
+        imageAlt: 'Two software engineers collaborating over code on dual monitors',
+        imageFit: 'cover',
+        imageBg: '#131416',
         shortSummary:
             'Custom software, SaaS platforms, web applications, enterprise systems, and API development.',
     },
     'business-automation': {
         displayTitle: ['Business', 'Automation'],
-        image: '/images/services/business-automation.webp',
-        imageAlt: 'AI in business automation diagram linking finance, HR, operations, customer service, legal, and IT',
-        imageFit: 'contain',
-        imageBg: '#FFFFFF',
+        image: '/images/services/business-automation-v2.webp',
+        imageAlt: 'AI business automation assistant holographic display over a laptop',
+        imageFit: 'cover',
+        imageBg: '#030509',
         shortSummary:
             'AI agents, workflow automation, business operations, system integrations, and automated workflows.',
     },
     'devops-cloud': {
         displayTitle: ['DevOps & Cloud', 'Operations'],
-        image: '/images/services/devops-cloud-operations.webp',
-        imageAlt: 'DevOps and Cloud illustration featuring interconnected gears inside a cloud outline',
-        imageFit: 'contain',
-        imageBg: '#6ab8cb',
+        image: '/images/services/devops-cloud-operations-v2.webp',
+        imageAlt: 'Engineer typing beneath holographic DevOps workflow and deployment overlays',
+        imageFit: 'cover',
+        imageBg: '#020612',
         shortSummary:
             'CI/CD automation, Docker containerization, monitoring, and hardened cloud deployments built for dependable uptime.',
     },
