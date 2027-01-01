@@ -9,11 +9,13 @@ import {
     CheckCircle2,
 } from 'lucide-react';
 import { servicesData, getCoreServices } from '@/lib/services';
+import { getServicePartnerPillars } from '@/lib/servicePartnerPillars';
 import { portfolioBySlug, portfolioProjects } from '@/lib/portfolio';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import SEO from '@/components/SEO';
-import Breadcrumbs from '@/components/Breadcrumbs';
-import TechBadge from '@/components/ui/TechBadge';
+import PageHeader from '@/components/ui/PageHeader';
+import SectionHeader from '@/components/ui/SectionHeader';
+import TechIcon from '@/components/ui/TechIcon';
 import Button from '@/components/ui/Button';
 import CtaSection from '@/components/ui/CtaSection';
 
@@ -91,39 +93,6 @@ const DEFAULT_HERO_IMAGES = {
         alt: 'Technical SEO architecture and performance analytics',
     },
 };
-
-const PARTNER_PILLARS = [
-    {
-        title: 'Direct Senior Engineers on Every Build',
-        image: '/images/why/why.webp',
-        alt: 'Codiora Tech engineers collaborating directly with clients',
-        points: [
-            'Communicate straight with the engineers architecting your software, without layers of account managers.',
-            'Written technical specifications and clear milestone reviews keep scope aligned across sprints.',
-            'Flexible engagement cadence matched to your internal team schedule and timezone.',
-        ],
-    },
-    {
-        title: 'Clean Architecture & Zero Vendor Lock-In',
-        image: '/images/services/web-architecture.webp',
-        alt: 'Clean modular software architecture blueprint',
-        points: [
-            'Built on proven open-source foundations including React, Next.js, Node.js, Python, PostgreSQL, and Docker.',
-            'Modular code boundaries and documented APIs let your team extend features confidently.',
-            '100% source code, repository, and cloud configuration ownership handed over upon completion.',
-        ],
-    },
-    {
-        title: 'Security, Accessibility & Production Hygiene',
-        image: '/images/services/devops.webp',
-        alt: 'Hardened cloud servers and security monitoring setup',
-        points: [
-            'Input validation, secret hygiene, rate limiting, and hardened HTTP headers built in from day one.',
-            'Responsive layouts and WCAG-conscious contrast verified across mobile, tablet, and desktop.',
-            'Repeatable CI/CD builds and staging previews keep releases calm and predictable.',
-        ],
-    },
-];
 
 function buildDeliverables(service) {
     if (Array.isArray(service.deliverablesList) && service.deliverablesList.length > 0) {
@@ -228,6 +197,7 @@ export default function ServicePage({ service, slug }) {
     const relatedShowcases = resolveRelatedShowcases(service);
     const deliverables = buildDeliverables(service);
     const overviewPoints = buildOverviewPoints(service);
+    const partnerPillars = getServicePartnerPillars(slug);
     const heroImage = service.heroImage
         ? { src: service.heroImage, alt: service.heroImageAlt || service.title }
         : DEFAULT_HERO_IMAGES[slug] || {
@@ -258,8 +228,8 @@ export default function ServicePage({ service, slug }) {
     const maxDeliverOffset = Math.max(0, deliverables.length - 1);
     const handleDeliverPrev = () => setDeliverIdx((prev) => (prev - 1 + deliverables.length) % deliverables.length);
     const handleDeliverNext = () => setDeliverIdx((prev) => (prev + 1) % deliverables.length);
-    const handlePartnerPrev = () => setPartnerIdx((prev) => (prev - 1 + PARTNER_PILLARS.length) % PARTNER_PILLARS.length);
-    const handlePartnerNext = () => setPartnerIdx((prev) => (prev + 1) % PARTNER_PILLARS.length);
+    const handlePartnerPrev = () => setPartnerIdx((prev) => (prev - 1 + partnerPillars.length) % partnerPillars.length);
+    const handlePartnerNext = () => setPartnerIdx((prev) => (prev + 1) % partnerPillars.length);
 
     return (
         <>
@@ -271,34 +241,29 @@ export default function ServicePage({ service, slug }) {
                 extraSchema={serviceSchema}
             />
 
-            {/* 1. Clean Editorial Service Hero */}
-            <section className="pt-28 sm:pt-36 pb-10 sm:pb-14 px-5 sm:px-6 lg:px-8 bg-white">
-                <div className="max-w-7xl mx-auto">
-                    <div className="mb-6">
-                        <Breadcrumbs items={breadcrumbs} />
-                    </div>
-
-                    <div className="max-w-3xl">
-                        {service.number && (
-                            <span className="inline-block font-heading text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-3">
-                                Service {service.number}
-                            </span>
-                        )}
-                        <h1 className="font-heading text-[2.35rem] sm:text-[3.3rem] lg:text-[3.85rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#0D1410]">
-                            {service.title}
-                        </h1>
-                        <p className="mt-5 text-[15.5px] sm:text-[17px] text-[#455048] leading-[1.7] max-w-[60ch]">
-                            {service.description}
-                        </p>
-                    </div>
-                </div>
-            </section>
+            {/* 1. Unified Site-Wide Editorial Page Header */}
+            <PageHeader
+                eyebrow={service.number ? `Service ${service.number}` : 'Service'}
+                title={service.title}
+                description={service.description}
+                breadcrumbs={breadcrumbs}
+                actions={
+                    <>
+                        <Button href={contactHref} variant="primary" size="md" arrow>
+                            Book a Discovery Call
+                        </Button>
+                        <Button href="/case-studies" variant="secondary" size="md">
+                            Explore Case Studies
+                        </Button>
+                    </>
+                }
+            />
 
             {/* 2. 2-Column Visual + Capability Breakdown Split */}
-            <section className="py-10 sm:py-16 px-5 sm:px-6 lg:px-8 bg-white">
+            <section className="py-14 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <div className="lg:col-span-6">
-                        <div className="relative aspect-[4/3.4] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card">
+                        <div className="relative aspect-[4/3.35] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card">
                             <Image
                                 src={heroImage.src}
                                 alt={heroImage.alt}
@@ -311,11 +276,11 @@ export default function ServicePage({ service, slug }) {
                     </div>
 
                     <div className="lg:col-span-6 space-y-6">
-                        <h2 className="font-heading text-[1.9rem] sm:text-[2.4rem] font-semibold tracking-[-0.025em] leading-[1.15] text-[#0D1410]">
+                        <h2 className="font-heading text-[1.95rem] sm:text-[2.45rem] font-medium tracking-[-0.03em] leading-[1.12] text-[#0D1410]">
                             {service.overviewHeading || `Modern ${service.shortTitle || service.title} for Growing Teams`}
                         </h2>
 
-                        <div className="space-y-4 text-[15px] text-[#3E4942] leading-[1.72]">
+                        <div className="space-y-4 text-sm sm:text-[15px] text-ink-secondary leading-[1.72]">
                             {overviewPoints.map((pt) => (
                                 <p key={pt.lead}>
                                     <strong className="font-semibold text-[#0D1410]">{pt.lead}</strong>{' '}
@@ -326,7 +291,7 @@ export default function ServicePage({ service, slug }) {
 
                         <div className="pt-2">
                             <Button href={contactHref} variant="primary" size="md" arrow>
-                                Book a Discovery Call
+                                Discuss Your Project
                             </Button>
                         </div>
                     </div>
@@ -334,13 +299,14 @@ export default function ServicePage({ service, slug }) {
             </section>
 
             {/* 3. Sliding Deliverables Row ("Our team delivers:") */}
-            <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white overflow-x-clip">
+            <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-y border-line overflow-x-clip">
                 <div className="max-w-7xl mx-auto">
-                    <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-                        <h2 className="font-heading text-[1.85rem] sm:text-[2.35rem] font-semibold tracking-[-0.025em] text-[#0D1410]">
-                            Our {service.shortTitle || service.title} team delivers:
-                        </h2>
-                    </div>
+                    <SectionHeader
+                        eyebrow="Deliverables"
+                        title={`What our ${service.shortTitle || service.title} team delivers.`}
+                        description="Practical engineering outcomes structured around maintainability, clarity, and production reliability."
+                        className="mb-10 sm:mb-12"
+                    />
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {Array.from({ length: 4 }).map((_, slotIdx) => {
@@ -351,16 +317,16 @@ export default function ServicePage({ service, slug }) {
                                     initial={prefersReducedMotion ? false : { opacity: 0.72, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                                    className="rounded-[22px] bg-[#F2F6EF] border border-[#DDE7D7] p-6 sm:p-7 flex flex-col justify-between min-h-[215px]"
+                                    className="rounded-[24px] bg-white border border-line p-6 sm:p-7 flex flex-col justify-between min-h-[215px] shadow-soft"
                                 >
-                                    <div className="w-10 h-10 rounded-full bg-white border border-[#D4E2CC] text-forest flex items-center justify-center mb-6">
+                                    <div className="w-10 h-10 rounded-full bg-[#EEF4E9] border border-[#D4E2CC] text-forest flex items-center justify-center mb-6">
                                         <CheckCircle2 className="w-5 h-5 stroke-[1.9]" aria-hidden="true" />
                                     </div>
                                     <div>
-                                        <h3 className="font-heading text-[1.125rem] font-semibold tracking-[-0.015em] text-[#0D1410] mb-2">
+                                        <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] mb-2">
                                             {item.title}
                                         </h3>
-                                        <p className="text-[14px] text-[#455048] leading-[1.6]">
+                                        <p className="text-sm text-ink-muted leading-[1.65]">
                                             {item.desc}
                                         </p>
                                     </div>
@@ -369,7 +335,6 @@ export default function ServicePage({ service, slug }) {
                         })}
                     </div>
 
-                    {/* Controls: Prev / Dots / Next */}
                     {deliverables.length > 1 && (
                         <div className="mt-8 flex items-center justify-between gap-4">
                             <button
@@ -412,26 +377,26 @@ export default function ServicePage({ service, slug }) {
                 </div>
             </section>
 
-            {/* 4. Technologies We Work With */}
+            {/* 4. Technologies We Work With (Distinct Icon Tiles) */}
             {service.technologies?.length > 0 && (
-                <section className="py-14 sm:py-16 px-5 sm:px-6 lg:px-8 bg-white border-t border-line/70">
+                <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white">
                     <div className="max-w-7xl mx-auto">
-                        <span className="block font-heading text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-2.5">
-                            Technologies we work with
-                        </span>
-                        <h2 className="font-heading text-[1.75rem] sm:text-[2.25rem] font-semibold tracking-[-0.025em] leading-[1.18] text-[#0D1410] max-w-2xl mb-8">
-                            Built on proven tools your engineering team can adopt cleanly.
-                        </h2>
+                        <SectionHeader
+                            eyebrow="Tech Stack"
+                            title="Built on proven tools your team can adopt cleanly."
+                            description="Standard, well-supported frameworks, databases, and runtimes selected around your project requirements."
+                            className="mb-10"
+                        />
 
                         <div className="flex flex-wrap gap-3">
                             {service.technologies.map((tech) => (
-                                <TechBadge
+                                <div
                                     key={tech}
-                                    variant="light"
-                                    className="px-5 py-2.5 text-sm font-medium border border-[#DDE7D7] bg-[#F7FAF5]"
+                                    className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#F7FAF5] border border-[#DDE7D7] text-sm font-medium text-[#0D1410] shadow-[0_2px_8px_rgba(23,34,27,0.03)]"
                                 >
-                                    {tech}
-                                </TechBadge>
+                                    <TechIcon name={tech} />
+                                    <span>{tech}</span>
+                                </div>
                             ))}
                         </div>
                     </div>
@@ -439,15 +404,14 @@ export default function ServicePage({ service, slug }) {
             )}
 
             {/* 5. Soft-Sage Framed 3-Column Solutions Panel */}
-            <section className="py-12 sm:py-16 px-5 sm:px-6 lg:px-8 bg-white">
+            <section className="py-6 sm:py-10 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <div className="rounded-[30px] bg-gradient-to-br from-[#F2F7EE] via-[#F7FAF5] to-[#ECF3E7] border border-[#DCE7D4] p-7 sm:p-11 lg:p-12">
-                        <span className="block font-heading text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-2">
-                            {service.shortTitle || service.title} Solutions
-                        </span>
-                        <h2 className="font-heading text-[1.85rem] sm:text-[2.4rem] font-semibold tracking-[-0.025em] leading-[1.15] text-[#0D1410] max-w-xl mb-10">
-                            How Our {service.shortTitle || service.title} Team Delivers Value
-                        </h2>
+                        <SectionHeader
+                            eyebrow={`${service.shortTitle || service.title} Solutions`}
+                            title={`How our ${service.shortTitle || service.title} team delivers value.`}
+                            className="mb-10"
+                        />
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {valueCards.map((card) => (
@@ -467,16 +431,16 @@ export default function ServicePage({ service, slug }) {
                                             />
                                         </div>
                                         <div className="p-6 pb-4">
-                                            <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-[#0D1410] mb-2 group-hover:text-sage transition-colors">
+                                            <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] mb-2 group-hover:text-sage transition-colors">
                                                 {card.title}
                                             </h3>
-                                            <p className="text-[14px] text-[#455048] leading-[1.65]">
+                                            <p className="text-sm text-ink-muted leading-[1.65]">
                                                 {card.desc}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="px-6 pb-6 pt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-forest group-hover:text-sage transition-colors">
+                                    <div className="px-6 pb-6 pt-2 inline-flex items-center gap-1.5 text-sm font-medium text-forest group-hover:text-sage transition-colors">
                                         <span>Explore Details</span>
                                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                                     </div>
@@ -491,19 +455,15 @@ export default function ServicePage({ service, slug }) {
             {relatedShowcases.length > 0 && (
                 <section
                     data-testid="related-showcases"
-                    className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white"
+                    className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white"
                 >
                     <div className="max-w-7xl mx-auto">
-                        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-                            <div>
-                                <span className="block font-heading text-xs font-semibold uppercase tracking-[0.14em] text-sage mb-2">
-                                    Related Showcases
-                                </span>
-                                <h2 className="font-heading text-[1.85rem] sm:text-[2.3rem] font-semibold tracking-[-0.025em] text-[#0D1410]">
-                                    Selected engineering case studies
-                                </h2>
-                            </div>
-                        </div>
+                        <SectionHeader
+                            eyebrow="Related Showcases"
+                            title="Selected engineering case studies."
+                            description="Inspect representative architectures and product builds delivered with these capabilities."
+                            className="mb-10 sm:mb-12"
+                        />
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {relatedShowcases.map((project) => (
@@ -530,10 +490,10 @@ export default function ServicePage({ service, slug }) {
                                             <p className="text-xs text-ink-muted mb-1">
                                                 {SITE_CONFIG.name} · {project.projectType}
                                             </p>
-                                            <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-[#0D1410] group-hover:text-sage transition-colors">
+                                            <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] group-hover:text-sage transition-colors">
                                                 {project.title}
                                             </h3>
-                                            <p className="mt-2 text-[13.5px] text-[#455048] leading-relaxed line-clamp-2">
+                                            <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
                                                 {project.customDesc}
                                             </p>
                                         </div>
@@ -545,7 +505,7 @@ export default function ServicePage({ service, slug }) {
                         <div className="mt-10">
                             <Link
                                 href="/case-studies"
-                                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#D5E8C7] hover:bg-lime-brand text-forest text-sm font-medium transition-colors"
                             >
                                 Explore Case Studies
                             </Link>
@@ -554,12 +514,15 @@ export default function ServicePage({ service, slug }) {
                 </section>
             )}
 
-            {/* 7. Horizontal Partner Card Carousel ("Choose Codiora Tech as your Partner") */}
-            <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line overflow-x-clip">
+            {/* 7. Service-Specific Horizontal Partner Carousel */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-[#FAFBF8] border-t border-line overflow-x-clip">
                 <div className="max-w-7xl mx-auto">
-                    <h2 className="font-heading text-[1.9rem] sm:text-[2.4rem] font-semibold tracking-[-0.025em] leading-[1.15] text-[#0D1410] max-w-xl mb-10">
-                        Choose Codiora Tech as your {service.shortTitle || service.title} Partner
-                    </h2>
+                    <SectionHeader
+                        eyebrow="Why Codiora Tech"
+                        title={`Choose Codiora Tech as your ${service.shortTitle || service.title} Partner.`}
+                        description={`Three focused reasons clients rely on our engineers for ${service.title.toLowerCase()} initiatives.`}
+                        className="mb-10 sm:mb-12"
+                    />
 
                     <div className="overflow-hidden">
                         <motion.div
@@ -571,7 +534,7 @@ export default function ServicePage({ service, slug }) {
                                     : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
                             }
                         >
-                            {PARTNER_PILLARS.map((pillar) => (
+                            {partnerPillars.map((pillar) => (
                                 <div key={pillar.title} className="w-full shrink-0 pr-1">
                                     <div className="rounded-[26px] bg-gradient-to-br from-[#EEF4E9] via-[#F5F9F2] to-[#E5EFE0] border border-[#D4E3CC] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                                         <div className="lg:col-span-4">
@@ -586,14 +549,14 @@ export default function ServicePage({ service, slug }) {
                                             </div>
                                         </div>
                                         <div className="lg:col-span-8 space-y-5">
-                                            <h3 className="font-heading text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#0D1410]">
+                                            <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                                 {pillar.title}
                                             </h3>
                                             <ul className="space-y-3">
                                                 {pillar.points.map((point) => (
                                                     <li
                                                         key={point}
-                                                        className="flex items-start gap-3 text-[14.5px] sm:text-[15px] text-[#2F3A33] leading-[1.65]"
+                                                        className="flex items-start gap-3 text-sm sm:text-[15px] text-ink-secondary leading-[1.68]"
                                                     >
                                                         <CheckCircle2
                                                             className="w-[18px] h-[18px] text-sage shrink-0 mt-0.5"
@@ -610,14 +573,14 @@ export default function ServicePage({ service, slug }) {
                         </motion.div>
                     </div>
 
-                    <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
                         <Button href={contactHref} variant="primary" size="md" arrow>
                             Book a Call
                         </Button>
 
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2" role="tablist" aria-label="Partner slides">
-                                {PARTNER_PILLARS.map((pillar, idx) => (
+                                {partnerPillars.map((pillar, idx) => (
                                     <button
                                         key={pillar.title}
                                         type="button"
@@ -657,10 +620,10 @@ export default function ServicePage({ service, slug }) {
                 </div>
             </section>
 
-            {/* 8. Explore Other Core Practices */}
+            {/* 8. Explore Other Core Services */}
             <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white border-t border-line">
                 <div className="max-w-7xl mx-auto">
-                    <h2 className="font-heading text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#0D1410] mb-6">
+                    <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410] mb-6">
                         Explore our other core services
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -673,10 +636,10 @@ export default function ServicePage({ service, slug }) {
                                 <span className="font-heading text-xs font-semibold text-sage">
                                     {other.number}
                                 </span>
-                                <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-[#0D1410] mt-1.5 group-hover:text-sage transition-colors">
+                                <h3 className="font-heading text-lg font-medium tracking-[-0.015em] text-[#0D1410] mt-1.5 group-hover:text-sage transition-colors">
                                     {other.title}
                                 </h3>
-                                <p className="text-sm text-[#455048] mt-1.5 leading-relaxed">
+                                <p className="text-sm text-ink-muted mt-1.5 leading-relaxed">
                                     {other.summary}
                                 </p>
                             </Link>
