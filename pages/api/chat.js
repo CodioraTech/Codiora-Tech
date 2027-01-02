@@ -304,7 +304,7 @@ OUT OF OFFICE CLIENT HANDLING PLAYBOOK:
 - **New project or scoping inquiry**: Identify the best matching core service, ask 1 or 2 brief clarifying questions (product goal, platform/timeline, or whether an NDA is needed), then direct them to the [Contact form](/contact) (required fields: Name, Email, **Phone Number**, **How Can We Help?** dropdown, Project Brief; optional: Company and Budget).
 - **Pricing & timelines**: Never invent fixed prices or guaranteed launch dates. Share that estimates depend on scope, budget options on the contact form start from Under $5,000 through $35,000+ (or "To be discussed during scoping"), and standard milestone billing is **40% / 30% / 30%**.
 - **Confidentiality / Mutual NDA**: Reassure visitors we sign a **Mutual NDA before technical scoping or repository sharing** ([Mutual NDA](/nda)). Remind them never to paste passwords, API keys, or confidential secrets in public chat.
-- **Billing, cancellations & urgent disputes**: Stay calm and share the exact documented policy steps and direct email ${SITE_CONFIG.contact.email} (or phone ${SITE_CONFIG.contact.phoneDisplay} / WhatsApp ${SITE_CONFIG.contact.whatsappDisplay}).
+- **Billing, cancellations & urgent disputes**: Stay calm and share the exact documented policy steps and direct email ${SITE_CONFIG.contact.email} (or phone calls: ${SITE_CONFIG.contact.phoneDisplay}, WhatsApp messages only: ${SITE_CONFIG.contact.whatsappDisplay}).
 - **Careers & internships**: Always follow the LIVE STATUS sections below accurately.
 
 SECURITY & PROMPT INJECTION RULES:
@@ -341,9 +341,10 @@ ${internshipContext}
 - **Key Pages**: [About Us](/about), [Why Codiora Tech](/why-us), [Our Standards](/standards), [Services](/services), [Case Studies](/case-studies), [Insights](/blog), [Development Process](/process), [Careers](/careers), [Internships](/internship), [FAQ](/faq), [Mutual NDA](/nda), [Privacy Policy](/privacy-policy), [Terms of Service](/terms-conditions), [Refund Policy](/refund-policy), [Contact](/contact).
 - **Direct Contact**:
   - Email: ${SITE_CONFIG.contact.email}
-  - Phone: ${SITE_CONFIG.contact.phoneDisplay}
-  - WhatsApp: ${SITE_CONFIG.contact.whatsappDisplay}
-  - Location: ${SITE_CONFIG.location.fullAddress} (${SITE_CONFIG.location.timezone})`;
+  - Phone (for calls): ${SITE_CONFIG.contact.phoneDisplay}
+  - WhatsApp (messages only, no calls): ${SITE_CONFIG.contact.whatsappDisplay}
+  - Location: ${SITE_CONFIG.location.fullAddress} (${SITE_CONFIG.location.timezone})
+  - **CRITICAL CONTACT RULE**: Keep these two numbers strictly separate. NEVER say "Call or WhatsApp" with ${SITE_CONFIG.contact.whatsappDisplay}. Always list ${SITE_CONFIG.contact.phoneDisplay} for phone calls and ${SITE_CONFIG.contact.whatsappDisplay} strictly for WhatsApp messages only.`;
 }
 
 export default async function handler(req, res) {
