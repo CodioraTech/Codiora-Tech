@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { servicesData, getCoreServices } from '@/lib/services';
 import { getServicePartnerPillars } from '@/lib/servicePartnerPillars';
+import { getSolutionCardMedia } from '@/lib/serviceDetailMedia';
 import { portfolioBySlug, portfolioProjects } from '@/lib/portfolio';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import SEO from '@/components/SEO';
@@ -153,8 +154,20 @@ function buildOverviewPoints(service) {
 }
 
 function buildValueCards(service, heroImage) {
+    const withDetailMedia = (cards) =>
+        cards.map((card) => {
+            const media = getSolutionCardMedia(service.slug, card.title);
+            if (!media) return card;
+            return {
+                ...card,
+                image: media.src,
+                fit: media.fit,
+                bg: media.bg,
+            };
+        });
+
     if (Array.isArray(service.valueCards) && service.valueCards.length === 3) {
-        return service.valueCards;
+        return withDetailMedia(service.valueCards);
     }
     const fallbacks = [
         heroImage,
@@ -224,9 +237,9 @@ function buildValueCards(service, heroImage) {
                 href: `/contact?service=${encodeURIComponent(service.title)}`,
             });
         }
-        return cards;
+        return withDetailMedia(cards);
     }
-    return [
+    return withDetailMedia([
         {
             title: 'Architecture & Scoping',
             desc: 'Clear system design, API contracts, and data models aligned before building.',
@@ -251,7 +264,7 @@ function buildValueCards(service, heroImage) {
             bg: fallbacks[2].bg || undefined,
             href: '/standards',
         },
-    ];
+    ]);
 }
 
 export default function ServicePage({ service, slug }) {
@@ -461,28 +474,68 @@ export default function ServicePage({ service, slug }) {
                 </div>
             </section>
 
-            {/* 4. Technologies We Work With (Distinct Icon Tiles) */}
+            {/* 4. Technologies We Work With (Continuous Auto-Scrolling Marquee) */}
             {service.technologies?.length > 0 && (
-                <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 bg-white">
-                    <div className="max-w-7xl mx-auto">
+                <section className="py-16 sm:py-20 bg-white overflow-x-clip">
+                    <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
                         <SectionHeader
                             eyebrow="Tech Stack"
                             title="Built on proven tools your team can adopt cleanly."
                             description="Standard, well-supported frameworks, databases, and runtimes selected around your project requirements."
                             className="mb-10"
                         />
+                    </div>
 
-                        <div className="flex flex-wrap gap-3">
-                            {service.technologies.map((tech) => (
-                                <div
-                                    key={tech}
-                                    className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#F7FAF5] border border-[#DDE7D7] text-sm font-medium text-[#0D1410] shadow-[0_2px_8px_rgba(23,34,27,0.03)]"
-                                >
-                                    <TechIcon name={tech} />
-                                    <span>{tech}</span>
+                    <div
+                        className="relative max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 editorial-marquee-group"
+                        aria-label="Technologies we work with"
+                    >
+                        <div
+                            className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"
+                            aria-hidden="true"
+                        />
+                        <div
+                            className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"
+                            aria-hidden="true"
+                        />
+
+                        {(() => {
+                            const repeatCount = Math.max(1, Math.ceil(12 / service.technologies.length));
+                            const segmentItems = Array.from({ length: repeatCount }).flatMap(() => service.technologies);
+                            return (
+                                <div className="editorial-marquee-viewport py-1">
+                                    <div
+                                        className="editorial-marquee-segment gap-3 pr-3"
+                                        style={{ animationDuration: `${Math.max(28, segmentItems.length * 2.4)}s` }}
+                                    >
+                                        {segmentItems.map((tech, i) => (
+                                            <div
+                                                key={`a-${tech}-${i}`}
+                                                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#F7FAF5] border border-[#DDE7D7] text-sm font-medium text-[#0D1410] shadow-[0_2px_8px_rgba(23,34,27,0.03)] whitespace-nowrap shrink-0"
+                                            >
+                                                <TechIcon name={tech} />
+                                                <span>{tech}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div
+                                        className="editorial-marquee-segment editorial-marquee-segment-clone gap-3 pr-3"
+                                        aria-hidden="true"
+                                        style={{ animationDuration: `${Math.max(28, segmentItems.length * 2.4)}s` }}
+                                    >
+                                        {segmentItems.map((tech, i) => (
+                                            <div
+                                                key={`b-${tech}-${i}`}
+                                                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#F7FAF5] border border-[#DDE7D7] text-sm font-medium text-[#0D1410] shadow-[0_2px_8px_rgba(23,34,27,0.03)] whitespace-nowrap shrink-0"
+                                            >
+                                                <TechIcon name={tech} />
+                                                <span>{tech}</span>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
-                            ))}
-                        </div>
+                            );
+                        })()}
                     </div>
                 </section>
             )}
