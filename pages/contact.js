@@ -23,17 +23,17 @@ import Button from '@/components/ui/Button';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const HELP_OPTIONS = [
-    'Launch a custom web app, platform, or SaaS product',
-    'Automate business workflows or add an AI assistant',
-    'Upgrade cloud architecture, deployment, or scalability',
-    'Explore a technical audit or something else',
+    'Build custom software, a web app, or a SaaS platform',
+    'Build an AI-powered product, LLM app, or RAG assistant',
+    'Automate business workflows, CRM/ERP ops, or AI agents',
+    'Architect data pipelines, cloud infrastructure, or something else',
 ];
 
 const PROJECT_TYPES = [
-    'Software Development',
-    'AI Engineering',
-    'AI Automation',
-    'Cloud Engineering',
+    'Custom Software Development',
+    'Applied AI Engineering',
+    'Business Automation',
+    'Data & Cloud Infrastructure',
     'Other',
 ];
 
@@ -46,18 +46,32 @@ const BUDGET_RANGES = [
 ];
 
 const SERVICE_QUERY_MAP = {
-    'software development': 'Software Development',
-    'enterprise apps': 'Software Development',
-    'full-stack enterprise applications': 'Software Development',
-    'web architecture': 'Software Development',
-    'web development': 'Software Development',
-    'ai engineering': 'AI Engineering',
-    'ai automation': 'AI Automation',
-    'ai & business automation': 'AI Automation',
-    'ai automation & intelligent agents': 'AI Automation',
-    'data automation': 'AI Automation',
-    'cloud engineering': 'Cloud Engineering',
-    'devops & cloud': 'Cloud Engineering',
+    'custom software development': 'Custom Software Development',
+    'software development': 'Custom Software Development',
+    'enterprise apps': 'Custom Software Development',
+    'enterprise web & saas applications': 'Custom Software Development',
+    'full-stack enterprise applications': 'Custom Software Development',
+    'web architecture': 'Custom Software Development',
+    'web architecture & frontend engineering': 'Custom Software Development',
+    'web development': 'Custom Software Development',
+    'mobile application engineering': 'Custom Software Development',
+    'mobile engineering': 'Custom Software Development',
+    'product design & ui/ux systems': 'Custom Software Development',
+    'ui/ux systems': 'Custom Software Development',
+    'technical seo & web performance': 'Custom Software Development',
+    'technical seo': 'Custom Software Development',
+    'applied ai engineering': 'Applied AI Engineering',
+    'ai engineering': 'Applied AI Engineering',
+    'business automation': 'Business Automation',
+    'ai automation': 'Business Automation',
+    'ai & business automation': 'Business Automation',
+    'ai automation & intelligent agents': 'Business Automation',
+    'enterprise data automation & integration': 'Business Automation',
+    'data automation': 'Business Automation',
+    'data & cloud infrastructure': 'Data & Cloud Infrastructure',
+    'cloud engineering': 'Data & Cloud Infrastructure',
+    'devops & cloud operations': 'Data & Cloud Infrastructure',
+    'devops & cloud': 'Data & Cloud Infrastructure',
 };
 
 export default function Contact() {

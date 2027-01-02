@@ -48,6 +48,38 @@ const SVG_MARKS = {
             <path d="M7 10h5m-2.5 0v7M17 11.4c-.5-.5-1.1-.8-1.9-.8-1 0-1.6.5-1.6 1.2 0 .8.6 1.1 1.7 1.5 1.3.4 2.1 1 2.1 2.1 0 1.2-1 2-2.4 2-1 0-1.8-.3-2.4-.9" stroke="#FFF" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
     ),
+    javascript: (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#F7DF1E" />
+            <path d="M11 10.5v4.6c0 1.3-.7 2-1.9 2-.7 0-1.2-.3-1.6-.8M17.5 11.6c-.4-.5-1-.8-1.7-.8-.9 0-1.5.5-1.5 1.2 0 .7.5 1 1.6 1.4 1.2.4 1.9.9 1.9 1.9 0 1.1-.9 1.8-2.2 1.8-1 0-1.7-.3-2.2-1" stroke="#17221B" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+    ),
+    mysql: (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="#00758F" />
+            <path d="M4.5 6.5v5.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6.5" stroke="#00758F" strokeWidth="1.6" />
+            <path d="M4.5 12v5.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" stroke="#F29111" strokeWidth="1.6" />
+        </svg>
+    ),
+    mariadb: (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="#003545" />
+            <path d="M4.5 6.5v5.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6.5" stroke="#003545" strokeWidth="1.6" />
+            <path d="M4.5 12v5.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" stroke="#C0765A" strokeWidth="1.6" />
+        </svg>
+    ),
+    graphql: (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+            <path d="M12 3L19.8 7.5v9L12 21l-7.8-4.5v-9L12 3z" stroke="#E10098" strokeWidth="1.5" />
+            <path d="M12 3L19.8 16.5H4.2L12 3z" stroke="#E10098" strokeWidth="1.1" opacity="0.65" />
+            <circle cx="12" cy="3" r="1.5" fill="#E10098" />
+            <circle cx="19.8" cy="7.5" r="1.5" fill="#E10098" />
+            <circle cx="19.8" cy="16.5" r="1.5" fill="#E10098" />
+            <circle cx="12" cy="21" r="1.5" fill="#E10098" />
+            <circle cx="4.2" cy="16.5" r="1.5" fill="#E10098" />
+            <circle cx="4.2" cy="7.5" r="1.5" fill="#E10098" />
+        </svg>
+    ),
     'tailwind css': (
         <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
             <path d="M6.8 10.6C7.6 7.8 9.4 6.5 12 6.5c3.8 0 4.3 2.8 6.2 3.3 1.3.3 2.4-.2 3.3-1.4-.8 2.8-2.6 4.1-5.2 4.1-3.8 0-4.3-2.8-6.2-3.3-1.3-.3-2.4.2-3.3 1.4zM2.5 15.8c.8-2.8 2.6-4.1 5.2-4.1 3.8 0 4.3 2.8 6.2 3.3 1.3.3 2.4-.2 3.3-1.4-.8 2.8-2.6 4.1-5.2 4.1-3.8 0-4.3-2.8-6.2-3.3-1.3-.3-2.4.2-3.3 1.4z" fill="#0EA5E9" />
