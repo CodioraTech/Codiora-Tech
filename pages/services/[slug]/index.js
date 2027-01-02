@@ -71,10 +71,10 @@ const DEFAULT_HERO_IMAGES = {
         bg: '#2068b4',
     },
     'web-architecture': {
-        src: '/images/services/web-architecture-frontend-engineering.webp',
-        alt: 'Web architecture diagram connecting frontend interface, security layer, microservices, cloud, and database',
-        fit: 'contain',
-        bg: '#FFFFFF',
+        src: '/images/services/web-architecture-frontend-engineering-v2.webp',
+        alt: 'Architectural blueprint concept sketch representing structured design and engineering',
+        fit: 'cover',
+        bg: '#f2f2f2',
     },
     'web-scraping': {
         src: '/images/services/enterprise-data-automation-integration.webp',
