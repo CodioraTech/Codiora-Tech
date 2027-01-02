@@ -19,7 +19,7 @@ const TERMS_PILLARS = [
     { icon: FileText, value: '40 / 30 / 30', label: 'Structured Milestone Schedule' },
     { icon: ShieldCheck, value: 'Clear IP', label: 'Client Code & Platform Ownership' },
     { icon: Scale, value: 'Written SOW', label: 'Balanced Commercial Governance' },
-    { icon: Globe, value: '30-Day Notice', label: 'Advance Material Revision Notice' },
+    { icon: Globe, value: '30 Day Notice', label: 'Advance Material Revision Notice' },
 ];
 
 const PAYMENT_PHASES = [
@@ -60,14 +60,20 @@ const LIABILITY_ITEMS = [
 ];
 
 const TERMS_TOC = [
-    { id: 'acceptance', number: '01', title: 'Acceptance of Terms' },
-    { id: 'ip', number: '02', title: 'Intellectual Property' },
-    { id: 'responsibilities', number: '03', title: 'User Responsibilities' },
-    { id: 'payment-terms', number: '04', title: 'Payment Terms & Schedule' },
-    { id: 'liability', number: '05', title: 'Limitation of Liability' },
-    { id: 'governing-law', number: '06', title: 'Governing Law' },
-    { id: 'changes', number: '07', title: 'Changes to Terms' },
-    { id: 'termination', number: '08', title: 'Termination' },
+    { id: 'acceptance', number: '01', title: 'Acceptance of Terms & Terminology' },
+    { id: 'cookies', number: '02', title: 'Cookies' },
+    { id: 'ip', number: '03', title: 'Intellectual Property & License' },
+    { id: 'responsibilities', number: '04', title: 'User Responsibilities' },
+    { id: 'payment-terms', number: '05', title: 'Payment Terms & Schedule' },
+    { id: 'comments', number: '06', title: 'Comments & User Content' },
+    { id: 'hyperlinking', number: '07', title: 'Hyperlinking to Our Content' },
+    { id: 'iframes', number: '08', title: 'iFrames & Content Liability' },
+    { id: 'reservation', number: '09', title: 'Reservation of Rights & Link Removal' },
+    { id: 'liability', number: '10', title: 'Limitation of Liability' },
+    { id: 'disclaimer', number: '11', title: 'Disclaimer' },
+    { id: 'governing-law', number: '12', title: 'Governing Law' },
+    { id: 'changes', number: '13', title: 'Changes to Terms' },
+    { id: 'termination', number: '14', title: 'Termination' },
 ];
 
 export default function TermsConditions() {
@@ -75,7 +81,7 @@ export default function TermsConditions() {
         <>
             <SEO
                 title="Terms of Service & Conditions | Codiora Tech"
-                description="User Agreement and Terms & Conditions governing the Codiora Tech website, intellectual property, 40/30/30 milestone payments, liability, and project governance."
+                description="User Agreement and Terms & Conditions governing https://codioratech.com, intellectual property, cookies, hyperlinking, disclaimer, 40/30/30 milestone payments, and liability."
                 canonicalPath="/terms-conditions"
                 breadcrumbs={[{ label: 'Terms of Service', href: '/terms-conditions' }]}
             />
@@ -83,7 +89,7 @@ export default function TermsConditions() {
             <PageHeader
                 eyebrow="User Agreement"
                 title="Terms & Conditions"
-                description="Clear terms governing your access to the Codiora Tech website, intellectual property rights, milestone billing schedules, and client engagement standards. Last Updated: January 14, 2026."
+                description="Clear terms governing your access to https://codioratech.com, intellectual property rights, hyperlinking policies, milestone billing schedules, and client engagement standards. Last Updated: January 14, 2026."
                 breadcrumbs={[{ label: 'Terms of Service', href: '/terms-conditions' }]}
                 compact
             />
@@ -174,7 +180,7 @@ export default function TermsConditions() {
                     </aside>
 
                     <div className="lg:col-span-8 space-y-6">
-                        {/* 01. Acceptance of Terms */}
+                        {/* 01. Acceptance of Terms & Terminology */}
                         <article
                             id="acceptance"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
@@ -184,17 +190,22 @@ export default function TermsConditions() {
                                     01
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
-                                    Acceptance of Terms
+                                    Acceptance of Terms &amp; Terminology
                                 </h2>
                             </div>
-                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75]">
-                                By accessing or using the website operated by {SITE_CONFIG.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) at {SITE_CONFIG.domain}, you agree to be bound by these Terms and Conditions and applicable laws. If you disagree with any part of the terms, then you may not access the Service. Commissioned software, AI, and consulting engagements may additionally be governed by a signed Master Services Agreement (MSA) or Statement of Work (SOW).
-                            </p>
+                            <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75]">
+                                <p>
+                                    These terms and conditions outline the rules and regulations for the use of {SITE_CONFIG.name}&apos;s website, located at {SITE_CONFIG.domain}/. By accessing this website we assume you accept these terms and conditions. Do not continue to use codioratech.com if you do not agree to all of the terms and conditions stated on this page. Commissioned software, AI, and consulting engagements may additionally be governed by a signed Master Services Agreement (MSA) or Statement of Work (SOW).
+                                </p>
+                                <p>
+                                    The following terminology applies to these Terms and Conditions, Privacy Statement and Disclaimer Notice, and all Agreements: &ldquo;Client&rdquo;, &ldquo;You&rdquo;, and &ldquo;Your&rdquo; refer to you, the person logging on to this website and compliant with the Company&apos;s terms and conditions. &ldquo;The Company&rdquo;, &ldquo;Ourselves&rdquo;, &ldquo;We&rdquo;, &ldquo;Our&rdquo;, and &ldquo;Us&rdquo; refer to {SITE_CONFIG.name}. &ldquo;Party&rdquo;, &ldquo;Parties&rdquo;, or &ldquo;Us&rdquo; refers to both the Client and ourselves. All terms refer to the offer, acceptance, and consideration of payment necessary to undertake the process of our assistance to the Client in the most appropriate manner for the express purpose of meeting the Client&apos;s needs in respect of provision of the Company&apos;s stated services, in accordance with and subject to applicable law, including prevailing law of Bangladesh where applicable. Any use of the above terminology or other words in the singular, plural, capitalization, and/or he/she or they are taken as interchangeable and therefore as referring to the same.
+                                </p>
+                            </div>
                         </article>
 
-                        {/* 02. Intellectual Property */}
+                        {/* 02. Cookies */}
                         <article
-                            id="ip"
+                            id="cookies"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
                         >
                             <div className="flex items-center gap-3 mb-3.5">
@@ -202,22 +213,74 @@ export default function TermsConditions() {
                                     02
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
-                                    Intellectual Property
+                                    Cookies
                                 </h2>
                             </div>
-                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75]">
-                                The Service and its original content, features, and functionality are and will remain the exclusive property of {SITE_CONFIG.name} and its licensors. The Service is protected by copyright, trademark, and other laws of both the United States and foreign countries. For commissioned client builds, full source code and intellectual property ownership transfer according to the agreed project contract upon completion of final milestone payments.
-                            </p>
+                            <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75]">
+                                <p>
+                                    We employ the use of cookies. By accessing codioratech.com, you agree to the use of cookies in accordance with the {SITE_CONFIG.name}{' '}
+                                    <Link
+                                        href="/privacy-policy"
+                                        className="font-semibold text-forest underline decoration-[#B8E986] decoration-2 underline-offset-2 hover:text-sage"
+                                    >
+                                        Privacy Policy
+                                    </Link>
+                                    .
+                                </p>
+                                <p>
+                                    Most interactive websites use cookies to retrieve user details for each visit. Cookies are used by our website to enable the functionality of certain areas and make it easier for people visiting our website. Optional analytics cookies remain off until accepted, and some affiliate or advertising partners may also use cookies on external platforms.
+                                </p>
+                            </div>
                         </article>
 
-                        {/* 03. User Responsibilities */}
+                        {/* 03. Intellectual Property & License */}
+                        <article
+                            id="ip"
+                            className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
+                        >
+                            <div className="flex items-center gap-3 mb-3.5">
+                                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
+                                    03
+                                </span>
+                                <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                    Intellectual Property &amp; License
+                                </h2>
+                            </div>
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
+                                Unless otherwise stated, {SITE_CONFIG.name} and/or its licensors own the intellectual property rights for all material on codioratech.com. All intellectual property rights are reserved. The Service is protected by copyright, trademark, and other laws of both the United States and foreign countries. You may access material from codioratech.com for your own personal use, subject to restrictions set in these terms and conditions. For commissioned client builds, full source code and intellectual property ownership transfer according to the agreed project contract upon completion of final milestone payments.
+                            </p>
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
+                                You must not:
+                            </p>
+                            <ul className="space-y-3 bg-[#F9FAF8] border border-line rounded-2xl p-5 sm:p-6">
+                                {[
+                                    'Republish material from codioratech.com.',
+                                    'Sell, rent, or sub license material from codioratech.com.',
+                                    'Reproduce, duplicate, or copy material from codioratech.com.',
+                                    'Redistribute content from codioratech.com.',
+                                ].map((item) => (
+                                    <li
+                                        key={item}
+                                        className="flex items-start gap-2.5 text-sm text-forest leading-relaxed"
+                                    >
+                                        <CheckCircle2
+                                            className="w-4 h-4 text-sage shrink-0 mt-0.5"
+                                            aria-hidden="true"
+                                        />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </article>
+
+                        {/* 04. User Responsibilities */}
                         <article
                             id="responsibilities"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
                         >
                             <div className="flex items-center gap-3 mb-3.5">
                                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
-                                    03
+                                    04
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                     User Responsibilities
@@ -247,14 +310,14 @@ export default function TermsConditions() {
                             </ul>
                         </article>
 
-                        {/* 04. Payment Terms & Schedule */}
+                        {/* 05. Payment Terms & Schedule */}
                         <article
                             id="payment-terms"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
                         >
                             <div className="flex items-center gap-3 mb-3.5">
                                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
-                                    04
+                                    05
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                     Payment Terms &amp; Schedule
@@ -288,21 +351,173 @@ export default function TermsConditions() {
                             </p>
                         </article>
 
-                        {/* 05. Limitation of Liability */}
+                        {/* 06. Comments & User Content */}
+                        <article
+                            id="comments"
+                            className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
+                        >
+                            <div className="flex items-center gap-3 mb-3.5">
+                                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
+                                    06
+                                </span>
+                                <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                    Comments &amp; User Content
+                                </h2>
+                            </div>
+                            <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
+                                <p>
+                                    Where parts of this website offer an opportunity for users to post and exchange opinions and information, {SITE_CONFIG.name} does not filter, edit, publish, or review Comments prior to their presence on the website. Comments do not reflect the views and opinions of {SITE_CONFIG.name}, its agents, and/or affiliates; they reflect the views and opinions of the person who posts them. To the extent permitted by applicable laws, {SITE_CONFIG.name} shall not be liable for the Comments or for any liability, damages, or expenses caused and/or suffered as a result of any use, posting, or appearance of the Comments on this website.
+                                </p>
+                                <p>
+                                    {SITE_CONFIG.name} reserves the right to monitor all Comments and to remove any Comments which can be considered inappropriate, offensive, or cause a breach of these Terms and Conditions. You warrant and represent that:
+                                </p>
+                            </div>
+                            <ul className="space-y-3 bg-[#F9FAF8] border border-line rounded-2xl p-5 sm:p-6 mb-4">
+                                {[
+                                    'You are entitled to post the Comments on our website and have all necessary licenses and consents to do so.',
+                                    'The Comments do not invade any intellectual property right, including without limitation copyright, patent, or trademark of any third party.',
+                                    'The Comments do not contain any defamatory, libelous, offensive, indecent, or otherwise unlawful material which is an invasion of privacy.',
+                                    'The Comments will not be used to solicit or promote business or custom or present commercial activities or unlawful activity.',
+                                ].map((item) => (
+                                    <li
+                                        key={item}
+                                        className="flex items-start gap-2.5 text-sm text-forest leading-relaxed"
+                                    >
+                                        <CheckCircle2
+                                            className="w-4 h-4 text-sage shrink-0 mt-0.5"
+                                            aria-hidden="true"
+                                        />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75]">
+                                You hereby grant {SITE_CONFIG.name} a non exclusive license to use, reproduce, edit, and authorize others to use, reproduce, and edit any of your Comments in any and all forms, formats, or media.
+                            </p>
+                        </article>
+
+                        {/* 07. Hyperlinking to Our Content */}
+                        <article
+                            id="hyperlinking"
+                            className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
+                        >
+                            <div className="flex items-center gap-3 mb-3.5">
+                                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
+                                    07
+                                </span>
+                                <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                    Hyperlinking to Our Content
+                                </h2>
+                            </div>
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
+                                The following organizations may link to our website without prior written approval:
+                            </p>
+                            <ul className="space-y-2.5 bg-[#F9FAF8] border border-line rounded-2xl p-5 mb-4">
+                                {[
+                                    'Government agencies.',
+                                    'Search engines.',
+                                    'News organizations.',
+                                    'Online directory distributors may link to our website in the same manner as they hyperlink to the websites of other listed businesses.',
+                                    'System wide Accredited Businesses except soliciting non profit organizations, charity shopping malls, and charity fundraising groups which may not hyperlink to our website.',
+                                ].map((item) => (
+                                    <li key={item} className="flex items-start gap-2.5 text-sm text-forest leading-relaxed">
+                                        <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
+                                These organizations may link to our home page, to publications, or to other website information so long as the link: (a) is not in any way deceptive; (b) does not falsely imply sponsorship, endorsement, or approval of the linking party and its products and/or services; and (c) fits within the context of the linking party&apos;s site. We may also consider and approve link requests from:
+                            </p>
+                            <ul className="space-y-2.5 bg-[#F9FAF8] border border-line rounded-2xl p-5 mb-4">
+                                {[
+                                    'Commonly known consumer and/or business information sources.',
+                                    'dot.com community sites.',
+                                    'Associations or other groups representing charities.',
+                                    'Online directory distributors and internet portals.',
+                                    'Accounting, law, and consulting firms.',
+                                    'Educational institutions and trade associations.',
+                                ].map((item) => (
+                                    <li key={item} className="flex items-start gap-2.5 text-sm text-forest leading-relaxed">
+                                        <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75]">
+                                <p>
+                                    We will approve link requests from these organizations if we decide that: (a) the link would not make us look unfavorably to ourselves or to our accredited businesses; (b) the organization does not have any negative records with us; (c) the benefit to us from the visibility of the hyperlink compensates the absence of {SITE_CONFIG.name}; and (d) the link is in the context of general resource information.
+                                </p>
+                                <p>
+                                    If you are one of the organizations listed above and are interested in linking to our website, please email {SITE_CONFIG.contact.email} with your name, organization name, contact information, your site URL, a list of any URLs from which you intend to link to our website, and a list of the URLs on our site to which you would like to link. Please allow 2 to 3 weeks for a response.
+                                </p>
+                                <p>
+                                    Approved organizations may hyperlink to our website by use of our corporate name, by use of the uniform resource locator being linked to, or by use of any other description of our website that makes sense within the context and format of content on the linking party&apos;s site. No use of {SITE_CONFIG.name}&apos;s logo or other artwork will be allowed for linking absent a trademark license agreement.
+                                </p>
+                            </div>
+                        </article>
+
+                        {/* 08. iFrames & Content Liability */}
+                        <article
+                            id="iframes"
+                            className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
+                        >
+                            <div className="flex items-center gap-3 mb-3.5">
+                                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
+                                    08
+                                </span>
+                                <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                    iFrames &amp; Content Liability
+                                </h2>
+                            </div>
+                            <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75]">
+                                <p>
+                                    <strong>iFrames:</strong> Without prior approval and written permission, you may not create frames around our web pages that alter in any way the visual presentation or appearance of our website.
+                                </p>
+                                <p>
+                                    <strong>Content Liability:</strong> We shall not be held responsible for any content that appears on your website. You agree to protect and defend us against all claims arising on your website. No link(s) should appear on any website that may be interpreted as libelous, obscene, or criminal, or which infringes, otherwise violates, or advocates the infringement or other violation of any third party rights.
+                                </p>
+                            </div>
+                        </article>
+
+                        {/* 09. Reservation of Rights & Link Removal */}
+                        <article
+                            id="reservation"
+                            className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
+                        >
+                            <div className="flex items-center gap-3 mb-3.5">
+                                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
+                                    09
+                                </span>
+                                <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                    Reservation of Rights &amp; Link Removal
+                                </h2>
+                            </div>
+                            <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75]">
+                                <p>
+                                    We reserve the right to request that you remove all links or any particular link to our website. You agree to immediately remove all links to our website upon request. We also reserve the right to amend these terms and conditions and this linking policy at any time. By continuously linking to our website, you agree to be bound to and follow these linking terms and conditions.
+                                </p>
+                                <p>
+                                    If you find any link on our website that is offensive for any reason, you are free to contact and inform us at any moment. We will consider requests to remove links, but we are not obligated to do so or to respond to you directly. We do not ensure that the information on this website is correct, we do not warrant its completeness or accuracy, nor do we promise to ensure that the website remains available or that the material on the website is kept up to date.
+                                </p>
+                            </div>
+                        </article>
+
+                        {/* 10. Limitation of Liability */}
                         <article
                             id="liability"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
                         >
                             <div className="flex items-center gap-3 mb-3.5">
                                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
-                                    05
+                                    10
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                     Limitation of Liability
                                 </h2>
                             </div>
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-5">
-                                This website and its informational content (including responses from our AI assistant) are provided on an &ldquo;as is&rdquo; basis. In no event shall {SITE_CONFIG.name}, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from:
+                                This website and its informational content (including responses from our AI assistant) are provided on an &ldquo;as is&rdquo; basis. In no event shall {SITE_CONFIG.name}, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of profits, data, use, goodwill, or other intangible losses, resulting from:
                             </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                 {LIABILITY_ITEMS.map((item) => (
@@ -319,32 +534,66 @@ export default function TermsConditions() {
                             </div>
                         </article>
 
-                        {/* 06. Governing Law */}
+                        {/* 11. Disclaimer */}
+                        <article
+                            id="disclaimer"
+                            className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
+                        >
+                            <div className="flex items-center gap-3 mb-3.5">
+                                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
+                                    11
+                                </span>
+                                <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
+                                    Disclaimer
+                                </h2>
+                            </div>
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
+                                To the maximum extent permitted by applicable law, we exclude all representations, warranties, and conditions relating to our website and the use of this website. Nothing in this disclaimer will:
+                            </p>
+                            <ul className="space-y-3 bg-[#F9FAF8] border border-line rounded-2xl p-5 sm:p-6 mb-4">
+                                {[
+                                    'Limit or exclude our or your liability for death or personal injury.',
+                                    'Limit or exclude our or your liability for fraud or fraudulent misrepresentation.',
+                                    'Limit any of our or your liabilities in any way that is not permitted under applicable law.',
+                                    'Exclude any of our or your liabilities that may not be excluded under applicable law.',
+                                ].map((item) => (
+                                    <li key={item} className="flex items-start gap-2.5 text-sm text-forest leading-relaxed">
+                                        <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="text-sm sm:text-base text-ink-secondary leading-[1.75]">
+                                The limitations and prohibitions of liability set in this Section and elsewhere in this disclaimer: (a) are subject to the preceding paragraph; and (b) govern all liabilities arising under the disclaimer, including liabilities arising in contract, in tort, and for breach of statutory duty. As long as the website and the information and services on the website are provided free of charge, we will not be liable for any loss or damage of any nature.
+                            </p>
+                        </article>
+
+                        {/* 12. Governing Law */}
                         <article
                             id="governing-law"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
                         >
                             <div className="flex items-center gap-3 mb-3.5">
                                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
-                                    06
+                                    12
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                     Governing Law
                                 </h2>
                             </div>
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.75]">
-                                These Terms shall be governed and construed in accordance with the laws of California, United States, without regard to its conflict of law provisions. Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights.
+                                These Terms shall be governed and construed in accordance with the laws of California, United States, without regard to its conflict of law provisions (unless a separate signed agreement designates the prevailing laws of Bangladesh or another jurisdiction). Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights.
                             </p>
                         </article>
 
-                        {/* 07. Changes to Terms */}
+                        {/* 13. Changes to Terms */}
                         <article
                             id="changes"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
                         >
                             <div className="flex items-center gap-3 mb-3.5">
                                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
-                                    07
+                                    13
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                     Changes to Terms
@@ -355,21 +604,21 @@ export default function TermsConditions() {
                             </p>
                         </article>
 
-                        {/* 08. Termination */}
+                        {/* 14. Termination */}
                         <article
                             id="termination"
                             className="scroll-mt-28 bg-white border border-line rounded-[26px] p-7 sm:p-9 shadow-soft"
                         >
                             <div className="flex items-center gap-3 mb-3.5">
                                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E3EEDB] text-forest font-heading text-xs font-bold shrink-0">
-                                    08
+                                    14
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
                                     Termination
                                 </h2>
                             </div>
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.75]">
-                                We may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.
+                                We may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity, and limitations of liability.
                             </p>
                         </article>
 

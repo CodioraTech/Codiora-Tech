@@ -392,7 +392,7 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         expect(termsText).toContain('30%');
         expect(termsText).toContain('California, United States');
         expect(termsText).toContain('30 days');
-        await expect(page.locator('main a[href="/privacy-policy"]')).toBeVisible();
+        await expect(page.locator('main a[href="/privacy-policy"]').first()).toBeVisible();
 
         await page.goto('/refund-policy', { waitUntil: 'domcontentloaded' });
         const refundText = await page.locator('main').innerText();
