@@ -309,6 +309,75 @@ export default function About() {
                 </div>
             </section>
 
+            {/* Culture & Shared Milestones Visual Section */}
+            <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white border-b border-line">
+                <div className="max-w-7xl mx-auto">
+                    <SectionHeader
+                        eyebrow="Our People & Culture"
+                        title="Celebrating progress, built on genuine teamwork."
+                        description="Shipping reliable software takes focus, trust, and people who genuinely care about getting the details right. We celebrate every clean launch and milestone together."
+                        className="mb-10 sm:mb-12"
+                    />
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <ScrollReveal y={22} className="lg:col-span-5 space-y-5 order-2 lg:order-1">
+                            <div className="rounded-[26px] bg-gradient-to-br from-[#F2F7EE] via-[#F7FAF5] to-[#ECF3E7] border border-[#DCE7D4] p-7 sm:p-8 space-y-5">
+                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
+                                    How We Work Together
+                                </span>
+                                <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410] leading-snug">
+                                    A supportive team culture focused on quality and shared growth.
+                                </h3>
+                                <ul className="space-y-3.5 text-sm text-[#455048] leading-relaxed">
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle2 className="w-[18px] h-[18px] text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>
+                                            <strong className="font-semibold text-[#0D1410]">Ownership mindset:</strong>{' '}
+                                            Every engineer understands the product goal and stands behind what ships.
+                                        </span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle2 className="w-[18px] h-[18px] text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>
+                                            <strong className="font-semibold text-[#0D1410]">Open collaboration:</strong>{' '}
+                                            Constructive code reviews and candid technical discussions keep quality high.
+                                        </span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle2 className="w-[18px] h-[18px] text-sage shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>
+                                            <strong className="font-semibold text-[#0D1410]">Continuous learning:</strong>{' '}
+                                            We stay curious across modern web, AI, automation, and cloud engineering.
+                                        </span>
+                                    </li>
+                                </ul>
+
+                                <div className="pt-2 flex flex-wrap gap-3">
+                                    <Button href="/culture" variant="primary" size="sm" arrow>
+                                        Explore Our Culture
+                                    </Button>
+                                    <Button href="/careers" variant="secondary" size="sm">
+                                        View Careers
+                                    </Button>
+                                </div>
+                            </div>
+                        </ScrollReveal>
+
+                        <ScrollReveal y={22} delay={0.08} className="lg:col-span-7 order-1 lg:order-2">
+                            <div className="relative aspect-[16/9.2] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card">
+                                <Image
+                                    src="/images/why/team-celebration.webp"
+                                    alt="Smiling team members celebrating a successful milestone together inside a bright glass-walled office"
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 60vw"
+                                    className="object-cover object-top"
+                                />
+                            </div>
+                        </ScrollReveal>
+                    </div>
+                </div>
+            </section>
+
             {/* Verified Founder Message */}
             <section className="py-16 sm:py-24 px-5 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-5xl mx-auto">
