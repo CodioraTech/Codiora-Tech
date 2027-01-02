@@ -4,7 +4,6 @@ import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHeader from '@/components/ui/PageHeader';
 import SectionHeader from '@/components/ui/SectionHeader';
-import TechBadge from '@/components/ui/TechBadge';
 import CtaSection from '@/components/ui/CtaSection';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives';
 import { portfolioProjects } from '@/lib/portfolio';
@@ -94,16 +93,6 @@ export default function CaseStudiesPage() {
                                         <p className="text-sm text-ink-muted leading-[1.65] max-w-xl">
                                             {project.solution || project.objective}
                                         </p>
-
-                                        {project.technologies?.length > 0 && (
-                                            <div className="flex flex-wrap gap-2 pt-1">
-                                                {project.technologies.slice(0, 4).map((tech) => (
-                                                    <TechBadge key={tech} variant="light">
-                                                        {tech}
-                                                    </TechBadge>
-                                                ))}
-                                            </div>
-                                        )}
 
                                         <div className="pt-2">
                                             <Link

@@ -24,17 +24,10 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const HELP_OPTIONS = [
     'Build custom software, a web app, or a SaaS platform',
-    'Build an AI-powered product, LLM app, or RAG assistant',
+    'Build an AI powered product, LLM app, or RAG assistant',
     'Automate business workflows, CRM/ERP ops, or AI agents',
-    'Architect data pipelines, cloud infrastructure, or something else',
-];
-
-const PROJECT_TYPES = [
-    'Custom Software Development',
-    'Applied AI Engineering',
-    'Business Automation',
-    'Data & Cloud Infrastructure',
-    'Other',
+    'Architect data pipelines, cloud infrastructure, or DevOps',
+    'Explore a technical audit or something else',
 ];
 
 const BUDGET_RANGES = [
@@ -46,32 +39,32 @@ const BUDGET_RANGES = [
 ];
 
 const SERVICE_QUERY_MAP = {
-    'custom software development': 'Custom Software Development',
-    'software development': 'Custom Software Development',
-    'enterprise apps': 'Custom Software Development',
-    'enterprise web & saas applications': 'Custom Software Development',
-    'full-stack enterprise applications': 'Custom Software Development',
-    'web architecture': 'Custom Software Development',
-    'web architecture & frontend engineering': 'Custom Software Development',
-    'web development': 'Custom Software Development',
-    'mobile application engineering': 'Custom Software Development',
-    'mobile engineering': 'Custom Software Development',
-    'product design & ui/ux systems': 'Custom Software Development',
-    'ui/ux systems': 'Custom Software Development',
-    'technical seo & web performance': 'Custom Software Development',
-    'technical seo': 'Custom Software Development',
-    'applied ai engineering': 'Applied AI Engineering',
-    'ai engineering': 'Applied AI Engineering',
-    'business automation': 'Business Automation',
-    'ai automation': 'Business Automation',
-    'ai & business automation': 'Business Automation',
-    'ai automation & intelligent agents': 'Business Automation',
-    'enterprise data automation & integration': 'Business Automation',
-    'data automation': 'Business Automation',
-    'data & cloud infrastructure': 'Data & Cloud Infrastructure',
-    'cloud engineering': 'Data & Cloud Infrastructure',
-    'devops & cloud operations': 'Data & Cloud Infrastructure',
-    'devops & cloud': 'Data & Cloud Infrastructure',
+    'custom software development': HELP_OPTIONS[0],
+    'software development': HELP_OPTIONS[0],
+    'enterprise apps': HELP_OPTIONS[0],
+    'enterprise web & saas applications': HELP_OPTIONS[0],
+    'full-stack enterprise applications': HELP_OPTIONS[0],
+    'web architecture': HELP_OPTIONS[0],
+    'web architecture & frontend engineering': HELP_OPTIONS[0],
+    'web development': HELP_OPTIONS[0],
+    'mobile application engineering': HELP_OPTIONS[0],
+    'mobile engineering': HELP_OPTIONS[0],
+    'product design & ui/ux systems': HELP_OPTIONS[0],
+    'ui/ux systems': HELP_OPTIONS[0],
+    'technical seo & web performance': HELP_OPTIONS[0],
+    'technical seo': HELP_OPTIONS[0],
+    'applied ai engineering': HELP_OPTIONS[1],
+    'ai engineering': HELP_OPTIONS[1],
+    'business automation': HELP_OPTIONS[2],
+    'ai automation': HELP_OPTIONS[2],
+    'ai & business automation': HELP_OPTIONS[2],
+    'ai automation & intelligent agents': HELP_OPTIONS[2],
+    'enterprise data automation & integration': HELP_OPTIONS[2],
+    'data automation': HELP_OPTIONS[2],
+    'data & cloud infrastructure': HELP_OPTIONS[3],
+    'cloud engineering': HELP_OPTIONS[3],
+    'devops & cloud operations': HELP_OPTIONS[3],
+    'devops & cloud': HELP_OPTIONS[3],
 };
 
 export default function Contact() {
@@ -82,7 +75,6 @@ export default function Contact() {
 
     const [status, setStatus] = useState('idle'); // idle | submitting | success | error
     const [errorMessage, setErrorMessage] = useState('');
-    const [selectedProjectType, setSelectedProjectType] = useState('');
     const [selectedHelpOption, setSelectedHelpOption] = useState('');
 
     useEffect(() => {
@@ -91,9 +83,9 @@ export default function Contact() {
             const raw = decodeURIComponent(String(router.query.service)).trim();
             const mapped = SERVICE_QUERY_MAP[raw.toLowerCase()];
             if (mapped) {
-                setSelectedProjectType(mapped);
-            } else if (PROJECT_TYPES.includes(raw)) {
-                setSelectedProjectType(raw);
+                setSelectedHelpOption(mapped);
+            } else if (HELP_OPTIONS.includes(raw)) {
+                setSelectedHelpOption(raw);
             }
         }
     }, [router.isReady, router.query.service]);
@@ -108,7 +100,6 @@ export default function Contact() {
         const company = String(formData.get('company') || '').trim();
         const phone = String(formData.get('phone') || '').trim();
         const helpGoal = String(formData.get('how_can_we_help') || selectedHelpOption || '').trim();
-        const projectType = String(formData.get('project_type') || '').trim();
         const budget = String(formData.get('budget') || '').trim();
         const message = String(formData.get('message') || '').trim();
         const honeypot = String(formData.get('website_check') || '').trim();
@@ -154,21 +145,15 @@ export default function Contact() {
             return;
         }
 
-        if (phone.length > 0 && !/^[+\d\s\-()]{7,30}$/.test(phone)) {
+        if (phone.length === 0 || !/^[+\d\s\-()]{7,30}$/.test(phone)) {
             setStatus('error');
-            setErrorMessage('Please enter a valid phone number or leave it blank.');
+            setErrorMessage('Please enter a valid phone number.');
             return;
         }
 
         if (!HELP_OPTIONS.includes(helpGoal)) {
             setStatus('error');
             setErrorMessage('Please select how we can help you.');
-            return;
-        }
-
-        if (!PROJECT_TYPES.includes(projectType)) {
-            setStatus('error');
-            setErrorMessage('Please select a valid project type.');
             return;
         }
 
@@ -223,11 +208,11 @@ export default function Contact() {
             from_email: email,
             user_email: email,
             company: company || 'Not specified',
-            phone: phone || 'Not provided',
-            phone_number: phone || 'Not provided',
+            phone: phone,
+            phone_number: phone,
             how_can_we_help: helpGoal,
-            project_type: projectType,
-            service: projectType,
+            project_type: helpGoal,
+            service: helpGoal,
             budget: budget || 'Not specified',
             message: formattedMessage,
             project_details: formattedMessage,
@@ -241,7 +226,6 @@ export default function Contact() {
             lastSuccessAtRef.current = Date.now();
             setStatus('success');
             formRef.current.reset();
-            setSelectedProjectType('');
             setSelectedHelpOption('');
         } catch (err) {
             if (process.env.NODE_ENV !== 'production') {
@@ -280,9 +264,10 @@ export default function Contact() {
                     />
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                        {/* Left Column: Clean Project Brief Form */}
+                        {/* Left Column: Elevated Soft-Sage Framed Project Brief Form */}
                         <div className="lg:col-span-7">
-                            <div className="bg-[#F9FAF8] border border-line rounded-[28px] p-6 sm:p-10 shadow-soft">
+                            <div className="rounded-[32px] bg-gradient-to-br from-[#EEF4E9] via-[#F5F9F2] to-[#E6F0E0] border border-[#D4E3CC] p-2 sm:p-3 shadow-card">
+                                <div className="bg-white rounded-[24px] p-6 sm:p-9 lg:p-10">
                                 {status === 'success' ? (
                                     <div
                                         role="status"
@@ -311,10 +296,10 @@ export default function Contact() {
                                     <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-6">
                                         <div className="pb-5 border-b border-line flex flex-wrap items-end justify-between gap-3">
                                             <div>
-                                                <span className="text-xs font-medium text-ink-muted">
+                                                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EEF4E9] text-[11px] font-semibold uppercase tracking-[0.12em] text-forest mb-2.5">
                                                     Project Brief
                                                 </span>
-                                                <h3 className="font-heading text-2xl font-medium tracking-[-0.02em] text-[#0D1410] mt-1">
+                                                <h3 className="font-heading text-2xl sm:text-[1.75rem] font-medium tracking-[-0.025em] text-[#0D1410]">
                                                     Start your inquiry
                                                 </h3>
                                             </div>
@@ -338,7 +323,7 @@ export default function Contact() {
                                                     required
                                                     autoComplete="name"
                                                     placeholder="Your full name"
-                                                    className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest outline-none transition-colors"
+                                                    className="w-full bg-[#F9FAF8] focus:bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest focus:ring-2 focus:ring-[#D5E8C7] outline-none transition-all"
                                                 />
                                             </div>
 
@@ -356,12 +341,30 @@ export default function Contact() {
                                                     required
                                                     autoComplete="email"
                                                     placeholder="name@company.com"
-                                                    className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest outline-none transition-colors"
+                                                    className="w-full bg-[#F9FAF8] focus:bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest focus:ring-2 focus:ring-[#D5E8C7] outline-none transition-all"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                            <div>
+                                                <label
+                                                    htmlFor="contact_phone"
+                                                    className="block text-xs font-semibold uppercase tracking-[0.1em] text-forest mb-2"
+                                                >
+                                                    Phone Number <span aria-hidden="true">*</span>
+                                                </label>
+                                                <input
+                                                    id="contact_phone"
+                                                    name="phone"
+                                                    type="tel"
+                                                    required
+                                                    autoComplete="tel"
+                                                    placeholder="+880 1XXX XXXXXX"
+                                                    className="w-full bg-[#F9FAF8] focus:bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest focus:ring-2 focus:ring-[#D5E8C7] outline-none transition-all"
+                                                />
+                                            </div>
+
                                             <div>
                                                 <label
                                                     htmlFor="contact_company"
@@ -378,87 +381,31 @@ export default function Contact() {
                                                     type="text"
                                                     autoComplete="organization"
                                                     placeholder="Your organization"
-                                                    className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest outline-none transition-colors"
-                                                />
-                                            </div>
-
-                                            <div>
-                                                <label
-                                                    htmlFor="contact_phone"
-                                                    className="block text-xs font-semibold uppercase tracking-[0.1em] text-forest mb-2"
-                                                >
-                                                    Phone{' '}
-                                                    <span className="text-ink-muted font-normal normal-case">
-                                                        (optional)
-                                                    </span>
-                                                </label>
-                                                <input
-                                                    id="contact_phone"
-                                                    name="phone"
-                                                    type="tel"
-                                                    autoComplete="tel"
-                                                    placeholder="+880 ..."
-                                                    className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest outline-none transition-colors"
+                                                    className="w-full bg-[#F9FAF8] focus:bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest focus:ring-2 focus:ring-[#D5E8C7] outline-none transition-all"
                                                 />
                                             </div>
                                         </div>
 
-                                        {/* How Can We Help? Selector */}
-                                        <fieldset className="space-y-2.5">
-                                            <legend className="block text-xs font-semibold uppercase tracking-[0.1em] text-forest">
-                                                How Can We Help? <span aria-hidden="true">*</span>
-                                            </legend>
-                                            <p className="text-xs text-ink-muted pb-1">
-                                                Choose the option that best matches your current priority.
-                                            </p>
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                                {HELP_OPTIONS.map((option) => {
-                                                    const checked = selectedHelpOption === option;
-                                                    return (
-                                                        <label
-                                                            key={option}
-                                                            className={`relative flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all text-sm leading-snug ${
-                                                                checked
-                                                                    ? 'bg-[#EEF4E9] border-forest text-forest font-medium shadow-sm'
-                                                                    : 'bg-white border-line text-ink-secondary hover:border-forest/35'
-                                                            }`}
-                                                        >
-                                                            <input
-                                                                type="radio"
-                                                                name="how_can_we_help"
-                                                                value={option}
-                                                                checked={checked}
-                                                                onChange={() => setSelectedHelpOption(option)}
-                                                                className="mt-0.5 accent-[#17221B] shrink-0"
-                                                                required
-                                                            />
-                                                            <span>{option}</span>
-                                                        </label>
-                                                    );
-                                                })}
-                                            </div>
-                                        </fieldset>
-
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                             <div>
                                                 <label
-                                                    htmlFor="contact_project_type"
+                                                    htmlFor="contact_how_can_we_help"
                                                     className="block text-xs font-semibold uppercase tracking-[0.1em] text-forest mb-2"
                                                 >
-                                                    Project Type <span aria-hidden="true">*</span>
+                                                    How Can We Help? <span aria-hidden="true">*</span>
                                                 </label>
                                                 <select
-                                                    id="contact_project_type"
-                                                    name="project_type"
+                                                    id="contact_how_can_we_help"
+                                                    name="how_can_we_help"
                                                     required
-                                                    value={selectedProjectType}
-                                                    onChange={(e) => setSelectedProjectType(e.target.value)}
-                                                    className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:border-forest outline-none transition-colors cursor-pointer"
+                                                    value={selectedHelpOption}
+                                                    onChange={(e) => setSelectedHelpOption(e.target.value)}
+                                                    className="w-full bg-[#F9FAF8] focus:bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:border-forest focus:ring-2 focus:ring-[#D5E8C7] outline-none transition-all cursor-pointer"
                                                 >
-                                                    <option value="">Select project type</option>
-                                                    {PROJECT_TYPES.map((type) => (
-                                                        <option key={type} value={type}>
-                                                            {type}
+                                                    <option value="">Select how we can help</option>
+                                                    {HELP_OPTIONS.map((option) => (
+                                                        <option key={option} value={option}>
+                                                            {option}
                                                         </option>
                                                     ))}
                                                 </select>
@@ -478,7 +425,7 @@ export default function Contact() {
                                                     id="contact_budget"
                                                     name="budget"
                                                     defaultValue=""
-                                                    className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:border-forest outline-none transition-colors cursor-pointer"
+                                                    className="w-full bg-[#F9FAF8] focus:bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:border-forest focus:ring-2 focus:ring-[#D5E8C7] outline-none transition-all cursor-pointer"
                                                 >
                                                     <option value="">Select budget range</option>
                                                     {BUDGET_RANGES.map((range) => (
@@ -503,7 +450,7 @@ export default function Contact() {
                                                 required
                                                 rows={5}
                                                 placeholder="Share your goals, key features, existing stack (if any), and preferred timeline..."
-                                                className="w-full bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest outline-none transition-colors resize-y"
+                                                className="w-full bg-[#F9FAF8] focus:bg-white border border-line rounded-2xl px-4 py-3.5 text-sm text-forest placeholder:text-ink-muted/70 focus:border-forest focus:ring-2 focus:ring-[#D5E8C7] outline-none transition-all resize-y"
                                             />
                                         </div>
 
@@ -555,6 +502,7 @@ export default function Contact() {
                                         </div>
                                     </form>
                                 )}
+                                </div>
                             </div>
                         </div>
 

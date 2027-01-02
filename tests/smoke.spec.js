@@ -412,12 +412,13 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         await expect(page.locator('#contact_email')).toBeVisible();
         await expect(page.locator('#contact_company')).toBeVisible();
         await expect(page.locator('#contact_phone')).toBeVisible();
-        expect(await page.locator('#contact_phone').getAttribute('required')).toBeNull();
-        await expect(page.locator('fieldset:has-text("How Can We Help?") input[type="radio"]')).toHaveCount(4);
+        expect(await page.locator('#contact_phone').getAttribute('required')).not.toBeNull();
+        await expect(page.locator('#contact_how_can_we_help')).toBeVisible();
+        await expect(page.locator('#contact_how_can_we_help option')).toHaveCount(6);
+        await expect(page.locator('#contact_project_type')).toHaveCount(0);
         await expect(page.locator('button:has-text("Copy")')).toHaveCount(0);
         await expect(page.locator('text=Before our first call')).toBeVisible();
         await expect(page.locator('text=Collaborating with teams globally')).toHaveCount(0);
-        await expect(page.locator('#contact_project_type')).toBeVisible();
         await expect(page.locator('#contact_budget')).toBeVisible();
         await expect(page.locator('#contact_message')).toBeVisible();
         await expect(page.locator('button[type="submit"]')).toBeVisible();
