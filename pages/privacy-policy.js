@@ -160,6 +160,43 @@ const PRIVACY_SECTIONS = [
     },
 ];
 
+const LINK_PATTERN = /(contact@codioratech\.com|https:\/\/codioratech\.com\/|https:\/\/codioratech\.com|codioratech\.com)/g;
+
+function renderTextWithLinks(text) {
+    const parts = text.split(LINK_PATTERN);
+    return parts.map((part, idx) => {
+        if (part === 'contact@codioratech.com') {
+            return (
+                <a
+                    key={idx}
+                    href={`mailto:${SITE_CONFIG.contact.email}`}
+                    className="font-semibold text-forest underline decoration-[#B8E986] decoration-2 underline-offset-2 hover:text-sage transition-colors"
+                >
+                    {part}
+                </a>
+            );
+        }
+        if (
+            part === 'https://codioratech.com/' ||
+            part === 'https://codioratech.com' ||
+            part === 'codioratech.com'
+        ) {
+            return (
+                <a
+                    key={idx}
+                    href={SITE_CONFIG.domain}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-forest underline decoration-[#B8E986] decoration-2 underline-offset-2 hover:text-sage transition-colors"
+                >
+                    {part}
+                </a>
+            );
+        }
+        return part;
+    });
+}
+
 export default function PrivacyPolicy() {
     const [resetConfirmed, setResetConfirmed] = useState(false);
 
@@ -176,7 +213,7 @@ export default function PrivacyPolicy() {
         <>
             <SEO
                 title="Privacy Policy | Codiora Tech"
-                description="Read the Privacy Policy for Codiora Tech (https://codioratech.com), covering data collection, cookies, log files, GDPR, CCPA, third party services, and user rights."
+                description="Read the Privacy Policy for Codiora Tech, covering data collection, cookies, log files, GDPR, CCPA, third party services, and user rights."
                 canonicalPath="/privacy-policy"
                 breadcrumbs={[{ label: 'Privacy Policy', href: '/privacy-policy' }]}
             />
@@ -184,7 +221,7 @@ export default function PrivacyPolicy() {
             <PageHeader
                 eyebrow="Legal"
                 title="Privacy Policy"
-                description="How Codiora Tech (https://codioratech.com) collects, uses, and protects personal information, log files, cookies, and inquiry submissions."
+                description="How Codiora Tech collects, uses, and protects personal information, log files, cookies, and inquiry submissions."
                 breadcrumbs={[{ label: 'Privacy Policy', href: '/privacy-policy' }]}
                 compact
             />
@@ -292,7 +329,7 @@ export default function PrivacyPolicy() {
                                             key={para}
                                             className="text-sm sm:text-base text-ink-secondary leading-[1.75]"
                                         >
-                                            {para}
+                                            {renderTextWithLinks(para)}
                                         </p>
                                     ))}
                                 </div>
@@ -308,7 +345,7 @@ export default function PrivacyPolicy() {
                                                     className="w-4 h-4 text-sage shrink-0 mt-0.5"
                                                     aria-hidden="true"
                                                 />
-                                                <span>{item}</span>
+                                                <span>{renderTextWithLinks(item)}</span>
                                             </li>
                                         ))}
                                     </ul>

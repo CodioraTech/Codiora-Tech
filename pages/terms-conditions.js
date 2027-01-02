@@ -76,12 +76,25 @@ const TERMS_TOC = [
     { id: 'termination', number: '14', title: 'Termination' },
 ];
 
+function SiteUrlLink({ children }) {
+    return (
+        <a
+            href={SITE_CONFIG.domain}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-forest underline decoration-[#B8E986] decoration-2 underline-offset-2 hover:text-sage transition-colors"
+        >
+            {children}
+        </a>
+    );
+}
+
 export default function TermsConditions() {
     return (
         <>
             <SEO
                 title="Terms of Service & Conditions | Codiora Tech"
-                description="User Agreement and Terms & Conditions governing https://codioratech.com, intellectual property, cookies, hyperlinking, disclaimer, 40/30/30 milestone payments, and liability."
+                description="User Agreement and Terms & Conditions governing Codiora Tech, intellectual property, cookies, hyperlinking, disclaimer, 40/30/30 milestone payments, and liability."
                 canonicalPath="/terms-conditions"
                 breadcrumbs={[{ label: 'Terms of Service', href: '/terms-conditions' }]}
             />
@@ -89,7 +102,7 @@ export default function TermsConditions() {
             <PageHeader
                 eyebrow="User Agreement"
                 title="Terms & Conditions"
-                description="Clear terms governing your access to https://codioratech.com, intellectual property rights, hyperlinking policies, milestone billing schedules, and client engagement standards. Last Updated: January 14, 2026."
+                description="Clear terms governing your access to our website, intellectual property rights, hyperlinking policies, milestone billing schedules, and client engagement standards. Last Updated: January 14, 2026."
                 breadcrumbs={[{ label: 'Terms of Service', href: '/terms-conditions' }]}
                 compact
             />
@@ -195,7 +208,7 @@ export default function TermsConditions() {
                             </div>
                             <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75]">
                                 <p>
-                                    These terms and conditions outline the rules and regulations for the use of {SITE_CONFIG.name}&apos;s website, located at {SITE_CONFIG.domain}/. By accessing this website we assume you accept these terms and conditions. Do not continue to use codioratech.com if you do not agree to all of the terms and conditions stated on this page. Commissioned software, AI, and consulting engagements may additionally be governed by a signed Master Services Agreement (MSA) or Statement of Work (SOW).
+                                    These terms and conditions outline the rules and regulations for the use of {SITE_CONFIG.name}&apos;s website, located at <SiteUrlLink>{SITE_CONFIG.domain}/</SiteUrlLink>. By accessing this website we assume you accept these terms and conditions. Do not continue to use <SiteUrlLink>codioratech.com</SiteUrlLink> if you do not agree to all of the terms and conditions stated on this page. Commissioned software, AI, and consulting engagements may additionally be governed by a signed Master Services Agreement (MSA) or Statement of Work (SOW).
                                 </p>
                                 <p>
                                     The following terminology applies to these Terms and Conditions, Privacy Statement and Disclaimer Notice, and all Agreements: &ldquo;Client&rdquo;, &ldquo;You&rdquo;, and &ldquo;Your&rdquo; refer to you, the person logging on to this website and compliant with the Company&apos;s terms and conditions. &ldquo;The Company&rdquo;, &ldquo;Ourselves&rdquo;, &ldquo;We&rdquo;, &ldquo;Our&rdquo;, and &ldquo;Us&rdquo; refer to {SITE_CONFIG.name}. &ldquo;Party&rdquo;, &ldquo;Parties&rdquo;, or &ldquo;Us&rdquo; refers to both the Client and ourselves. All terms refer to the offer, acceptance, and consideration of payment necessary to undertake the process of our assistance to the Client in the most appropriate manner for the express purpose of meeting the Client&apos;s needs in respect of provision of the Company&apos;s stated services, in accordance with and subject to applicable law, including prevailing law of Bangladesh where applicable. Any use of the above terminology or other words in the singular, plural, capitalization, and/or he/she or they are taken as interchangeable and therefore as referring to the same.
@@ -218,7 +231,7 @@ export default function TermsConditions() {
                             </div>
                             <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-[1.75]">
                                 <p>
-                                    We employ the use of cookies. By accessing codioratech.com, you agree to the use of cookies in accordance with the {SITE_CONFIG.name}{' '}
+                                    We employ the use of cookies. By accessing <SiteUrlLink>codioratech.com</SiteUrlLink>, you agree to the use of cookies in accordance with the {SITE_CONFIG.name}{' '}
                                     <Link
                                         href="/privacy-policy"
                                         className="font-semibold text-forest underline decoration-[#B8E986] decoration-2 underline-offset-2 hover:text-sage"
@@ -247,27 +260,30 @@ export default function TermsConditions() {
                                 </h2>
                             </div>
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
-                                Unless otherwise stated, {SITE_CONFIG.name} and/or its licensors own the intellectual property rights for all material on codioratech.com. All intellectual property rights are reserved. The Service is protected by copyright, trademark, and other laws of both the United States and foreign countries. You may access material from codioratech.com for your own personal use, subject to restrictions set in these terms and conditions. For commissioned client builds, full source code and intellectual property ownership transfer according to the agreed project contract upon completion of final milestone payments.
+                                Unless otherwise stated, {SITE_CONFIG.name} and/or its licensors own the intellectual property rights for all material on <SiteUrlLink>codioratech.com</SiteUrlLink>. All intellectual property rights are reserved. The Service is protected by copyright, trademark, and other laws of both the United States and foreign countries. You may access material from <SiteUrlLink>codioratech.com</SiteUrlLink> for your own personal use, subject to restrictions set in these terms and conditions. For commissioned client builds, full source code and intellectual property ownership transfer according to the agreed project contract upon completion of final milestone payments.
                             </p>
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-4">
                                 You must not:
                             </p>
                             <ul className="space-y-3 bg-[#F9FAF8] border border-line rounded-2xl p-5 sm:p-6">
                                 {[
-                                    'Republish material from codioratech.com.',
-                                    'Sell, rent, or sub license material from codioratech.com.',
-                                    'Reproduce, duplicate, or copy material from codioratech.com.',
-                                    'Redistribute content from codioratech.com.',
-                                ].map((item) => (
+                                    'Republish material from ',
+                                    'Sell, rent, or sub license material from ',
+                                    'Reproduce, duplicate, or copy material from ',
+                                    'Redistribute content from ',
+                                ].map((prefix) => (
                                     <li
-                                        key={item}
+                                        key={prefix}
                                         className="flex items-start gap-2.5 text-sm text-forest leading-relaxed"
                                     >
                                         <CheckCircle2
                                             className="w-4 h-4 text-sage shrink-0 mt-0.5"
                                             aria-hidden="true"
                                         />
-                                        <span>{item}</span>
+                                        <span>
+                                            {prefix}
+                                            <SiteUrlLink>codioratech.com</SiteUrlLink>.
+                                        </span>
                                     </li>
                                 ))}
                             </ul>
@@ -449,7 +465,14 @@ export default function TermsConditions() {
                                     We will approve link requests from these organizations if we decide that: (a) the link would not make us look unfavorably to ourselves or to our accredited businesses; (b) the organization does not have any negative records with us; (c) the benefit to us from the visibility of the hyperlink compensates the absence of {SITE_CONFIG.name}; and (d) the link is in the context of general resource information.
                                 </p>
                                 <p>
-                                    If you are one of the organizations listed above and are interested in linking to our website, please email {SITE_CONFIG.contact.email} with your name, organization name, contact information, your site URL, a list of any URLs from which you intend to link to our website, and a list of the URLs on our site to which you would like to link. Please allow 2 to 3 weeks for a response.
+                                    If you are one of the organizations listed above and are interested in linking to our website, please email{' '}
+                                    <a
+                                        href={`mailto:${SITE_CONFIG.contact.email}`}
+                                        className="font-semibold text-forest underline decoration-[#B8E986] decoration-2 underline-offset-2 hover:text-sage transition-colors"
+                                    >
+                                        {SITE_CONFIG.contact.email}
+                                    </a>{' '}
+                                    with your name, organization name, contact information, your site URL, a list of any URLs from which you intend to link to our website, and a list of the URLs on our site to which you would like to link. Please allow 2 to 3 weeks for a response.
                                 </p>
                                 <p>
                                     Approved organizations may hyperlink to our website by use of our corporate name, by use of the uniform resource locator being linked to, or by use of any other description of our website that makes sense within the context and format of content on the linking party&apos;s site. No use of {SITE_CONFIG.name}&apos;s logo or other artwork will be allowed for linking absent a trademark license agreement.
