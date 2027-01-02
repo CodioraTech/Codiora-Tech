@@ -12,14 +12,14 @@ import {
 const WELCOME_MESSAGE = {
     id: 'welcome',
     sender: 'bot',
-    text: "Hello! I'm **Codi**, Codiora Tech's assistant. Ask me about our services, AI solutions, process, or starting a project.",
+    text: "Hello! I'm **Codi**, Codiora Tech's 24/7 assistant. Ask me about our services, case studies, pricing terms, policies, or starting a project.",
 };
 
 const QUICK_PROMPTS = [
     { label: 'Our services', prompt: 'What services do you offer?' },
-    { label: 'AI engineering', prompt: 'How do you approach AI engineering?' },
-    { label: 'How we work', prompt: 'How does your development process work?' },
-    { label: 'Start a project', prompt: 'How can I start a project?' },
+    { label: 'Case studies', prompt: 'Can you share your recent case studies?' },
+    { label: 'Pricing & policies', prompt: 'How do your payment terms, NDA, and refund policy work?' },
+    { label: 'Start a project', prompt: 'How can I start a project with Codiora Tech?' },
 ];
 
 function isSafeHref(url) {
@@ -311,7 +311,7 @@ export default function LiveChat() {
                                         </h3>
                                     </div>
                                     <p className="text-[11.5px] text-white/70 mt-0.5">
-                                        Software &amp; AI Guide
+                                        24/7 Software &amp; AI Guide
                                     </p>
                                 </div>
                             </div>
