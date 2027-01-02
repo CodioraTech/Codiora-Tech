@@ -93,11 +93,11 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
         const servicesSection = page.locator('section:has(h2:has-text("Solutions Built"))');
         await expect(servicesSection.locator('a[href="/services/custom-software-development"]')).toBeVisible();
         await expect(servicesSection.locator('a[href="/services/business-automation"]')).toBeVisible();
-        await expect(servicesSection.locator('a[href="/services/devops-cloud"]')).toBeVisible();
+        await expect(servicesSection.locator('a[href="/services/data-cloud-infrastructure"]')).toBeVisible();
         await expect(servicesSection.locator('a[href="/services/applied-ai-engineering"]')).toHaveCount(0);
         await expect(servicesSection.locator('img[src*="custom-software-development-v2.webp"]')).toBeVisible();
         await expect(servicesSection.locator('img[src*="business-automation-v2.webp"]')).toBeVisible();
-        await expect(servicesSection.locator('img[src*="devops-cloud-operations-v2.webp"]')).toBeVisible();
+        await expect(servicesSection.locator('img[src*="data-cloud-infrastructure.webp"]')).toBeVisible();
         await expect(servicesSection.locator('a[href="/services"]:has-text("Explore All Services")')).toBeVisible();
 
         const blogSection = page.locator('section:has(h2:has-text("Insights & Updates"))');

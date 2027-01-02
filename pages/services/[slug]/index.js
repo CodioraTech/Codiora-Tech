@@ -465,16 +465,16 @@ export default function ServicePage({ service, slug }) {
                             className="mb-10"
                         />
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-9">
                             {valueCards.map((card) => (
                                 <Link
                                     key={card.title}
-                                    href={card.href}
-                                    className="group bg-white rounded-[22px] border border-[#DCE7D4] overflow-hidden flex flex-col justify-between hover:shadow-card transition-all duration-300"
+                                    href={contactHref}
+                                    className="group flex flex-col justify-between h-full"
                                 >
                                     <div>
                                         <div
-                                            className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted border-b border-line"
+                                            className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-[#DCE7D4]/80 bg-white mb-5"
                                             style={card.bg ? { backgroundColor: card.bg } : undefined}
                                         >
                                             <Image
@@ -491,17 +491,17 @@ export default function ServicePage({ service, slug }) {
                                                 }
                                             />
                                         </div>
-                                        <div className="p-6 pb-4">
-                                            <h3 className="font-heading text-lg font-medium tracking-[-0.02em] text-[#0D1410] mb-2 group-hover:text-sage transition-colors">
+                                        <div>
+                                            <h3 className="font-heading text-lg sm:text-[1.2rem] font-semibold tracking-[-0.02em] text-[#0D1410] mb-2.5 group-hover:text-sage transition-colors">
                                                 {card.title}
                                             </h3>
-                                            <p className="text-sm text-ink-muted leading-[1.65]">
+                                            <p className="text-sm text-[#4A554D] leading-[1.68]">
                                                 {card.desc}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="px-6 pb-6 pt-2 inline-flex items-center gap-1.5 text-sm font-medium text-forest group-hover:text-sage transition-colors">
+                                    <div className="pt-5 inline-flex items-center gap-1.5 text-sm font-medium text-forest group-hover:text-sage transition-colors">
                                         <span>Explore Details</span>
                                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                                     </div>

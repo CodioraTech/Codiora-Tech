@@ -112,14 +112,14 @@ const HOME_SERVICE_CARDS = {
         shortSummary:
             'AI agents, workflow automation, business operations, system integrations, and automated workflows.',
     },
-    'devops-cloud': {
-        displayTitle: ['DevOps & Cloud', 'Operations'],
-        image: '/images/services/devops-cloud-operations-v2.webp',
-        imageAlt: 'Engineer typing beneath holographic DevOps workflow and deployment overlays',
-        imageFit: 'cover',
-        imageBg: '#020612',
+    'data-cloud-infrastructure': {
+        displayTitle: ['Data & Cloud', 'Infrastructure'],
+        image: '/images/services/data-cloud-infrastructure.webp',
+        imageAlt: 'Cloud big data, fog layer, IoT/M2M, and cybersecurity architecture diagram',
+        imageFit: 'contain',
+        imageBg: '#FFFFFF',
         shortSummary:
-            'CI/CD automation, Docker containerization, monitoring, and hardened cloud deployments built for dependable uptime.',
+            'Data engineering, analytics pipelines, cloud architecture, DevOps, and scalable infrastructure.',
     },
 };
 
@@ -172,7 +172,7 @@ export default function Home() {
     const prefersReducedMotion = useReducedMotion();
     const heroRef = useRef(null);
     const aboutRef = useRef(null);
-    const featuredServices = ['custom-software-development', 'business-automation', 'devops-cloud']
+    const featuredServices = ['custom-software-development', 'business-automation', 'data-cloud-infrastructure']
         .map((slug) => servicesData[slug])
         .filter(Boolean);
     const showcaseProjects = ['naturae-skincare', 'instavision-ai', 'caremade-telehealth']
