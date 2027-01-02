@@ -2,8 +2,8 @@
 
 **Target:** `https://codioratech.com`  
 **Owner:** Codiora Tech  
-**Assessment Scope:** Authorized defensive review of the local repository workspace (`main` branch, Next.js `16.5.3` Pages Router)  
-**Assessment Date:** January 2, 2027  
+**Assessment Scope:** Authorized defensive review of the local repository workspace (`main` branch at `f62c8a0`, Next.js `16.5.3` Pages Router)  
+**Assessment Date:** January 2, 2027 (Delta re-audit after `a417d35` → `f62c8a0`)  
 **Note:** No system is "100% secure." This document reflects strictly verified code, config, git history, and tool output. External cloud dashboards, DNS, and live production traffic were not directly accessed.
 
 ---
@@ -85,14 +85,17 @@ flowchart LR
 | `SEC-09` | **Low** | **Fixed** (`.github/workflows/security.yml`) | Repository root | No automated CI/CD security checks existed. | Added `.github/workflows/security.yml` running `npm ci`, `npm run lint`, `npm audit --omit=dev --audit-level=high`, secret scan, sitemap validation, and `npm run build` with least-privilege `contents: read`. |
 | `SEC-10` | **Low** | Residual Risk (Documented) | `next.config.js` CSP | `script-src` includes `'unsafe-inline'` (common Pages Router trade-off for inline scripts/GTM without nonce middleware). | Mitigated via React auto-escaping, JSON-LD `<` escaping, strict `LiveChat` URL allowlist, and zero `innerHTML`. Consider nonce middleware only if migrating to App Router or adding strict dynamic script rendering. |
 | `SEC-11` | **Info** | Needs Approval | Repo root (`h origin main`, root scripts) | Tracked stray file `h origin main` (314-line `less` man-page) and one-off root scripts remain in root. `a211bf91`/`dd6c8ddf` AWS key matches originated from `docs/man/trufflehog.1` (not in `HEAD`). | Request explicit owner approval before deleting stray files. |
+| `SEC-12` | **Low** | Documented (Mitigated by `SEC-01`) | `pages/api/chat.js:47-61` | `DAILY_GLOBAL_CAP = 500` uses in-memory `globalDailyCount` (per serverless instance, not shared across concurrent Vercel lambdas). Also `maxOutputTokens` raised from `380` → `520` in `cdf9d91` with live public data imports (`siteConfig`, `services`, `portfolio`, `standards`, `careers`, `internshipSchedule`). | Rely on Upstash Redis (`SEC-01`) plus a hard daily quota cap in Google Cloud Console as the authoritative cross-instance ceiling. Confirmed zero secrets enter `buildSystemPrompt()`. |
 
 ### Verified Positive Controls
-- All 5 JSON-LD `<script type="application/ld+json">` tags escape `<` via `.replace(/</g, '\\u003c')` (`pages/_app.js`, `components/SEO.js`).
+- All `7` `dangerouslySetInnerHTML` usages in `pages/_app.js` and `components/SEO.js` are safe static/escaped tags: `1` static consent-gated GTM bootstrap script (`pages/_app.js:92`, zero user input) and `6` JSON-LD `<script type="application/ld+json">` tags escaping `<` via `.replace(/</g, '\\u003c')`.
 - `components/LiveChat.js` renders Markdown with pure React elements (no `dangerouslySetInnerHTML`) and restricts link schemes via `isSafeHref()` (`/`, `https://`, `mailto:`, `tel:`).
-- Zero `target="_blank"` links missing `rel="noopener noreferrer"`.
+- Zero `target="_blank"` links missing `rel="noopener noreferrer"` across `pages/`, `components/`, and `lib/` (re-verified after `88ad6ee` legal link updates).
+- All 3 EmailJS forms (`/contact` using `website_check`, `/partner-apply` using `website_check`, `/counseling` using `bot_check`) enforce honeypot, `1500ms` timing guard, `30s` post-submit cooldown, field validation, and non-production `console.error` gating.
 - GTM script strictly gated behind explicit user cookie consent (`CookieConsent.js`).
-- `.env.local`, `.env.vercel`, and `debug.log` are properly gitignored and untracked.
+- `.env.local`, `.env.vercel`, and `debug.log` are properly gitignored and untracked; `scripts/scan-secrets.js` reports `0` tracked secrets (only the 2 gitignored local `.env*` files).
 - `public/robots.txt` disallows `/api/` and `/_next/data/` without leaking private routes.
+- `scripts/validate-sitemap.js` passes cleanly (`93` indexed + `7` exempted = `100` build routes).
 
 ---
 
@@ -103,7 +106,7 @@ flowchart LR
 | **AI Cost Exhaustion / API Abuse** | `POST /api/chat` | Public endpoint, missing Upstash Redis | Gemini billing spike / outage | High (if `SEC-01` open) | Upstash sliding window + daily cap post-validation + Vercel WAF / Gemini quota cap / alert on 429 & token spike / disable endpoint or rotate key |
 | **DDoS / HTTP Flood** | Vercel edge & `/api/chat` | Unprotected endpoint | Elevated latency, serverless overage | Medium | Vercel automatic DDoS mitigation + Attack Challenge Mode + static SSG pages / CDN caching / rollback or WAF block |
 | **Contact Form Spam / EmailJS Replay** | `/contact`, `/counseling`, `/partner-apply` | Exposed public EmailJS IDs | Inbox flood, monthly email quota drained | Medium | Honeypot + timing + 30s cooldown + EmailJS domain allowlist & CAPTCHA / rotate Template ID if spammed |
-| **Prompt Injection / Data Exfiltration** | `POST /api/chat` | Malicious user prompt | Off-topic misuse or attempted prompt leak | Medium | Strict system instructions, zero secrets in prompt, server-side API key only, output token cap `380` |
+| **Prompt Injection / Data Exfiltration** | `POST /api/chat` | Malicious user prompt | Off-topic misuse or attempted prompt leak | Medium | Strict system instructions, zero secrets in prompt, server-side API key only, output token cap `520` |
 | **XSS / Link Injection** | Chatbot UI, SEO JSON-LD | Unsanitized markdown/data | Script execution in visitor browser | Low | Pure React rendering + `isSafeHref` allowlist + JSON-LD `<` escape + CSP |
 | **Supply-Chain / Dependency Compromise** | `npm` packages / CI | Malicious package update | Build-time or client compromise | Low | `npm audit` (0 vulns), `npm ci` in CI, pin `"latest"` deps (`SEC-07`), `permissions: contents: read` |
 | **Secret Leakage** | Git history, Vercel env | Accidental commit or leak | Unauthorized Gemini/Redis usage | Medium (`SEC-02`) | Gitignore `.env*`, pre-commit/CI secret scan, key rotation & API restrictions |
