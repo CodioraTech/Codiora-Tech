@@ -5,12 +5,12 @@ import { StaggerContainer, StaggerItem } from '@/components/ui/MotionPrimitives'
 const PILLARS = [
     {
         icon: Code2,
-        title: 'Engineering-First Execution',
-        desc: 'Architectural decisions are driven by system reliability, clean data modeling, and readability rather than short-lived trends.',
+        title: 'Engineering First Execution',
+        desc: 'Architectural decisions are driven by system reliability, clean data modeling, and readability rather than short lived trends.',
     },
     {
         icon: Layers,
-        title: 'Business-Aligned Scoping',
+        title: 'Business Aligned Scoping',
         desc: 'We break requirements into meaningful milestones tied to real product and operational goals rather than unnecessary scope.',
     },
     {
@@ -21,7 +21,7 @@ const PILLARS = [
     {
         icon: ShieldCheck,
         title: 'Security & Accessibility Built In',
-        desc: 'Server-side validation, rate limiting, environment secret hygiene, and WCAG-conscious UI patterns are standard practices.',
+        desc: 'Server side validation, rate limiting, environment secret hygiene, and WCAG conscious UI patterns are standard practices.',
     },
     {
         icon: MessageSquare,
@@ -30,8 +30,8 @@ const PILLARS = [
     },
     {
         icon: TrendingUp,
-        title: 'Built for Long-Term Value',
-        desc: 'Standard open-source frameworks, clean documentation, and full repository ownership protect your investment long after launch.',
+        title: 'Built for Long Term Value',
+        desc: 'Standard open source frameworks, clean documentation, and full repository ownership protect your investment long after launch.',
     },
 ];
 

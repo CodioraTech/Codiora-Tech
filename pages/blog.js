@@ -97,7 +97,7 @@ export default function Insights() {
             <PageHeader
                 eyebrow="Codiora Insights"
                 title="Practical guides on software, AI automation, and digital architecture."
-                description="Research-backed articles built for founders, operations leaders, and technical teams evaluating custom software, ERP and POS systems, applied AI chatbots, and scalable cloud platforms."
+                description="Research backed articles built for founders, operations leaders, and technical teams evaluating custom software, ERP and POS systems, applied AI chatbots, and scalable cloud platforms."
                 breadcrumbs={[{ label: 'Codiora Insights', href: '/blog' }]}
                 actions={
                     <>

@@ -31,7 +31,7 @@ const PAYMENT_PHASES = [
     {
         percent: '30%',
         title: 'Phase 2: Progress Milestone',
-        desc: 'Due upon completion of 50% of the total scope, typically post-design approval or core development implementation.',
+        desc: 'Due upon completion of 50% of the total scope, typically post design approval or core development implementation.',
     },
     {
         percent: '30%',
@@ -261,7 +261,7 @@ export default function TermsConditions() {
                                 </h2>
                             </div>
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.75] mb-6">
-                                Unless a custom schedule is mutually agreed in your Statement of Work (SOW), software, design, and AI engineering projects follow our transparent three-phase milestone schedule:
+                                Unless a custom schedule is mutually agreed in your Statement of Work (SOW), software, design, and AI engineering projects follow our transparent three phase milestone schedule:
                             </p>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 {PAYMENT_PHASES.map((phase) => (

@@ -495,8 +495,8 @@ test.describe('Codiora Tech Production Smoke Tests', () => {
             },
             data: 'hello',
         });
-        // Must pass origin check (415 content-type, NOT 403 cross-origin)
-        expect(sameOriginForwardedRes.status()).toBe(415);
+        // Outside Vercel edge (VERCEL !== '1'), spoofed X-Forwarded-Host must NOT bypass origin check
+        expect(sameOriginForwardedRes.status()).toBe(403);
 
         const extraFieldRes = await request.post('/api/chat', {
             headers: { 'Content-Type': 'application/json' },

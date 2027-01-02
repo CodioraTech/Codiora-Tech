@@ -15,7 +15,7 @@ const EVOLUTION_PILLARS = [
         step: '01',
         icon: Code2,
         phase: 'Foundation',
-        title: 'Full-Stack Web & Product Engineering',
+        title: 'Full Stack Web & Product Engineering',
         desc: 'Codiora Tech began in Dhaka with a direct engineering conviction: businesses deserve clean, custom web software built with modern React, Next.js, TypeScript, and maintainable backend APIs instead of fragile patched templates.',
         outcomes: [
             'Clean component design systems and accessible responsive UI',
@@ -28,10 +28,10 @@ const EVOLUTION_PILLARS = [
         icon: Cpu,
         phase: 'Expansion',
         title: 'Applied AI Engineering & Business Automation',
-        desc: 'As foundation models and retrieval systems matured, we expanded into practical AI engineering: grounded RAG pipelines, structured document extraction, support assistants, and human-in-the-loop operational agents.',
+        desc: 'As foundation models and retrieval systems matured, we expanded into practical AI engineering: grounded RAG pipelines, structured document extraction, support assistants, and human in the loop operational agents.',
         outcomes: [
             'Grounded retrieval over verified business documents rather than guesswork',
-            'Schema-validated AI integrations with clear fallbacks and rate limits',
+            'Schema validated AI integrations with clear fallbacks and rate limits',
             'Workflow automation eliminating repetitive manual coordination',
         ],
     },
@@ -42,8 +42,8 @@ const EVOLUTION_PILLARS = [
         title: 'Unified Cloud, DevOps & Security Hardening',
         desc: 'Great software still fails when infrastructure is brittle. Bringing Docker containerization, automated CI/CD gates, Redis protection, and security headers under the same roof allowed us to ship complete production platforms.',
         outcomes: [
-            'Reproducible container builds and staging-to-production pipelines',
-            'Defense-in-depth headers, secret isolation, and automated QA checks',
+            'Reproducible container builds and staging to production pipelines',
+            'Defense in depth headers, secret isolation, and automated QA checks',
             '100% client ownership of repositories, cloud accounts, and runbooks',
         ],
     },
@@ -51,8 +51,8 @@ const EVOLUTION_PILLARS = [
         step: '04',
         icon: Compass,
         phase: 'Today & Forward',
-        title: 'Long-Term Software & AI Engineering Partner',
-        desc: 'Today, Codiora Tech operates as a focused international-quality engineering studio from Dhaka, combining software craftsmanship, applied AI, cloud reliability, and hands-on engineering mentorship through CodeCamp and our Internship Program.',
+        title: 'Long Term Software & AI Engineering Partner',
+        desc: 'Today, Codiora Tech operates as a focused international quality engineering studio from Dhaka, combining software craftsmanship, applied AI, cloud reliability, and hands on engineering mentorship through CodeCamp and our Internship Program.',
         outcomes: [
             'Four integrated engineering practices aligned to real business goals',
             'Structured 3-cohort annual Engineering Internship Incubator',
@@ -68,7 +68,7 @@ const CORE_CONVICTION = [
     },
     {
         title: 'Engineering First',
-        desc: 'Every engagement is shaped by architects and full-stack engineers who understand trade-offs, security, and maintainability firsthand.',
+        desc: 'Every engagement is shaped by architects and full stack engineers who understand trade offs, security, and maintainability firsthand.',
     },
     {
         title: 'Built to Endure',
@@ -81,7 +81,7 @@ export default function History() {
         <>
             <SEO
                 title="Our Story & History | Codiora Tech"
-                description="Learn how Codiora Tech evolved from full-stack web engineering into an integrated software development, AI engineering, and cloud partner."
+                description="Learn how Codiora Tech evolved from full stack web engineering into an integrated software development, AI engineering, and cloud partner."
                 canonicalPath="/history"
                 breadcrumbs={[{ label: 'History', href: '/history' }]}
             />
@@ -89,7 +89,7 @@ export default function History() {
             <PageHeader
                 eyebrow="Our Story"
                 title="Built around practical engineering from day one."
-                description="Our trajectory has been guided by one steady principle: combine modern software craftsmanship with honest, business-focused technical execution."
+                description="Our trajectory has been guided by one steady principle: combine modern software craftsmanship with honest, business focused technical execution."
                 breadcrumbs={[{ label: 'History', href: '/history' }]}
                 actions={
                     <>
@@ -171,7 +171,7 @@ export default function History() {
                                         What Never Changes
                                     </span>
                                     <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-medium tracking-[-0.03em] leading-[1.1] text-white">
-                                        The principles guiding our long-term direction.
+                                        The principles guiding our long term direction.
                                     </h2>
                                 </div>
                                 <div className="lg:col-span-5">

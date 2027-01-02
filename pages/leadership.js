@@ -8,10 +8,10 @@ import CtaSection from '@/components/ui/CtaSection';
 const LEADERSHIP_PRINCIPLES = [
     {
         title: 'Technical Clarity Over Hype',
-        desc: 'Architectural decisions are explained in plain language, including trade-offs, maintenance impact, and cost implications.',
+        desc: 'Architectural decisions are explained in plain language, including trade offs, maintenance impact, and cost implications.',
     },
     {
-        title: 'Hands-On Architecture Review',
+        title: 'Hands On Architecture Review',
         desc: 'Leadership stays closely involved in scoping, code quality, security practices, and final release readiness.',
     },
     {
@@ -20,7 +20,7 @@ const LEADERSHIP_PRINCIPLES = [
     },
     {
         title: 'Respect for Client Ownership',
-        desc: 'Every repository, cloud account, and architecture guide is structured for transparent long-term client ownership.',
+        desc: 'Every repository, cloud account, and architecture guide is structured for transparent long term client ownership.',
     },
 ];
 
@@ -29,15 +29,15 @@ export default function Leadership() {
         <>
             <SEO
                 title="Leadership & Principles | Codiora Tech"
-                description="Learn about Codiora Tech's founder-led technical leadership and engineering governance principles."
+                description="Learn about Codiora Tech's founder led technical leadership and engineering governance principles."
                 canonicalPath="/leadership"
                 breadcrumbs={[{ label: 'Leadership', href: '/leadership' }]}
             />
 
             <PageHeader
                 eyebrow="Leadership"
-                title="Hands-on engineering leadership focused on long-term quality."
-                description="Codiora Tech is founder-led from Dhaka, Bangladesh, prioritizing clear technical ownership and dependable execution on every engagement."
+                title="Hands on engineering leadership focused on long term quality."
+                description="Codiora Tech is founder led from Dhaka, Bangladesh, prioritizing clear technical ownership and dependable execution on every engagement."
                 breadcrumbs={[{ label: 'Leadership', href: '/leadership' }]}
             />
 

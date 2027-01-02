@@ -28,12 +28,12 @@ const MODELS = [
     {
         icon: Layers,
         badge: 'Tier 02',
-        title: 'Delivery & White-Label Partner',
+        title: 'Delivery & White Label Partner',
         bestFor: 'Design studios, branding agencies, and digital agencies expanding into full-stack & AI.',
         summary:
-            'Embed Codiora Tech engineers alongside your agency on joint or white-label client builds under strict NDA.',
+            'Embed Codiora Tech engineers alongside your agency on joint or white label client builds under strict NDA.',
         points: [
-            'Co-delivery or white-label engineering under mutual NDA & non-solicitation',
+            'Co delivery or white label engineering under mutual NDA & non solicitation',
             'Faithful execution of Figma design systems with WCAG accessibility',
             'Dedicated Slack or async engineering channel and weekly staging demos',
             '100% source code ownership handed cleanly to your agency or end client',
@@ -47,10 +47,10 @@ const MODELS = [
         summary:
             'Ongoing engineering collaboration for teams regularly scoping SaaS platforms, AI products, and cloud migrations.',
         points: [
-            'Joint pre-sales architecture scoping and feasibility reviews',
+            'Joint pre sales architecture scoping and feasibility reviews',
             'Honest effort estimates, milestone breakdowns, and risk callouts',
             'Priority scheduling for recurring engineering sprints and audits',
-            'Long-term post-launch stabilization and platform continuity',
+            'Long term post launch stabilization and platform continuity',
         ],
     },
 ];
@@ -79,7 +79,7 @@ export default function PartnerProgram() {
         <>
             <SEO
                 title="Become a Partner | Partner Program | Codiora Tech"
-                description="Explore Codiora Tech referral, white-label delivery, and strategic advisory partner models with mutual NDA protection."
+                description="Explore Codiora Tech referral, white label delivery, and strategic advisory partner models with mutual NDA protection."
                 canonicalPath="/partner-program"
                 breadcrumbs={[
                     { label: 'Partners', href: '/partners' },
@@ -190,7 +190,7 @@ export default function PartnerProgram() {
                                 </div>
                                 <div className="lg:col-span-5">
                                     <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
-                                        Our strongest partnerships are with organizations that care deeply about client outcomes and want a transparent, drama-free technical partner.
+                                        Our strongest partnerships are with organizations that care deeply about client outcomes and want a transparent, drama free technical partner.
                                     </p>
                                 </div>
                             </div>

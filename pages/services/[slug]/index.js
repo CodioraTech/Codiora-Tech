@@ -91,7 +91,7 @@ const DEFAULT_HERO_IMAGES = {
     },
     'mobile-innovation': {
         src: '/images/services/mobile-application-engineering.webp',
-        alt: 'Cross-platform mobile application engineering showing iOS UI, Android UI, and Flutter build pipeline',
+        alt: 'Cross platform mobile application engineering showing iOS UI, Android UI, and Flutter build pipeline',
         fit: 'contain',
         bg: '#030d23',
     },
@@ -230,7 +230,7 @@ function buildValueCards(service, heroImage) {
                 'Architecture & QA';
             cards.push({
                 title: pickedTitle,
-                desc: 'Structured implementation, automated checks, and production-ready architecture tailored to your workflows.',
+                desc: 'Structured implementation, automated checks, and production ready architecture tailored to your workflows.',
                 image: media.src,
                 fit: media.fit || 'cover',
                 bg: media.bg || undefined,
@@ -481,7 +481,7 @@ export default function ServicePage({ service, slug }) {
                         <SectionHeader
                             eyebrow="Tech Stack"
                             title="Built on proven tools your team can adopt cleanly."
-                            description="Standard, well-supported frameworks, databases, and runtimes selected around your project requirements."
+                            description="Standard, well supported frameworks, databases, and runtimes selected around your project requirements."
                             className="mb-10"
                         />
                     </div>

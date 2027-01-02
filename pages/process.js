@@ -112,7 +112,7 @@ const LIFECYCLE_STAGES = [
             'Version-controlled pull requests, code reviews, and staging previews',
         ],
         deliverables: [
-            'Clean, Version-Controlled Source Code',
+            'Clean, Version Controlled Source Code',
             'Live Staging Preview Environments',
             'API & Environment Documentation',
         ],
@@ -133,7 +133,7 @@ const LIFECYCLE_STAGES = [
         ],
         deliverables: [
             'Grounded AI & Retrieval Pipelines',
-            'Validation, Rate-Limiting & Fallback Safeguards',
+            'Validation, Rate Limiting & Fallback Safeguards',
             'Prompt & Model Configuration Documentation',
         ],
         checkpoint:
@@ -152,7 +152,7 @@ const LIFECYCLE_STAGES = [
             'WCAG accessibility checks, input validation auditing, and header hardening',
         ],
         deliverables: [
-            'Functional & Responsive QA Sign-Off',
+            'Functional & Responsive QA Sign Off',
             'Accessibility & Security Review Checklist',
             'Automated Smoke & Build Verification',
         ],
@@ -185,7 +185,7 @@ const LIFECYCLE_STAGES = [
         title: 'Continuous Improvement',
         icon: RefreshCw,
         summary:
-            'Support post-launch maintenance, monitoring, performance optimization, and future product iterations.',
+            'Support post launch maintenance, monitoring, performance optimization, and future product iterations.',
         activities: [
             'Tracking application errors, slow queries, and real-world usage patterns',
             'Keeping framework and security dependencies patched cleanly',
@@ -205,7 +205,7 @@ const COLLABORATION_RHYTHM = [
     {
         icon: MessageSquareText,
         title: 'Written Architecture Specs',
-        desc: 'Key data models, API contracts, and trade-offs are documented in plain English before major features begin.',
+        desc: 'Key data models, API contracts, and trade offs are documented in plain English before major features begin.',
     },
     {
         icon: Eye,
@@ -220,7 +220,7 @@ const COLLABORATION_RHYTHM = [
     {
         icon: FileCode2,
         title: 'Direct Engineer Access',
-        desc: 'You communicate directly with the engineers building your product, avoiding slow telephone-game layers.',
+        desc: 'You communicate directly with the engineers building your product, avoiding slow telephone game layers.',
     },
 ];
 
@@ -246,7 +246,7 @@ const QUALITY_GATES = [
     {
         step: 'Gate 04',
         title: 'Security & Secret Hygiene',
-        desc: 'Strict server-side validation, rate limiting, security headers, and zero exposed client secrets.',
+        desc: 'Strict server side validation, rate limiting, security headers, and zero exposed client secrets.',
         icon: Lock,
     },
 ];
@@ -301,7 +301,7 @@ export default function Process() {
             <PageHeader
                 eyebrow="Development Process"
                 title="A clear, structured lifecycle from discovery to continuous improvement."
-                description="Reliable software comes from disciplined execution. Our eight-stage workflow keeps technical architecture, AI integration, quality assurance, and production deployment transparent at every step."
+                description="Reliable software comes from disciplined execution. Our eight stage workflow keeps technical architecture, AI integration, quality assurance, and production deployment transparent at every step."
                 breadcrumbs={[{ label: 'Development Process', href: '/process' }]}
                 actions={
                     <>
@@ -351,7 +351,7 @@ export default function Process() {
                     <SectionHeader
                         eyebrow="Project Lifecycle"
                         title="Inspect each stage of engineering delivery."
-                        description="Step through all eight stages to see the exact engineering activities, deliverables, and client sign-off checkpoints."
+                        description="Step through all eight stages to see the exact engineering activities, deliverables, and client sign off checkpoints."
                         className="mb-10 sm:mb-12"
                     />
 
@@ -537,7 +537,7 @@ export default function Process() {
                                 <div className="lg:col-span-3 bg-forest text-white rounded-2xl p-6 flex flex-col justify-between">
                                     <div>
                                         <span className="inline-block text-[11px] font-heading font-bold uppercase tracking-[0.14em] text-lime-brand mb-3">
-                                            Client Sign-Off Gate
+                                            Client Sign Off Gate
                                         </span>
                                         <p className="text-sm text-white/85 leading-relaxed">
                                             {activeStage.checkpoint}
@@ -559,7 +559,7 @@ export default function Process() {
                     <SectionHeader
                         eyebrow="Complete Roadmap"
                         title="All eight stages at a glance."
-                        description="Select any card below to open its full engineering checklist, deliverables, and sign-off gate in the stage inspector above."
+                        description="Select any card below to open its full engineering checklist, deliverables, and sign off gate in the stage inspector above."
                         className="mb-12"
                     />
                     <StaggerContainer

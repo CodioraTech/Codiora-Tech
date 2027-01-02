@@ -141,7 +141,7 @@ export default function Services() {
                     <SectionHeader
                         eyebrow="Not sure where to start?"
                         title="Begin with a structured technical scoping session."
-                        description="Share your goals, existing stack, or workflow bottleneck. We help clarify architecture trade-offs, realistic milestones, and the most practical path forward."
+                        description="Share your goals, existing stack, or workflow bottleneck. We help clarify architecture trade offs, realistic milestones, and the most practical path forward."
                         className="mb-12 sm:mb-14"
                     />
 

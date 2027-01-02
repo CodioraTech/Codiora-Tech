@@ -15,17 +15,17 @@ const CLIENT_STANDARDS = [
     {
         icon: ShieldCheck,
         title: 'Verified Reviews Only',
-        desc: 'We never publish anonymous quotes, stock-photo personas, or fabricated star ratings. Every testimonial published here must come from a real, consenting client partner.',
+        desc: 'We never publish anonymous quotes, stock photo personas, or fabricated star ratings. Every testimonial published here must come from a real, consenting client partner.',
     },
     {
         icon: Layers,
         title: 'Inspectable Engineering Work',
-        desc: 'Instead of unverified hype, inspect our full-stack web platforms, AI prototypes, and responsive UI architectures directly in our Portfolio Showcase.',
+        desc: 'Instead of unverified hype, inspect our full stack web platforms, AI prototypes, and responsive UI architectures directly in our Portfolio Showcase.',
     },
     {
         icon: CheckCircle2,
         title: 'Accountable Production Handover',
-        desc: 'We earn long-term trust through clean repositories, readable code, automated QA checks, timely communication, and 100% client IP ownership.',
+        desc: 'We earn long term trust through clean repositories, readable code, automated QA checks, timely communication, and 100% client IP ownership.',
     },
 ];
 
@@ -34,7 +34,7 @@ const EVALUATION_PATHS = [
         step: '01',
         icon: Eye,
         title: 'Inspect Our Work Showcase',
-        desc: 'Review real interface architectures, full-stack systems, and applied AI concepts across web, mobile, and automation domains.',
+        desc: 'Review real interface architectures, full stack systems, and applied AI concepts across web, mobile, and automation domains.',
         href: '/case-studies',
         cta: 'Explore Case Studies',
     },
@@ -50,7 +50,7 @@ const EVALUATION_PATHS = [
         step: '03',
         icon: FileSignature,
         title: 'Start Under Mutual NDA',
-        desc: 'Book a direct scoping conversation with our engineers protected by our Mutual Non-Disclosure Agreement before sharing sensitive specs.',
+        desc: 'Book a direct scoping conversation with our engineers protected by our Mutual Non Disclosure Agreement before sharing sensitive specs.',
         href: '/nda',
         cta: 'Read NDA Guide',
     },
@@ -103,7 +103,7 @@ export default function Testimonials() {
                                 Verified public client reviews coming soon.
                             </h2>
                             <p className="text-sm sm:text-[15px] text-ink-muted max-w-2xl mx-auto leading-[1.72]">
-                                Many agencies fill this page with fictional names and made-up ratings. We intentionally publish only attributable, consented client feedback. Have you collaborated with Codiora Tech and would like to share an attributed review? Write to us directly at{' '}
+                                Many agencies fill this page with fictional names and made up ratings. We intentionally publish only attributable, consented client feedback. Have you collaborated with Codiora Tech and would like to share an attributed review? Write to us directly at{' '}
                                 <a
                                     href={`mailto:${SITE_CONFIG.contact.email}`}
                                     className="font-semibold text-forest underline decoration-lime-brand decoration-2 underline-offset-2"

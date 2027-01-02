@@ -44,7 +44,7 @@ const SERVICE_ICONS = {
 };
 
 const HERO_AVATARS = [
-    { src: '/images/review/review-2.webp', alt: 'Daniel Cho, Co-Founder and CTO' },
+    { src: '/images/review/review-2.webp', alt: 'Daniel Cho, Co Founder and CTO' },
     { src: '/images/review/review-4.webp', alt: 'Hannah Lindstrom, Founder and CEO' },
     { src: '/images/review/review-8.webp', alt: 'Anshul Sidola, Founder at Avansh Lifestyle' },
 ];
@@ -74,22 +74,22 @@ const WHY_ITEMS = [
     {
         title: 'Tailored Solutions',
         description:
-            'We do not believe in one-size-fits-all templates. Every software platform, API, and AI workflow is customized around your unique business goals, workflows, and technical challenges.',
+            'We do not believe in one size fits all templates. Every software platform, API, and AI workflow is customized around your unique business goals, workflows, and technical challenges.',
     },
     {
-        title: 'Scalable & Future-Ready',
+        title: 'Scalable & Future Ready',
         description:
-            'Built on proven open-source foundations including React, Next.js, Node.js, Python, PostgreSQL, and Docker so your digital systems evolve cleanly without vendor lock-in.',
+            'Built on proven open source foundations including React, Next.js, Node.js, Python, PostgreSQL, and Docker so your digital systems evolve cleanly without vendor lock-in.',
     },
     {
-        title: 'Client-Centric Approach',
+        title: 'Client Centric Approach',
         description:
             'Direct collaboration with the engineers architecting your software, backed by written technical specs, transparent milestones, and live staging walkthroughs.',
     },
     {
         title: 'Security & Compliance First',
         description:
-            'Strict input validation, rate limiting, secret hygiene, responsive ergonomics, and WCAG-conscious accessibility are engineered in from day one.',
+            'Strict input validation, rate limiting, secret hygiene, responsive ergonomics, and WCAG conscious accessibility are engineered in from day one.',
     },
 ];
 
@@ -133,7 +133,7 @@ const INSIGHT_CARD_META = {
     'industry-digital-solutions-retail-healthcare-hospitality': {
         thumb: '/images/blog/industry-digital-platforms.webp',
         shortTitle:
-            'Industry-Specific Digital Platforms for Retail, Healthcare, Real Estate & Hospitality',
+            'Industry Specific Digital Platforms for Retail, Healthcare, Real Estate & Hospitality',
         shortSummary:
             'How tailored portals, booking engines, and workflow apps solve operational bottlenecks across key industries.',
     },
@@ -141,7 +141,7 @@ const INSIGHT_CARD_META = {
         thumb: '/images/blog/erp-pos-cloud-retail-systems.webp',
         shortTitle: 'ERP, POS & Inventory Systems',
         shortSummary:
-            'How retail chains and wholesalers unify showroom POS, multi-warehouse stock, and e-commerce orders.',
+            'How retail chains and wholesalers unify showroom POS, multi warehouse stock, and e-commerce orders.',
     },
 };
 
@@ -346,7 +346,7 @@ export default function Home() {
                             </h2>
 
                             <p className="mt-6 text-sm sm:text-[15px] text-ink-muted leading-[1.7] max-w-lg">
-                                Combining hands-on expertise in custom software, applied AI, and scalable cloud architecture, we empower ambitious businesses to adapt to changing technologies, automate operations, and build resilient digital products.
+                                Combining hands on expertise in custom software, applied AI, and scalable cloud architecture, we empower ambitious businesses to adapt to changing technologies, automate operations, and build resilient digital products.
                             </p>
 
                             <div className="mt-8">
@@ -1027,7 +1027,7 @@ export default function Home() {
                 <CtaSection
                     eyebrow="Work Showcase"
                     title="Ready to Take Your Business to the Next Level with Powerful IT Solutions?"
-                    description="With years of hands-on experience in SaaS development, cloud architecture, and enterprise IT services, we empower businesses to adapt to changing technologies, scale operations seamlessly, and thrive in an increasingly competitive digital world."
+                    description="With years of hands on experience in SaaS development, cloud architecture, and enterprise IT services, we empower businesses to adapt to changing technologies, scale operations seamlessly, and thrive in an increasingly competitive digital world."
                     primaryLabel="Get a Free Consultation"
                     primaryHref="/contact"
                 />

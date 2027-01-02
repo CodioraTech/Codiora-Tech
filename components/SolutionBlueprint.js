@@ -17,14 +17,14 @@ const BLUEPRINTS = [
         id: 'saas-product',
         code: '01',
         label: 'Custom Web & SaaS Product',
-        subtitle: 'Multi-tenant platforms, customer portals, and modular APIs.',
+        subtitle: 'Multi tenant platforms, customer portals, and modular APIs.',
         serviceName: 'Software Development',
         serviceHref: '/services/custom-software-development',
         contactParam: 'Software Development',
         engagementFit: 'Milestone Delivery or Retainer',
         icon: Code2,
         summary:
-            'Built for founders and teams launching or modernizing a core software product with clean data models, role-based access, and maintainable frontend architecture.',
+            'Built for founders and teams launching or modernizing a core software product with clean data models, role based access, and maintainable frontend architecture.',
         layers: [
             {
                 step: 'Layer 01',
@@ -49,7 +49,7 @@ const BLUEPRINTS = [
         ],
         deliverables: [
             'Architecture blueprint & database schema',
-            'Production-ready web app & documented APIs',
+            'Production ready web app & documented APIs',
             'Full Git ownership & deployment runbook',
         ],
         stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis'],
@@ -58,7 +58,7 @@ const BLUEPRINTS = [
         id: 'ai-assistant',
         code: '02',
         label: 'AI Assistant & RAG System',
-        subtitle: 'Knowledge-grounded assistants, semantic search, and LLM apps.',
+        subtitle: 'Knowledge grounded assistants, semantic search, and LLM apps.',
         serviceName: 'AI Engineering',
         serviceHref: '/services/applied-ai-engineering',
         contactParam: 'AI Engineering',
@@ -99,7 +99,7 @@ const BLUEPRINTS = [
         id: 'workflow-automation',
         code: '03',
         label: 'Operational Workflow Automation',
-        subtitle: 'Document processing, support triage, and human-in-the-loop agents.',
+        subtitle: 'Document processing, support triage, and human in the loop agents.',
         serviceName: 'AI & Business Automation',
         serviceHref: '/services/business-automation',
         contactParam: 'AI Automation',

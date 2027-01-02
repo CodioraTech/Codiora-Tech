@@ -19,7 +19,7 @@ const DOMAINS = [
         number: '01',
         name: 'Frontend Engineering',
         summary:
-            'Fast, responsive, WCAG-conscious interfaces and reusable component design systems engineered for clarity and smooth mobile ergonomics.',
+            'Fast, responsive, WCAG conscious interfaces and reusable component design systems engineered for clarity and smooth mobile ergonomics.',
         technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
         practices: [
             'Semantic HTML, ARIA discipline, and full keyboard navigation',
@@ -33,7 +33,7 @@ const DOMAINS = [
         number: '02',
         name: 'Backend & APIs',
         summary:
-            'Clean, strictly validated REST and GraphQL services engineered for long-term maintainability, clear business boundaries, and security.',
+            'Clean, strictly validated REST and GraphQL services engineered for long term maintainability, clear business boundaries, and security.',
         technologies: ['Node.js', 'NestJS', 'Express.js', 'Python', 'FastAPI'],
         practices: [
             'Strict schema validation, clean error semantics, and versioned APIs',
@@ -61,7 +61,7 @@ const DOMAINS = [
         number: '04',
         name: 'AI & Automation',
         summary:
-            'Grounded LLM applications, hybrid retrieval pipelines, intelligent document parsing, and human-in-the-loop task automation.',
+            'Grounded LLM applications, hybrid retrieval pipelines, intelligent document parsing, and human in the loop task automation.',
         technologies: [
             'Large Language Models',
             'AI API Integration',
@@ -95,16 +95,16 @@ const SELECTION_PRINCIPLES = [
     {
         step: '01',
         title: 'Proven Over Trendy',
-        desc: 'We pick battle-tested open-source technologies with strong ecosystems and long-term hiring availability rather than chasing short-lived hype.',
+        desc: 'We pick battle tested open source technologies with strong ecosystems and long term hiring availability rather than chasing short lived hype.',
     },
     {
         step: '02',
-        title: 'Right-Sized Complexity',
-        desc: 'A clean modular monolith with PostgreSQL often outperforms over-engineered microservices. We match architectural weight to actual scale needs.',
+        title: 'Right Sized Complexity',
+        desc: 'A clean modular monolith with PostgreSQL often outperforms over engineered microservices. We match architectural weight to actual scale needs.',
     },
     {
         step: '03',
-        title: 'Zero Vendor Lock-In',
+        title: 'Zero Vendor Lock In',
         desc: 'We build around portable standards, Dockerized workloads, and clean APIs without implying official vendor partnerships or trapping your code.',
     },
 ];
@@ -147,7 +147,7 @@ export default function Expertise() {
                     <SectionHeader
                         eyebrow="Production Stack"
                         title="Core engineering capabilities across the stack."
-                        description="Filter by domain to inspect the languages, frameworks, and day-to-day engineering practices we rely on."
+                        description="Filter by domain to inspect the languages, frameworks, and day to day engineering practices we rely on."
                         className="mb-10 sm:mb-12"
                     />
 
@@ -258,7 +258,7 @@ export default function Expertise() {
                                 </div>
                                 <div className="lg:col-span-5">
                                     <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
-                                        Technology choices have multi-year consequences. We optimize for maintainability, performance, and ease of onboarding future engineers.
+                                        Technology choices have multi year consequences. We optimize for maintainability, performance, and ease of onboarding future engineers.
                                     </p>
                                 </div>
                             </div>

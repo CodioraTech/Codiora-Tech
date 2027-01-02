@@ -5,7 +5,7 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/Mot
 const TRACKS = [
     {
         id: 'startups',
-        label: '01 · Early-Stage Teams',
+        label: '01 · Early Stage Teams',
         title: 'For Startups',
         href: '/contact?service=software-development',
         summary:
@@ -25,8 +25,8 @@ const TRACKS = [
             'Upgrade aging internal tools and connect manual workflows into dependable software your staff relies on.',
         points: [
             'Refactor legacy systems incrementally without disrupting operations',
-            'Automate repetitive reporting, intake, and cross-tool syncing',
-            'Apply API validation, role-based access, and full documentation',
+            'Automate repetitive reporting, intake, and cross tool syncing',
+            'Apply API validation, role based access, and full documentation',
         ],
     },
 ];

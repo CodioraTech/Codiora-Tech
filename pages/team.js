@@ -16,7 +16,7 @@ const DISCIPLINES = [
     {
         icon: Code2,
         number: '01',
-        title: 'Full-Stack Software Engineering',
+        title: 'Full Stack Software Engineering',
         desc: 'Engineers specializing in custom web applications, SaaS platforms, clean backend APIs, and scalable relational and document database architecture.',
         stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL'],
         focus: [
@@ -29,7 +29,7 @@ const DISCIPLINES = [
         icon: Cpu,
         number: '02',
         title: 'AI & Automation Engineering',
-        desc: 'Practitioners building grounded LLM applications, hybrid RAG pipelines, document processing workflows, and human-in-the-loop task agents.',
+        desc: 'Practitioners building grounded LLM applications, hybrid RAG pipelines, document processing workflows, and human in the loop task agents.',
         stack: ['Python', 'FastAPI', 'LLMs', 'RAG', 'pgvector', 'AI Agents'],
         focus: [
             'Retrieval-grounded assistants with source citation rules',
@@ -41,7 +41,7 @@ const DISCIPLINES = [
         icon: Cloud,
         number: '03',
         title: 'Cloud & Infrastructure',
-        desc: 'Specialists managing multi-stage Docker builds, AWS and Vercel deployments, GitHub Actions CI/CD pipelines, monitoring, and security hardening.',
+        desc: 'Specialists managing multi stage Docker builds, AWS and Vercel deployments, GitHub Actions CI/CD pipelines, monitoring, and security hardening.',
         stack: ['Docker', 'AWS', 'Vercel', 'Redis', 'GitHub Actions', 'Linux'],
         focus: [
             'Repeatable staging and production release automation',
@@ -76,7 +76,7 @@ const SQUAD_PRINCIPLES = [
     },
     {
         icon: ShieldCheck,
-        title: 'Shared End-to-End Ownership',
+        title: 'Shared End to End Ownership',
         desc: 'Frontend, backend, AI, and cloud disciplines coordinate inside unified delivery squads so integration gaps never fall between silos.',
     },
 ];
@@ -86,14 +86,14 @@ export default function Team() {
         <>
             <SEO
                 title="Our Team & Engineering Disciplines | Codiora Tech"
-                description="Meet the founder-led engineering team and core technical disciplines behind Codiora Tech in Dhaka, Bangladesh."
+                description="Meet the founder led engineering team and core technical disciplines behind Codiora Tech in Dhaka, Bangladesh."
                 canonicalPath="/team"
                 breadcrumbs={[{ label: 'Team', href: '/team' }]}
             />
 
             <PageHeader
                 eyebrow="Team"
-                title="Founder-led engineering built around direct accountability."
+                title="Founder led engineering built around direct accountability."
                 description="Rather than hiding engineers behind layers of account managers, Codiora Tech structures delivery around focused multidisciplinary squads collaborating directly with clients."
                 breadcrumbs={[{ label: 'Team', href: '/team' }]}
                 actions={
@@ -113,7 +113,7 @@ export default function Team() {
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Leadership"
-                        title="Guided by hands-on technical leadership."
+                        title="Guided by hands on technical leadership."
                         description="Every engagement stays closely connected to engineering standards, clear communication, and practical business outcomes."
                         className="mb-10 sm:mb-12"
                     />
@@ -201,7 +201,7 @@ export default function Team() {
                                 </div>
                                 <div className="lg:col-span-5">
                                     <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
-                                        Lean, senior-led pods keep decision-making fast and ensure engineering quality never gets diluted in translation.
+                                        Lean, senior led pods keep decision making fast and ensure engineering quality never gets diluted in translation.
                                     </p>
                                 </div>
                             </div>

@@ -41,7 +41,7 @@ export const INTERNSHIP_TRACKS = [
         duration: '16 Weeks',
         location: 'Dhaka / Hybrid or Remote',
         summary:
-            'Architect pixel-perfect, accessible, and high-performance user interfaces using React, Next.js, and Framer Motion.',
+            'Architect pixel perfect, accessible, and high performance user interfaces using React, Next.js, and Framer Motion.',
         skills: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'TypeScript'],
         learnings: [
             'Component architecture and reusable design system patterns in React and Next.js',
@@ -61,7 +61,7 @@ export const INTERNSHIP_TRACKS = [
         duration: '16 Weeks',
         location: 'Dhaka / Hybrid or Remote',
         summary:
-            'Construct scalable microservices, low-latency REST/gRPC endpoints, and optimized database architectures.',
+            'Construct scalable microservices, low latency REST/gRPC endpoints, and optimized database architectures.',
         skills: ['Node.js', 'Go', 'PostgreSQL', 'Redis', 'REST & gRPC'],
         learnings: [
             'Designing clean REST and gRPC API contracts, validation, and authentication flows',
@@ -81,7 +81,7 @@ export const INTERNSHIP_TRACKS = [
         duration: '16 Weeks',
         location: 'Dhaka / Hybrid or Remote',
         summary:
-            'Build cutting-edge AI pipelines, fine-tune models, implement RAG architectures, and harness Vector databases.',
+            'Build cutting edge AI pipelines, fine tune models, implement RAG architectures, and harness Vector databases.',
         skills: ['Python', 'PyTorch', 'LangChain', 'Vector DBs', 'RAG'],
         learnings: [
             'Structuring hybrid RAG retrieval pipelines, prompt evaluation, and safety guardrails',
@@ -109,7 +109,7 @@ export const INTERNSHIP_TRACKS = [
             'Writing clear technical documentation and maintainable modular code',
         ],
         requirements: [
-            'Hands-on project experience with JavaScript or TypeScript and React',
+            'Hands on project experience with JavaScript or TypeScript and React',
             'Working familiarity with building APIs and querying SQL or NoSQL databases',
             'Clear written communication and eagerness to ship real software',
         ],
@@ -148,7 +148,7 @@ const HERO_METRICS = [
     { value: '3x / Yr', label: 'Hiring Cycles' },
     { value: '100%', label: 'Paid Stipend' },
     { value: '1-on-1', label: 'Staff Mentorship' },
-    { value: '80%+', label: 'Full-Time Hire' },
+    { value: '80%+', label: 'Full Time Hire' },
 ];
 
 const PROGRAM_PERKS = [
@@ -169,8 +169,8 @@ const PROGRAM_PERKS = [
     },
     {
         icon: Award,
-        title: 'Full-Time Conversion Track',
-        desc: 'High-performing interns receive fast-tracked offers to join Codiora Tech as full-time Junior Software Engineers upon cohort completion.',
+        title: 'Full Time Conversion Track',
+        desc: 'High performing interns receive fast tracked offers to join Codiora Tech as full time Junior Software Engineers upon cohort completion.',
     },
 ];
 
@@ -183,11 +183,11 @@ const HIRING_STEPS = [
     {
         step: '02',
         title: 'Code Challenge',
-        desc: 'Complete a real-world asynchronous coding assessment designed to evaluate problem-solving and architectural thinking.',
+        desc: 'Complete a real world asynchronous coding assessment designed to evaluate problem solving and architectural thinking.',
     },
     {
         step: '03',
-        title: 'Technical Deep-Dive',
+        title: 'Technical Deep Dive',
         desc: 'A 45-minute conversation with our technical founders to discuss your code, passions, and engineering mindset.',
     },
     {
@@ -311,7 +311,7 @@ export default function Internship({ initialSchedule }) {
                                     </h1>
 
                                     <p className="mt-5 text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl">
-                                        We don&apos;t do coffee-run internships. From week two, you will architect production-grade software, break things in staging, and learn directly from staff architects.
+                                        We don't do coffee run internships. From week two, you will architect production grade software, break things in staging, and learn directly from staff architects.
                                     </p>
 
                                     {/* 4-Column Editorial Metric Strip */}
@@ -637,7 +637,7 @@ export default function Internship({ initialSchedule }) {
                     <SectionHeader
                         eyebrow="The Codiora Advantage"
                         title="What Makes Our Internship Different"
-                        description="Structured around fair compensation, direct senior mentorship, real shipping velocity, and a clear path into full-time engineering."
+                        description="Structured around fair compensation, direct senior mentorship, real shipping velocity, and a clear path into full time engineering."
                         className="mb-12 sm:mb-14"
                     />
 
@@ -685,7 +685,7 @@ export default function Internship({ initialSchedule }) {
                                 </div>
                                 <div className="lg:col-span-5">
                                     <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
-                                        A straightforward four-step engineering evaluation focused on real code, clear thinking, and genuine curiosity rather than trick puzzles.
+                                        A straightforward four step engineering evaluation focused on real code, clear thinking, and genuine curiosity rather than trick puzzles.
                                     </p>
                                 </div>
                             </div>

@@ -97,7 +97,7 @@ export default function Counseling() {
         <>
             <SEO
                 title="Engineering Learning Guidance | Codiora Tech"
-                description="Request career or full-stack and AI learning guidance with the Codiora Tech engineering team."
+                description="Request career or full stack and AI learning guidance with the Codiora Tech engineering team."
                 canonicalPath="/counseling"
                 noindex={true}
             />
@@ -171,7 +171,7 @@ export default function Counseling() {
                                     defaultValue="Full-Stack Engineering"
                                     className="w-full bg-canvas border border-line rounded-2xl px-4 py-3.5 text-sm text-forest focus:bg-white focus:border-forest outline-none"
                                 >
-                                    <option value="Full-Stack Engineering">Full-Stack Engineering</option>
+                                    <option value="Full-Stack Engineering">Full Stack Engineering</option>
                                     <option value="AI Engineering">AI Engineering</option>
                                     <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
                                     <option value="Portfolio & Career Guidance">Portfolio &amp; Career Guidance</option>

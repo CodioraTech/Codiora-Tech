@@ -27,8 +27,8 @@ const REFUND_PILLARS = [
 const REFUND_TOC = [
     { id: 'commitment', number: '01', title: 'Commitment to Satisfaction' },
     { id: 'general-guidelines', number: '02', title: 'General Refund Guidelines' },
-    { id: 'service-policies', number: '03', title: 'Service-Specific Policies' },
-    { id: 'non-refundable', number: '04', title: 'Non-Refundable Items' },
+    { id: 'service-policies', number: '03', title: 'Service Specific Policies' },
+    { id: 'non-refundable', number: '04', title: 'Non Refundable Items' },
     { id: 'how-to-cancel', number: '05', title: 'How to Cancel' },
     { id: 'billing-disputes', number: '06', title: 'Billing Disputes' },
 ];
@@ -45,7 +45,7 @@ const SERVICE_POLICIES = [
             },
             {
                 label: 'Development Phase',
-                text: 'Once the project architecture is approved and coding begins, the initial deposit becomes non-refundable to cover resource allocation.',
+                text: 'Once the project architecture is approved and coding begins, the initial deposit becomes non refundable to cover resource allocation.',
             },
             {
                 label: 'Milestone Payments',
@@ -79,7 +79,7 @@ const SERVICE_POLICIES = [
     {
         code: 'C',
         title: 'Digital Marketing & SEO',
-        intro: 'Marketing involves third-party costs and long-term strategies:',
+        intro: 'Marketing involves third party costs and long term strategies:',
         items: [
             {
                 label: 'Ad Spend',
@@ -87,11 +87,11 @@ const SERVICE_POLICIES = [
             },
             {
                 label: 'Management Fees',
-                text: 'Service fees are non-refundable once the campaign setup has begun.',
+                text: 'Service fees are non refundable once the campaign setup has begun.',
             },
             {
                 label: 'SEO Services',
-                text: 'SEO is a long-term process. We do not guarantee specific rankings due to search engine algorithm updates. Therefore, SEO fees are generally non-refundable once the monthly work has commenced.',
+                text: 'SEO is a long term process. We do not guarantee specific rankings due to search engine algorithm updates. Therefore, SEO fees are generally non refundable once the monthly work has commenced.',
             },
         ],
     },
@@ -103,7 +103,7 @@ const NON_REFUNDABLE_ITEMS = [
         desc: 'Purchase of domain names, SSL certificates, or server hosting.',
     },
     {
-        title: 'Third-Party Licenses',
+        title: 'Third Party Licenses',
         desc: 'Themes, plugins, fonts, or stock images purchased specifically for your project.',
     },
     {
@@ -124,7 +124,7 @@ export default function RefundPolicy() {
         <>
             <SEO
                 title="Refund & Cancellation Policy | Codiora Tech"
-                description="Comprehensive details on Codiora Tech billing integrity, transparency, 7-day and 14-day refund guidelines, service-specific policies, and cancellation procedures."
+                description="Comprehensive details on Codiora Tech billing integrity, transparency, 7-day and 14-day refund guidelines, service specific policies, and cancellation procedures."
                 canonicalPath="/refund-policy"
                 breadcrumbs={[{ label: 'Refund Policy', href: '/refund-policy' }]}
             />
@@ -249,7 +249,7 @@ export default function RefundPolicy() {
                                 At {SITE_CONFIG.name}, our primary goal is to provide exceptional software solutions that drive value for our clients. We believe in complete transparency regarding our billing, deliverables, and refund policies.
                             </p>
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.75]">
-                                We encourage all clients to read this policy carefully before starting any project. By ensuring a clear understanding of our terms, we can maintain a healthy, trust-based professional relationship.
+                                We encourage all clients to read this policy carefully before starting any project. By ensuring a clear understanding of our terms, we can maintain a healthy, trust based professional relationship.
                             </p>
                         </article>
 
@@ -281,7 +281,7 @@ export default function RefundPolicy() {
                                         <li className="flex items-start gap-2">
                                             <span className="text-sage font-bold mt-0.5" aria-hidden="true">&#9657;</span>
                                             <span>
-                                                <strong className="text-[#0D1410]">14 Days:</strong> Money-back guarantee for qualifying standard packages or SaaS subscriptions.
+                                                <strong className="text-[#0D1410]">14 Days:</strong> Money back guarantee for qualifying standard packages or SaaS subscriptions.
                                             </span>
                                         </li>
                                     </ul>
@@ -315,7 +315,7 @@ export default function RefundPolicy() {
                                     03
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
-                                    Service-Specific Policies
+                                    Service Specific Policies
                                 </h2>
                             </div>
 
@@ -367,7 +367,7 @@ export default function RefundPolicy() {
                                     04
                                 </span>
                                 <h2 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
-                                    Non-Refundable Items
+                                    Non Refundable Items
                                 </h2>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

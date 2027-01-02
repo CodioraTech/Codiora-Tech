@@ -62,7 +62,7 @@ export default function About() {
             <PageHeader
                 eyebrow="About Codiora Tech"
                 title="Building practical software and intelligent systems that help businesses move forward."
-                description="Codiora Tech is a software development and AI engineering company based in Dhaka, Bangladesh. We work with businesses and product teams to design, build, and modernize digital platforms, AI-powered applications, and reliable operational automation."
+                description="Codiora Tech is a software development and AI engineering company based in Dhaka, Bangladesh. We work with businesses and product teams to design, build, and modernize digital platforms, AI powered applications, and reliable operational automation."
                 breadcrumbs={[{ label: 'About', href: '/about' }]}
                 actions={
                     <>
@@ -143,7 +143,7 @@ export default function About() {
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Philosophy"
-                        title="Software built to endure real-world usage, not just launch day."
+                        title="Software built to endure real world usage, not just launch day."
                         description="Modern businesses need clear technical judgment, reliable engineering execution, and software that solves operational problems cleanly."
                         className="mb-10 sm:mb-12"
                     />
@@ -151,12 +151,12 @@ export default function About() {
                     <ScrollReveal y={18} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-7 sm:p-8">
                             <p className="text-sm sm:text-base text-ink-secondary leading-[1.7]">
-                                At Codiora Tech, we combine full-stack web and backend software engineering with applied AI integration and cloud discipline. We skip bloated slide decks and focus on architecture that holds up in production.
+                                At Codiora Tech, we combine full stack web and backend software engineering with applied AI integration and cloud discipline. We skip bloated slide decks and focus on architecture that holds up in production.
                             </p>
                         </div>
                         <div className="bg-[#F9FAF8] border border-line rounded-[24px] p-7 sm:p-8">
                             <p className="text-sm sm:text-base text-ink-muted leading-[1.7]">
-                                Whether architecting a custom SaaS platform, embedding a retrieval-grounded AI assistant, automating cross-system workflows, or hardening deployment pipelines, our focus stays on long-term reliability and clarity.
+                                Whether architecting a custom SaaS platform, embedding a retrieval grounded AI assistant, automating cross system workflows, or hardening deployment pipelines, our focus stays on long term reliability and clarity.
                             </p>
                         </div>
                     </ScrollReveal>
@@ -168,7 +168,7 @@ export default function About() {
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="Purpose"
-                        title="Mission & long-term engineering direction."
+                        title="Mission & long term engineering direction."
                         description="Practical goals that guide every software architecture, AI workflow, and client partnership."
                         className="mb-12 sm:mb-14"
                     />
@@ -198,10 +198,10 @@ export default function About() {
                                     Vision &amp; Direction
                                 </span>
                                 <h3 className="font-heading text-2xl sm:text-[1.75rem] font-medium tracking-[-0.02em] text-white mt-2 mb-4 leading-snug">
-                                    A trusted long-term technology partner for intelligent products.
+                                    A trusted long term technology partner for intelligent products.
                                 </h3>
                                 <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                                    Grow as an engineering-driven company recognized for thoughtful software architecture, responsible AI adoption, transparent collaboration, and digital products that stand the test of real operational scale.
+                                    Grow as an engineering driven company recognized for thoughtful software architecture, responsible AI adoption, transparent collaboration, and digital products that stand the test of real operational scale.
                                 </p>
                             </div>
                         </ScrollReveal>
@@ -367,7 +367,7 @@ export default function About() {
                             <div className="relative aspect-[16/9.2] w-full rounded-[28px] overflow-hidden border border-line bg-surface-muted shadow-card">
                                 <Image
                                     src="/images/why/team-celebration.webp"
-                                    alt="Smiling team members celebrating a successful milestone together inside a bright glass-walled office"
+                                    alt="Smiling team members celebrating a successful milestone together inside a bright glass walled office"
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 60vw"
                                     className="object-cover object-top"

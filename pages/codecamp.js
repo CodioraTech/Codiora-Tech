@@ -44,7 +44,7 @@ const MODULES = [
         stack: ['LLM APIs', 'RAG', 'Docker', 'GitHub Actions', 'Vercel'],
         topics: [
             'LLM API Integration, Structured Prompts & Grounded RAG Pipelines',
-            'Multi-Stage Docker Containers & Automated GitHub Actions CI',
+            'Multi Stage Docker Containers & Automated GitHub Actions CI',
             'Production Capstone Code Review, Testing & Live Portfolio Deployment',
         ],
     },
@@ -60,19 +60,19 @@ const HOW_IT_WORKS = [
     {
         icon: BookOpen,
         step: '02',
-        title: 'Architecture-First Exercises',
+        title: 'Architecture First Exercises',
         desc: 'Every assignment teaches why schemas, folder structures, validation, and error handling matter in real team repositories.',
     },
     {
         icon: Users,
         step: '03',
         title: 'Direct Engineer Mentorship',
-        desc: 'Ask questions directly to practicing full-stack and AI engineers who build production systems daily.',
+        desc: 'Ask questions directly to practicing full stack and AI engineers who build production systems daily.',
     },
     {
         icon: CheckCircle2,
         step: '04',
-        title: 'Portfolio-Ready Capstone',
+        title: 'Portfolio Ready Capstone',
         desc: 'Graduate with a cleanly documented, deployed project ready for technical interviews or our scheduled Internship cohorts.',
     },
 ];
@@ -81,7 +81,7 @@ const TRACK_OPTIONS = [
     {
         badge: 'Cohort Track',
         name: 'Guided Cohort Inquiry',
-        desc: 'Structured three-phase full-stack and AI curriculum with weekly pull-request reviews, architecture workshops, and a collaborative capstone project.',
+        desc: 'Structured three phase full stack and AI curriculum with weekly pull request reviews, architecture workshops, and a collaborative capstone project.',
         points: [
             'Structured milestones across frontend, backend, AI, and cloud basics',
             'Weekly senior code reviews and debugging walkthroughs',
@@ -96,7 +96,7 @@ const TRACK_OPTIONS = [
         desc: 'Speak directly with an engineer to audit your current portfolio, untangle roadmap confusion, and plan practical next steps.',
         points: [
             'Honest GitHub repository and resume review from builders',
-            'Tailored learning sequence aligned with full-stack or AI roles',
+            'Tailored learning sequence aligned with full stack or AI roles',
             'Clear feedback on project depth and production readiness',
         ],
         href: '/counseling?track=mentorship',
@@ -109,15 +109,15 @@ export default function CodeCamp() {
         <>
             <SEO
                 title="CodeCamp Engineering Program | Codiora Tech"
-                description="Structured full-stack and applied AI learning curriculum and engineering mentorship by Codiora Tech."
+                description="Structured full stack and applied AI learning curriculum and engineering mentorship by Codiora Tech."
                 canonicalPath="/codecamp"
                 breadcrumbs={[{ label: 'CodeCamp', href: '/codecamp' }]}
             />
 
             <PageHeader
                 eyebrow="Engineering Education"
-                title="CodeCamp: Practical full-stack & AI engineering training."
-                description="Built around real production software workflows including Git pull requests, API design, database modeling, and applied AI fundamentals rather than copy-paste tutorials."
+                title="CodeCamp: Practical full stack & AI engineering training."
+                description="Built around real production software workflows including Git pull requests, API design, database modeling, and applied AI fundamentals rather than copy paste tutorials."
                 breadcrumbs={[{ label: 'CodeCamp', href: '/codecamp' }]}
                 actions={
                     <>

@@ -39,7 +39,7 @@ const testimonials = [
         shadow: "shadow-emerald-500/20"
     },
     {
-        quote: "The redesign completely transformed our brand perception. We look like a high-growth tech leader now.",
+        quote: "The redesign completely transformed our brand perception. We look like a high growth tech leader now.",
         author: "David Chen",
         role: "Founder, Stealth Startup",
         logo: "DC",

@@ -13,15 +13,15 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 const WORK_ENVIRONMENT = [
     {
         title: 'Engineering Ownership',
-        desc: 'Engineers participate directly in architectural design, code reviews, and technical trade-offs rather than ticket assembly.',
+        desc: 'Engineers participate directly in architectural design, code reviews, and technical trade offs rather than ticket assembly.',
     },
     {
         title: 'Clear Written Collaboration',
-        desc: 'Concise specs, clean pull requests, and structured asynchronous updates protect focused deep-work blocks.',
+        desc: 'Concise specs, clean pull requests, and structured asynchronous updates protect focused deep work blocks.',
     },
     {
         title: 'Modern Applied Tech',
-        desc: 'Work across full-stack TypeScript, React, Next.js, Python and Node backends, practical AI pipelines, and cloud infrastructure.',
+        desc: 'Work across full stack TypeScript, React, Next.js, Python and Node backends, practical AI pipelines, and cloud infrastructure.',
     },
     {
         title: 'Continuous Technical Growth',
@@ -46,7 +46,7 @@ export default function Careers() {
             <PageHeader
                 eyebrow="Careers"
                 title="Build practical software and AI systems with people who care about craft."
-                description="We value thoughtful problem-solving, clean code, honest communication, and curiosity over flashy titles."
+                description="We value thoughtful problem solving, clean code, honest communication, and curiosity over flashy titles."
                 breadcrumbs={[{ label: 'Careers', href: '/careers' }]}
                 actions={
                     <>
@@ -77,7 +77,7 @@ export default function Careers() {
                     <SectionHeader
                         eyebrow="Culture"
                         title="What it's like to engineer at Codiora Tech."
-                        description="High-trust collaboration, clear architectural standards, and focused engineering time built for people who love shipping clean work."
+                        description="High trust collaboration, clear architectural standards, and focused engineering time built for people who love shipping clean work."
                         className="mb-12 sm:mb-14"
                     />
                     <StaggerContainer stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -162,13 +162,13 @@ export default function Careers() {
                                     <div>
                                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F6F3] border border-line text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
                                             <span className="w-1.5 h-1.5 rounded-full bg-ink-muted" aria-hidden="true" />
-                                            All Full-Time Roles Currently Closed
+                                            All Full Time Roles Currently Closed
                                         </span>
                                         <h3 className="font-heading text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#0D1410]">
-                                            No open full-time positions at this time.
+                                            No open full time positions at this time.
                                         </h3>
                                         <p className="text-sm text-ink-muted leading-relaxed mt-2">
-                                            We are not accepting full-time job applications right now while our engineering squads focus on active client deliveries. When new roles open, full position details and direct application links will appear on this page.
+                                            We are not accepting full time job applications right now while our engineering squads focus on active client deliveries. When new roles open, full position details and direct application links will appear on this page.
                                         </p>
                                     </div>
                                 </div>

@@ -25,7 +25,7 @@ const ARCHITECTURE_LAYERS = [
         icon: Workflow,
         layer: 'Layer 01',
         title: 'Application & Interface Layer',
-        desc: 'Modular React and Next.js web applications built with tokenized design systems, semantic markup, responsive breakpoints, and predictable client-server state boundaries.',
+        desc: 'Modular React and Next.js web applications built with tokenized design systems, semantic markup, responsive breakpoints, and predictable client server state boundaries.',
         stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
         checks: [
             'Semantic HTML & WCAG 2.1 AA accessibility patterns',
@@ -49,7 +49,7 @@ const ARCHITECTURE_LAYERS = [
         icon: Database,
         layer: 'Layer 03',
         title: 'Data Persistence & Caching Layer',
-        desc: 'Normalized PostgreSQL, MySQL, or MongoDB data models paired with Redis for sliding-window rate limiting, ephemeral state, and low-latency caching.',
+        desc: 'Normalized PostgreSQL, MySQL, or MongoDB data models paired with Redis for sliding window rate limiting, ephemeral state, and low latency caching.',
         stack: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'pgvector'],
         checks: [
             'Indexed queries, connection pooling, and clean migrations',
@@ -61,7 +61,7 @@ const ARCHITECTURE_LAYERS = [
         icon: Cloud,
         layer: 'Layer 04',
         title: 'Deployment & Observability Layer',
-        desc: 'Multi-stage Docker builds, GitHub Actions CI/CD gates, structured error logging, uptime probes, and clean cloud topology across AWS and Vercel.',
+        desc: 'Multi stage Docker builds, GitHub Actions CI/CD gates, structured error logging, uptime probes, and clean cloud topology across AWS and Vercel.',
         stack: ['Docker', 'AWS', 'Vercel', 'GitHub Actions', 'Linux'],
         checks: [
             'Automated lint, build, and smoke-test gates before release',
@@ -80,7 +80,7 @@ const LIFECYCLE_FLOW = [
     {
         step: '02',
         title: 'Validated Domain API',
-        desc: 'Strict schema validation, role-based authorization checks, and clean service boundaries process requests safely.',
+        desc: 'Strict schema validation, role based authorization checks, and clean service boundaries process requests safely.',
     },
     {
         step: '03',
@@ -98,12 +98,12 @@ const SECURITY_PRACTICES = [
     {
         icon: Lock,
         title: 'Environment & Secret Hygiene',
-        desc: 'Private API keys, database URLs, and tokens stay strictly server-side in environment vaults, never committed to Git or exposed in browser bundles.',
+        desc: 'Private API keys, database URLs, and tokens stay strictly server side in environment vaults, never committed to Git or exposed in browser bundles.',
     },
     {
         icon: ShieldCheck,
-        title: 'Defense-in-Depth Controls',
-        desc: 'Strict Content-Security-Policy headers, CSRF-safe API design, server-side input validation, request caps, and Redis rate limiting on public routes.',
+        title: 'Defense in Depth Controls',
+        desc: 'Strict Content-Security-Policy headers, CSRF safe API design, server side input validation, request caps, and Redis rate limiting on public routes.',
     },
     {
         icon: Activity,

@@ -25,7 +25,7 @@ const NDA_HIGHLIGHTS = [
     {
         icon: ShieldCheck,
         value: 'Mutual',
-        label: 'Two-Way Protection Before Discovery',
+        label: 'Two Way Protection Before Discovery',
     },
     {
         icon: KeyRound,
@@ -50,9 +50,9 @@ const NDA_SECTIONS = [
         number: '01',
         title: 'Purpose & Mutual Confidentiality Scope',
         summary:
-            'Every software architecture review, AI prototype, or technical consultation can be protected by a binding Non-Disclosure Agreement before any proprietary information is shared.',
+            'Every software architecture review, AI prototype, or technical consultation can be protected by a binding Non Disclosure Agreement before any proprietary information is shared.',
         points: [
-            'Available as a Mutual NDA (protecting both your business and Codiora Tech) or a client-provided One-Way NDA.',
+            'Available as a Mutual NDA (protecting both your business and Codiora Tech) or a client provided One Way NDA.',
             'Executed prior to receiving source code repositories, product specifications, customer datasets, or pitch decks.',
             'Covers all spoken, written, digital, and repository communications exchanged during discovery, development, and support.',
         ],
@@ -65,9 +65,9 @@ const NDA_SECTIONS = [
             'Our confidentiality commitment protects every technical, operational, and commercial asset you share throughout the engagement lifecycle.',
         points: [
             'Source code, software architecture blueprints, API specifications, database schemas, and infrastructure configs.',
-            'Proprietary AI prompts, retrieval corpora, evaluation datasets, fine-tuning records, and workflow logic.',
+            'Proprietary AI prompts, retrieval corpora, evaluation datasets, fine tuning records, and workflow logic.',
             'Business plans, roadmaps, pricing structures, customer lists, internal operational metrics, and trade secrets.',
-            'Credentials, API tokens, staging URLs, and third-party vendor account details granted for engineering work.',
+            'Credentials, API tokens, staging URLs, and third party vendor account details granted for engineering work.',
         ],
     },
     {
@@ -91,7 +91,7 @@ const NDA_SECTIONS = [
             'Because Codiora Tech builds applied AI and automation systems, we enforce strict technical boundaries around how proprietary data interacts with language models.',
         points: [
             'We never feed client source code, confidential documents, or private datasets into public consumer AI tools that train on user inputs.',
-            'Production LLM and RAG integrations use dedicated API keys under enterprise or zero-data-retention configurations whenever supported by the chosen provider.',
+            'Production LLM and RAG integrations use dedicated API keys under enterprise or zero data retention configurations whenever supported by the chosen provider.',
             'Sensitive personally identifiable information (PII) and credentials are scrubbed or isolated from prompt logs and evaluation fixtures.',
             'Clients retain full control over their vector databases, embeddings, document indexes, and prompt templates.',
         ],
@@ -104,7 +104,7 @@ const NDA_SECTIONS = [
             'Confidentiality goes hand in hand with clear ownership. You own what you commission.',
         points: [
             'All custom source code, UI components, API backends, documentation, and cloud scripts created for your project belong 100% to your organization under the signed engagement agreement.',
-            'We build on open-source industry frameworks so your team never faces hidden proprietary lock-in.',
+            'We build on open source industry frameworks so your team never faces hidden proprietary lock-in.',
             'Your project name, visuals, or case study details are never published in our portfolio without explicit written permission.',
         ],
     },
@@ -115,7 +115,7 @@ const NDA_SECTIONS = [
         summary:
             'Confidential materials are safeguarded operationally as well as legally across our engineering workflows.',
         points: [
-            'Strict least-privilege, need-to-know access restricted solely to engineers actively assigned to your repository.',
+            'Strict least privilege, need to know access restricted solely to engineers actively assigned to your repository.',
             'Environment secrets, API keys, and cloud credentials are stored strictly in encrypted secret managers or isolated environment configurations, never hardcoded in Git.',
             'Separate development, staging, and production environments prevent accidental exposure of live customer records.',
             'Immediate credential rotation and repository access revocation upon project handover or request.',
@@ -139,7 +139,7 @@ const NDA_SECTIONS = [
         summary:
             'Your confidential materials remain protected even after discovery ends or a project concludes.',
         points: [
-            'Standard confidentiality survival periods run 2 to 5 years post-engagement (or indefinitely for qualifying trade secrets), customizable in the signed agreement.',
+            'Standard confidentiality survival periods run 2 to 5 years post engagement (or indefinitely for qualifying trade secrets), customizable in the signed agreement.',
             'Upon completion or written request, Codiora Tech promptly returns or permanently deletes all local repositories, temporary exports, staging dumps, and access keys.',
             'Written confirmation of deletion and access removal can be issued on request at handover.',
         ],
@@ -196,7 +196,7 @@ export default function NdaPolicy() {
         <>
             <SEO
                 title="NDA & Confidentiality Policy (A to Z) | Codiora Tech"
-                description="Read Codiora Tech's complete A to Z Non-Disclosure Agreement (NDA), IP ownership, AI data privacy, and confidentiality practices for software and AI projects."
+                description="Read Codiora Tech's complete A to Z Non Disclosure Agreement (NDA), IP ownership, AI data privacy, and confidentiality practices for software and AI projects."
                 canonicalPath="/nda"
                 breadcrumbs={[{ label: 'NDA & Confidentiality', href: '/nda' }]}
                 schemaData={{ faqItems: NDA_FAQS }}
@@ -349,7 +349,7 @@ export default function NdaPolicy() {
                                     Important Legal Clarification
                                 </p>
                                 <p>
-                                    This page outlines {SITE_CONFIG.name}&apos;s standard confidentiality and NDA practices for transparency before engagement. Formal legal enforceability for a specific project is governed by the written Mutual or One-Way Non-Disclosure Agreement signed by authorized representatives of both parties.
+                                    This page outlines {SITE_CONFIG.name}'s standard confidentiality and NDA practices for transparency before engagement. Formal legal enforceability for a specific project is governed by the written Mutual or One Way Non Disclosure Agreement signed by authorized representatives of both parties.
                                 </p>
                             </div>
                         </div>

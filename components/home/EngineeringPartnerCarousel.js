@@ -20,11 +20,11 @@ const PARTNER_SLIDES = [
             {
                 lead: 'We deliver ',
                 strong:
-                    'reliable, scalable, and maintainable solutions that minimize technical debt and protect the long-term value of your investment.',
+                    'reliable, scalable, and maintainable solutions that minimize technical debt and protect the long term value of your investment.',
                 tail: '',
             },
             {
-                lead: 'Every build is carefully engineered for performance, security, and long-term reliability with zero shortcuts.',
+                lead: 'Every build is carefully engineered for performance, security, and long term reliability with zero shortcuts.',
                 strong: '',
                 tail: '',
             },
@@ -58,7 +58,7 @@ const PARTNER_SLIDES = [
         id: 'ai-automation',
         title: 'Accelerate with Applied AI & Automation',
         image: '/images/why-partner/accelerate-ai-automation.webp',
-        imageAlt: 'Two engineers collaborating over AI workflow architecture at a multi-screen workstation',
+        imageAlt: 'Two engineers collaborating over AI workflow architecture at a multi screen workstation',
         points: [
             {
                 lead: 'Eliminate repetitive manual work across CRM updates, support triage, and document intake.',
@@ -68,7 +68,7 @@ const PARTNER_SLIDES = [
             {
                 lead: 'We pair ',
                 strong:
-                    'grounded LLM and RAG retrieval pipelines with deterministic backend validation and human-in-the-loop oversight',
+                    'grounded LLM and RAG retrieval pipelines with deterministic backend validation and human in the loop oversight',
                 tail: ' so every workflow remains predictable.',
             },
             {
@@ -96,7 +96,7 @@ const PARTNER_SLIDES = [
                 tail: ' after launch.',
             },
             {
-                lead: 'Built on proven open-source stacks so your internal team can extend and scale without vendor lock-in.',
+                lead: 'Built on proven open source stacks so your internal team can extend and scale without vendor lock-in.',
                 strong: '',
                 tail: '',
             },

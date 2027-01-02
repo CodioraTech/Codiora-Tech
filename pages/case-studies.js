@@ -17,8 +17,8 @@ const ENGINEERING_COMMITMENTS = [
     },
     {
         number: '02',
-        title: 'No Proprietary Lock-In',
-        desc: 'We build on standard open-source frameworks and databases so your team can host, extend, and maintain systems freely.',
+        title: 'No Proprietary Lock In',
+        desc: 'We build on standard open source frameworks and databases so your team can host, extend, and maintain systems freely.',
     },
     {
         number: '03',
@@ -27,7 +27,7 @@ const ENGINEERING_COMMITMENTS = [
     },
     {
         number: '04',
-        title: 'Production-Minded Quality',
+        title: 'Production Minded Quality',
         desc: 'We prioritize accessibility, clean validation, responsive design, and clear error handling across every codebase.',
     },
 ];
@@ -45,7 +45,7 @@ export default function CaseStudiesPage() {
             <PageHeader
                 eyebrow="Case Studies"
                 title="Case Studies: Showcasing Our Engineering Work"
-                description="Explore detailed architectural breakdowns of web platforms, AI assistants, automation pipelines, and cloud-ready digital products crafted by Codiora Tech."
+                description="Explore detailed architectural breakdowns of web platforms, AI assistants, automation pipelines, and cloud ready digital products crafted by Codiora Tech."
                 breadcrumbs={[{ label: 'Case Studies', href: '/case-studies' }]}
             />
 

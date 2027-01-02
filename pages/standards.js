@@ -34,7 +34,7 @@ const RELEASE_GATES = [
     {
         step: '03',
         title: 'Security & API Hardening Review',
-        desc: 'Input validation, rate limiting, HTTP security headers, and server-side secret boundaries are checked prior to public release.',
+        desc: 'Input validation, rate limiting, HTTP security headers, and server side secret boundaries are checked prior to public release.',
     },
     {
         step: '04',

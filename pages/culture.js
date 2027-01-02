@@ -21,19 +21,19 @@ const CULTURE_VALUES = [
         icon: BookOpen,
         number: '02',
         title: 'Written Clarity',
-        desc: 'Architecture decisions, API contracts, trade-offs, and sprint updates are documented concisely so alignment holds cleanly across time zones.',
+        desc: 'Architecture decisions, API contracts, trade offs, and sprint updates are documented concisely so alignment holds cleanly across time zones.',
     },
     {
         icon: ShieldCheck,
         number: '03',
         title: 'Honest Scoping',
-        desc: 'We surface technical trade-offs, dependencies, and realistic constraints early instead of making promises software cannot sustain.',
+        desc: 'We surface technical trade offs, dependencies, and realistic constraints early instead of making promises software cannot sustain.',
     },
     {
         icon: MessageSquare,
         number: '04',
         title: 'Calm, Focused Execution',
-        desc: 'We protect uninterrupted deep-work blocks for complex engineering while keeping stakeholders continuously informed through live staging links.',
+        desc: 'We protect uninterrupted deep work blocks for complex engineering while keeping stakeholders continuously informed through live staging links.',
     },
     {
         icon: Users,
@@ -67,7 +67,7 @@ const WEEKLY_RITUALS = [
     },
     {
         step: '04',
-        title: 'Post-Release Retrospectives',
+        title: 'Post Release Retrospectives',
         desc: 'After launches, we inspect logs, build times, and user friction to turn real lessons into permanent checklist improvements.',
     },
 ];
@@ -104,7 +104,7 @@ export default function Culture() {
                 <div className="max-w-7xl mx-auto">
                     <SectionHeader
                         eyebrow="How We Operate"
-                        title="Six habits behind our day-to-day engineering work."
+                        title="Six habits behind our day to day engineering work."
                         description="Culture is not what sits on a poster. It is how pull requests get reviewed, how risks get surfaced, and how promises get kept."
                         className="mb-12 sm:mb-14"
                     />
@@ -153,7 +153,7 @@ export default function Culture() {
                                 </div>
                                 <div className="lg:col-span-5">
                                     <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
-                                        Simple, repeatable habits eliminate heroics and keep product velocity sustainable from kickoff through post-launch evolution.
+                                        Simple, repeatable habits eliminate heroics and keep product velocity sustainable from kickoff through post launch evolution.
                                     </p>
                                 </div>
                             </div>

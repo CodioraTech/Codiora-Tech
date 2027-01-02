@@ -15,9 +15,9 @@ const TRACKS = [
         icon: Layers,
         number: '01',
         title: 'Agency Delivery Collaboration',
-        desc: 'Partner with our software and AI engineers when your design studio, marketing agency, or advisory practice needs dependable full-stack, SaaS, or applied AI engineering execution.',
+        desc: 'Partner with our software and AI engineers when your design studio, marketing agency, or advisory practice needs dependable full stack, SaaS, or applied AI engineering execution.',
         highlights: [
-            'White-label or co-branded technical execution',
+            'White label or co branded technical execution',
             'Clean component systems directly matching Figma designs',
             'Live staging previews ready for your client walkthroughs',
         ],
@@ -28,7 +28,7 @@ const TRACKS = [
         title: 'Client Referral Partnerships',
         desc: 'Introduce organizations looking for custom software, LLM integration, workflow automation, or cloud engineering while staying informed across scoping and delivery.',
         highlights: [
-            'Transparent scoping feedback prior to proposal sign-off',
+            'Transparent scoping feedback prior to proposal sign off',
             'Written referral terms established before kickoff',
             'Zero ongoing engineering management burden on your team',
         ],
@@ -39,7 +39,7 @@ const TRACKS = [
         title: 'Technical Advisory Support',
         desc: 'Collaborate on architecture reviews, AI feasibility assessments, codebase security audits, and realistic milestone planning for mutual clients.',
         highlights: [
-            'Honest build-vs-buy and LLM-vs-ML architecture analysis',
+            'Honest build vs buy and LLM vs ML architecture analysis',
             'Clear risk identification and technical due diligence notes',
             'Direct participation from senior engineers on discovery calls',
         ],
@@ -54,8 +54,8 @@ const PARTNER_PROCESS = [
     },
     {
         step: '02',
-        title: 'Mutual NDA & Non-Solicitation',
-        desc: 'Before reviewing any client briefs or repositories, we sign a clear Mutual NDA and non-solicitation agreement protecting your client relationships.',
+        title: 'Mutual NDA & Non Solicitation',
+        desc: 'Before reviewing any client briefs or repositories, we sign a clear Mutual NDA and non solicitation agreement protecting your client relationships.',
     },
     {
         step: '03',
@@ -64,26 +64,26 @@ const PARTNER_PROCESS = [
     },
     {
         step: '04',
-        title: 'Transparent Co-Delivery & Handover',
-        desc: 'Weekly staging builds, clean Git repositories, documentation, and smooth end-client ownership transfer with zero friction.',
+        title: 'Transparent Co Delivery & Handover',
+        desc: 'Weekly staging builds, clean Git repositories, documentation, and smooth end client ownership transfer with zero friction.',
     },
 ];
 
 const SAFEGUARDS = [
     {
         icon: FileSignature,
-        title: 'Mutual NDA & Non-Solicitation',
-        desc: 'Your client relationships remain strictly yours. Every partnership is backed by written confidentiality and non-solicitation commitments.',
+        title: 'Mutual NDA & Non Solicitation',
+        desc: 'Your client relationships remain strictly yours. Every partnership is backed by written confidentiality and non solicitation commitments.',
     },
     {
         icon: Users,
         title: 'Direct Senior Engineering Access',
-        desc: 'Collaborate directly with the engineers writing the code rather than translating requirements through non-technical account layers.',
+        desc: 'Collaborate directly with the engineers writing the code rather than translating requirements through non technical account layers.',
     },
     {
         icon: ShieldCheck,
-        title: 'Clean Repositories & Zero Lock-In',
-        desc: 'We deliver maintainable, well-documented codebases and cloud environments that end clients own 100% upon completion.',
+        title: 'Clean Repositories & Zero Lock In',
+        desc: 'We deliver maintainable, well documented codebases and cloud environments that end clients own 100% upon completion.',
     },
 ];
 
@@ -120,7 +120,7 @@ export default function Partners() {
                     <SectionHeader
                         eyebrow="Collaboration Tracks"
                         title="Flexible ways to collaborate with Codiora Tech."
-                        description="Whether you need silent white-label execution, co-branded engineering, or reliable client referrals, we structure terms cleanly up front."
+                        description="Whether you need silent white label execution, co branded engineering, or reliable client referrals, we structure terms cleanly up front."
                         className="mb-12 sm:mb-14"
                     />
 

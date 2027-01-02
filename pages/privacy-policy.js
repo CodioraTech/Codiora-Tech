@@ -37,7 +37,7 @@ const PRIVACY_SECTIONS = [
         bullets: [
             'Inquiry Information: Full name, work email, phone number, optional company name, project type, estimated budget, and project details submitted voluntarily via our contact or application forms.',
             'AI Assistant Messages: Messages sent to our website assistant to explore Codiora Tech services. Avoid sharing passwords, financial credentials, or confidential secrets in the public chat widget.',
-            'Technical & Analytics Data: Essential server logs (such as IP-based rate-limiting metadata for abuse prevention) and optional website analytics via Google Tag Manager only when you explicitly grant consent.',
+            'Technical & Analytics Data: Essential server logs (such as IP based rate limiting metadata for abuse prevention) and optional website analytics via Google Tag Manager only when you explicitly grant consent.',
         ],
     },
     {
@@ -61,14 +61,14 @@ const PRIVACY_SECTIONS = [
     {
         id: 'security',
         number: '05',
-        title: 'Data Security & Third-Party Services',
-        body: 'We apply practical technical safeguards including HTTPS encryption, strict HTTP security headers, server-side input validation, and rate limiting. Contact form submissions may be transmitted via EmailJS, and AI assistant responses are processed through the Google Gemini API and Upstash Redis rate limiting. We never sell personal information to third parties.',
+        title: 'Data Security & Third Party Services',
+        body: 'We apply practical technical safeguards including HTTPS encryption, strict HTTP security headers, server side input validation, and rate limiting. Contact form submissions may be transmitted via EmailJS, and AI assistant responses are processed through the Google Gemini API and Upstash Redis rate limiting. We never sell personal information to third parties.',
     },
     {
         id: 'rights',
         number: '06',
         title: 'Your Rights & Data Requests',
-        body: `You may request access to, correction of, or deletion of personal contact details you have shared with us by emailing ${SITE_CONFIG.contact.email}. For project-level confidentiality and Mutual NDA terms, review our dedicated NDA policy.`,
+        body: `You may request access to, correction of, or deletion of personal contact details you have shared with us by emailing ${SITE_CONFIG.contact.email}. For project level confidentiality and Mutual NDA terms, review our dedicated NDA policy.`,
     },
 ];
 

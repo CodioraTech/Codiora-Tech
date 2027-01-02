@@ -112,7 +112,7 @@ export default function WhyUsPage() {
     return (
         <>
             <SEO
-                title="Why Codiora Tech | Engineering-First Partner"
+                title="Why Codiora Tech | Engineering First Partner"
                 description="Discover why startups and growing businesses partner with Codiora Tech for maintainable software, practical AI engineering, security discipline, and transparent delivery."
                 canonicalPath="/why-us"
                 breadcrumbs={[{ label: 'Why Codiora Tech', href: '/why-us' }]}
@@ -122,7 +122,7 @@ export default function WhyUsPage() {
             <PageHeader
                 eyebrow="Why Codiora Tech"
                 title="Thoughtful engineering without agency noise."
-                description="We combine full-stack software development, practical AI integration, and cloud infrastructure discipline with direct engineer communication and full code ownership."
+                description="We combine full stack software development, practical AI integration, and cloud infrastructure discipline with direct engineer communication and full code ownership."
                 breadcrumbs={[{ label: 'Why Codiora Tech', href: '/why-us' }]}
                 actions={
                     <>
@@ -290,7 +290,7 @@ export default function WhyUsPage() {
                                 </div>
                                 <div className="lg:col-span-5">
                                     <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
-                                        We partner best with leaders who care about durable architecture, honest technical trade-offs, and long-term product quality.
+                                        We partner best with leaders who care about durable architecture, honest technical trade offs, and long term product quality.
                                     </p>
                                 </div>
                             </div>

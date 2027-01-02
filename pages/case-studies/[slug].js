@@ -445,7 +445,7 @@ export default function CaseStudyDetailPage({ project, related = [], slug }) {
                                     Core Technology Stack
                                 </h2>
                                 <p className="text-[13.5px] text-[#455048] mt-0.5">
-                                    Standard open-source tools with zero vendor lock-in
+                                    Standard open source tools with zero vendor lock in
                                 </p>
                             </div>
                         </div>

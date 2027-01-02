@@ -21,7 +21,7 @@ const SKILL_GROUPS = [
         items: [
             'Large Language Models',
             'AI API Integration',
-            'Retrieval-Augmented Generation (RAG)',
+            'Retrieval Augmented Generation (RAG)',
             'AI Agents',
             'Machine Learning Integration',
             'Intelligent Automation',

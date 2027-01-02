@@ -9,7 +9,7 @@ const MODELS = [
             'A structured engagement scoped around clearly defined deliverables, architecture milestones, and acceptance criteria, ideal for new web platforms, MVPs, or bounded automation builds.',
         points: [
             'Written discovery brief & architecture plan up front',
-            'Milestone-linked progress reviews and staging builds',
+            'Milestone linked progress reviews and staging builds',
             'Clear scope change process with zero surprise fees',
             'Full source code and handover documentation',
         ],
