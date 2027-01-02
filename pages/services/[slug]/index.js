@@ -181,11 +181,43 @@ function buildValueCards(service, heroImage) {
                 href: `/services/${service.slug}/${sub.id}`,
             };
         });
+        const normalizeWords = (str) =>
+            new Set(
+                String(str || '')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .split(/\s+/)
+                    .filter((w) => w.length >= 2)
+                    .map((w) => (w.length > 4 && w.endsWith('s') ? w.slice(0, -1) : w))
+            );
+        const isTooSimilar = (candidate, existingTitles) => {
+            const cWords = normalizeWords(candidate);
+            if (cWords.size === 0) return false;
+            return existingTitles.some((existing) => {
+                if (existing.toLowerCase() === candidate.toLowerCase()) return true;
+                const eWords = normalizeWords(existing);
+                let overlap = 0;
+                for (const w of cWords) {
+                    if (eWords.has(w)) overlap += 1;
+                }
+                return overlap / Math.min(cWords.size, Math.max(1, eWords.size)) >= 0.45;
+            });
+        };
+        const candidateCaps = (service.capabilities || []).filter(
+            (cap) => !isTooSimilar(cap, cards.map((c) => c.title))
+        );
+        let capCursor = 0;
         while (cards.length < 3) {
             const media = fallbacks[cards.length % fallbacks.length];
+            const pickedTitle =
+                candidateCaps[capCursor++] ||
+                (service.capabilities || []).find(
+                    (cap) => !cards.some((c) => c.title.toLowerCase() === cap.toLowerCase())
+                ) ||
+                'Architecture & QA';
             cards.push({
-                title: service.capabilities?.[cards.length] || 'Architecture & QA',
-                desc: 'Structured code reviews, validation checks, and reliable cloud readiness.',
+                title: pickedTitle,
+                desc: 'Structured implementation, automated checks, and production-ready architecture tailored to your workflows.',
                 image: media.src,
                 fit: media.fit || 'cover',
                 bg: media.bg || undefined,
